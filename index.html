@@ -566,6 +566,10 @@
           <span class="text-base">📋</span>
           <span class="flex-1 text-left">본부·기지</span>
         </button>
+        <button id="btn-side-settings" class="kairo-menu-item">
+          <span class="text-base">⚙️</span>
+          <span class="flex-1 text-left">설정·타이틀</span>
+        </button>
       </aside>
     </section>
 
@@ -893,6 +897,140 @@
   </div>
 </div>
 
+<!-- ==================== FIRST MAIN TITLE SCREEN (KAIROSOFT x TOMICA 3D) ==================== -->
+<div id="title-screen-overlay" class="fixed inset-0 z-[70] flex flex-col justify-between overflow-hidden select-none"
+     style="background: radial-gradient(circle at 50% 28%, #e0f2fe 0%, #7dd3fc 42%, #0284c7 100%);">
+  <!-- Top Checkered Racing Strip -->
+  <div class="w-full h-5 shrink-0 border-b-[3px] border-[#0f172a]"
+       style="background-image: repeating-conic-gradient(#0f172a 0% 25%, #ffffff 0% 50%); background-size: 20px 20px;"></div>
+
+  <!-- Center Title & Main Menu Card -->
+  <div class="flex-1 flex flex-col items-center justify-center p-4 relative">
+    <!-- Decorative Racing Stripes -->
+    <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-40 opacity-20"
+         style="background: repeating-linear-gradient(-20deg, #ffffff 0 28px, transparent 28px 64px);"></div>
+
+    <div class="relative z-10 w-full max-w-[520px] flex flex-col items-center gap-4 pop-in">
+      <!-- Retro Tomica x Grand Prix Emblem -->
+      <div class="w-full rounded-2xl border-[4px] border-[#0f172a] bg-gradient-to-b from-[#ef4444] via-[#dc2626] to-[#991b1b] p-4 shadow-[0_8px_0_#0f172a] text-center relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-2 bg-white/30"></div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-300 border-2 border-[#0f172a] text-[11px] font-black text-slate-900 mb-1.5">
+          <span>🏁</span><span>3D 미니카 그랑프리 스토리</span><span>🏁</span>
+        </div>
+        <h1 class="font-tech font-black text-3xl sm:text-4xl tracking-wider text-white"
+            style="text-shadow: 0 4px 0 #0f172a, 3px 0 0 #0f172a, -3px 0 0 #0f172a, 0 -2px 0 #0f172a;">
+          TOMICA <span class="text-amber-300">LAB GP</span>
+        </h1>
+        <p class="text-[11px] sm:text-xs font-bold text-amber-100 mt-1">
+          실차 정밀 3D 조립 · 공학 연구소 · 4레인 그랑프리 레이싱
+        </p>
+      </div>
+
+      <!-- Main Menu Box -->
+      <div class="w-full rounded-2xl border-[3.5px] border-[#0f172a] bg-[#fffdf4] p-4 shadow-[0_6px_0_#0f172a] space-y-2.5">
+        <!-- Save Data Preview Strip -->
+        <div id="title-save-card" class="rounded-xl border-2 border-slate-300 bg-sky-50 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold text-sky-700">💾 저장된 팀 데이터</div>
+            <div id="title-save-summary" class="font-black text-slate-900 truncate">저장된 데이터가 없습니다</div>
+          </div>
+          <span id="title-save-badge" class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 border border-slate-400">NEW</span>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <button id="btn-title-continue" class="s-btn s-btn-emerald w-full py-3 text-base flex items-center justify-center gap-2">
+          <span>▶</span><span>불러오기 (계속하기)</span>
+        </button>
+
+        <button id="btn-title-new" class="s-btn s-btn-amber w-full py-2.5 text-sm sm:text-base flex items-center justify-center gap-2">
+          <span>🆕</span><span>처음부터 시작하기</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <button id="btn-title-settings" class="s-btn s-btn-cyan py-2 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>⚙️</span><span>설정</span>
+          </button>
+          <button id="btn-title-roster" class="s-btn s-btn-slate py-2 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>🚗</span><span>실차 3D 라인업 (6종)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-[11px] font-bold text-white drop-shadow-[0_1.5px_0_#0f172a] text-center">
+        델리카 미니 55주년 · e-팔레트 · 사이버트럭 · 씨라이언 7 · 카운타크 · 시론 퓨어 스포트
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Checkered Racing Strip -->
+  <div class="w-full h-5 shrink-0 border-t-[3px] border-[#0f172a]"
+       style="background-image: repeating-conic-gradient(#0f172a 0% 25%, #ffffff 0% 50%); background-size: 20px 20px;"></div>
+</div>
+
+<!-- ==================== SETTINGS MODAL (SHARED BY TITLE SCREEN & IN-GAME) ==================== -->
+<div id="settings-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 bg-slate-900/60">
+  <div class="w-full max-w-[420px] rounded-xl overflow-hidden border-[3px] border-[#0f172a] shadow-2xl bg-[#fffdf4] pop-in">
+    <div class="kairo-red-head px-4 py-2 font-bold text-center text-sm tracking-wide flex items-center justify-between">
+      <span>⚙️ 게임 설정</span>
+      <button id="btn-settings-x" class="text-white/90 hover:text-white text-sm font-black px-1">✕</button>
+    </div>
+    <div class="p-4 space-y-3 text-xs sm:text-sm">
+      <!-- Sound Effects -->
+      <div class="flex items-center justify-between bg-white border-2 border-slate-300 rounded-lg px-3 py-2">
+        <div>
+          <div class="font-black text-slate-900">🔊 효과음 (SFX)</div>
+          <div class="text-[11px] text-slate-500">버튼 · 조립 · 레이스 사운드</div>
+        </div>
+        <button id="btn-set-sfx" class="s-btn s-btn-emerald px-3.5 py-1 text-xs">켜짐</button>
+      </div>
+
+      <!-- Default Race Speed -->
+      <div class="flex items-center justify-between bg-white border-2 border-slate-300 rounded-lg px-3 py-2">
+        <div>
+          <div class="font-black text-slate-900">⏩ 레이스 기본 배속</div>
+          <div class="text-[11px] text-slate-500">경기 시작 시 기본 주행 속도</div>
+        </div>
+        <button id="btn-set-speed" class="s-btn s-btn-cyan px-3.5 py-1 text-xs">1x 보통</button>
+      </div>
+
+      <!-- Grand Prix Race Interval -->
+      <div class="bg-white border-2 border-slate-300 rounded-lg px-3 py-2 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <div class="font-black text-slate-900">📅 대회 개최 간격</div>
+          <span id="set-interval-label" class="text-[11px] font-bold text-blue-700">10주 (기본)</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-set-weeks="5" class="kairo-silver-btn py-1 text-[11px]">빠르게 (5주)</button>
+          <button data-set-weeks="10" class="kairo-silver-btn py-1 text-[11px]">보통 (10주)</button>
+          <button data-set-weeks="16" class="kairo-silver-btn py-1 text-[11px]">여유 (16주)</button>
+        </div>
+      </div>
+
+      <!-- In-game only actions -->
+      <div id="settings-ingame-actions" class="hidden pt-1 border-t-2 border-slate-200 grid grid-cols-2 gap-2">
+        <button id="btn-set-save-now" class="s-btn s-btn-emerald py-2 text-xs">💾 지금 저장</button>
+        <button id="btn-set-to-title" class="s-btn s-btn-amber py-2 text-xs">🏠 타이틀 화면으로</button>
+      </div>
+
+      <button id="btn-settings-close" class="s-btn s-btn-slate w-full py-2 text-sm">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REAL-CAR 3D ROSTER MODAL ==================== -->
+<div id="roster-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 bg-slate-900/60">
+  <div class="w-full max-w-[500px] rounded-xl overflow-hidden border-[3px] border-[#0f172a] shadow-2xl bg-[#fffdf4] pop-in">
+    <div class="kairo-red-head px-4 py-2 font-bold text-center text-sm flex items-center justify-between">
+      <span>🚗 수록 실차 정밀 3D 라인업</span>
+      <button id="btn-roster-x" class="text-white/90 hover:text-white text-sm font-black px-1">✕</button>
+    </div>
+    <div id="roster-modal-list" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[62vh] overflow-y-auto studio-scroll"></div>
+    <div class="p-3 pt-0">
+      <button id="btn-roster-close" class="s-btn s-btn-cyan w-full py-2 text-sm">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-[60] hidden pointer-events-none">
   <div id="toast-inner" class="bg-slate-900 border-2 border-cyan-400 text-white px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold shadow-2xl pop-in"></div>
@@ -1167,6 +1305,8 @@
     pendingGold: 0,
     pendingRP: 0,
     muted: false,
+    defaultRaceSpeed: 1,
+    raceIntervalWeeks: 10,
     tab: 'hub',
     labCat: 'bodies',
     trayCat: 'all',
@@ -4484,7 +4624,8 @@
 
   const DEFAULT_RACE_WEEKS = 10;
 
-  function scheduleNextRace(preferredCourseId = null, weeks = DEFAULT_RACE_WEEKS) {
+  function scheduleNextRace(preferredCourseId = null, weeks = null) {
+    const useWeeks = weeks !== null ? weeks : (state.raceIntervalWeeks || DEFAULT_RACE_WEEKS);
     const wins = Object.values(state.trophies || {}).filter(r => r === 1).length;
     const unlocked = COURSES.filter(c => wins >= c.unlockWins);
     let target = preferredCourseId ? unlocked.find(c => c.id === preferredCourseId) : null;
@@ -4492,7 +4633,7 @@
       // Auto-pick the highest unlocked un-won course, or cycle to latest unlocked
       target = unlocked.find(c => state.trophies[c.id] !== 1) || unlocked[unlocked.length - 1] || COURSES[0];
     }
-    state.nextRace = { courseId: target.id, weeksLeft: weeks };
+    state.nextRace = { courseId: target.id, weeksLeft: useWeeks };
     saveState();
     updateHUD();
   }
@@ -4647,11 +4788,17 @@
   }
 
   function isTimeRunning() {
+    const titleEl = document.getElementById('title-screen-overlay');
+    const titleOpen = titleEl && !titleEl.classList.contains('hidden');
+    const setEl = document.getElementById('settings-modal');
+    const setOpen = setEl && !setEl.classList.contains('hidden');
+    const rosEl = document.getElementById('roster-modal');
+    const rosOpen = rosEl && !rosEl.classList.contains('hidden');
     const raceOpen = !document.getElementById('race-modal').classList.contains('hidden');
     const dlgOpen = !document.getElementById('kairo-dialog-modal').classList.contains('hidden');
     const entOpen = !document.getElementById('race-entry-modal').classList.contains('hidden');
-    // Time ONLY flows on the main hub screen (pauses in 3D 조립 차고 / 연구소 / 라인업 / 대회 / 본부!)
-    return state.tab === 'hub' && !calendarPaused && !raceOpen && !dlgOpen && !entOpen;
+    // Time ONLY flows on the main hub screen (pauses on title/settings/modals & all sub-screens!)
+    return state.tab === 'hub' && !calendarPaused && !titleOpen && !setOpen && !rosOpen && !raceOpen && !dlgOpen && !entOpen;
   }
 
   function tickActiveTask() {
@@ -5742,8 +5889,8 @@
     if (raceAnimId) { cancelAnimationFrame(raceAnimId); raceAnimId = null; }
     if (qualiTimer) { clearInterval(qualiTimer); qualiTimer = null; }
     if (qualiLaunchTimeout) { clearTimeout(qualiLaunchTimeout); qualiLaunchTimeout = null; }
-    raceSpeedMult = 1;
-    document.getElementById('btn-race-speed').textContent = '1x 배속';
+    raceSpeedMult = state.defaultRaceSpeed || 1;
+    document.getElementById('btn-race-speed').textContent = `${raceSpeedMult}x 배속`;
 
     const modal = document.getElementById('race-modal');
     modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -6455,27 +6602,225 @@
     taskTickTimer = setInterval(tickActiveTask, 2000);
   }
 
+  // ==================== FIRST MAIN TITLE SCREEN & SETTINGS CONTROLLER ====================
+  function getSavedSummary() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (!p || !Array.isArray(p.garage) || !p.garage.length) return null;
+      const car = p.garage.find(c => c.uid === p.activeCarUid) || p.garage[0];
+      const wins = Object.values(p.trophies || {}).filter(r => r === 1).length;
+      return {
+        year: p.year || 1,
+        month: p.month || 4,
+        week: p.week || 1,
+        rank: 1 + wins,
+        gold: typeof p.gold === 'number' ? p.gold : 1800,
+        carName: (car && car.name) ? car.name : 'DELICA MINI 55TH',
+        bodyCount: (p.unlocked && Array.isArray(p.unlocked.bodies)) ? p.unlocked.bodies.length : 1
+      };
+    } catch (e) { return null; }
+  }
+
+  function refreshTitleScreen() {
+    const info = getSavedSummary();
+    const sumEl = document.getElementById('title-save-summary');
+    const badgeEl = document.getElementById('title-save-badge');
+    const contBtn = document.getElementById('btn-title-continue');
+    if (info) {
+      sumEl.textContent = `${info.year}년 ${info.month}월 ${info.week}주 · RANK ${info.rank} · ${info.gold.toLocaleString()}G · ${info.carName}`;
+      badgeEl.textContent = `보유 ${info.bodyCount}/${CATALOG.bodies.length}대`;
+      badgeEl.className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700 border border-emerald-400';
+      contBtn.disabled = false;
+    } else {
+      sumEl.textContent = '저장된 데이터가 없습니다 · 새 캠페인을 시작하세요!';
+      badgeEl.textContent = 'NEW';
+      badgeEl.className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 border border-slate-400';
+      contBtn.disabled = true;
+    }
+  }
+
+  function openTitleScreen() {
+    refreshTitleScreen();
+    const ov = document.getElementById('title-screen-overlay');
+    ov.classList.remove('hidden');
+    ov.classList.add('flex');
+  }
+
+  function hideTitleScreen() {
+    const ov = document.getElementById('title-screen-overlay');
+    ov.classList.add('hidden');
+    ov.classList.remove('flex');
+  }
+
+  function showIntroDialogIfNeeded() {
+    if (state.seenIntro) return;
+    state.seenIntro = true;
+    saveState();
+    const wk = state.raceIntervalWeeks || DEFAULT_RACE_WEEKS;
+    setTimeout(() => {
+      showKairoDialog({
+        header: 'TOMICA LAB GP 개업!',
+        speaker: '전미나',
+        role: '치프 어시스턴트',
+        avatar: '👩',
+        text: `"안녕하세요 감독님! 드디어 우리만의 토미카 레이싱 팀이 문을 열었습니다.<br>자금 <strong>1,800G</strong>와 입문 머신 <strong>DELICA MINI 55TH</strong>로 시작합니다!<br><span class='text-blue-700'>${wk}주 뒤 '서울 미니 서킷'</span>이 자동 개최되니, 그 전에 연구소에서 파츠를 개발하고 머신을 튜닝해 보세요!"`,
+        okText: '좋아, 시작하자! ▶'
+      });
+    }, 320);
+  }
+
+  function refreshSettingsUI(fromInGame) {
+    const sfxBtn = document.getElementById('btn-set-sfx');
+    sfxBtn.textContent = state.muted ? '🔇 꺼짐' : '🔊 켜짐';
+    sfxBtn.className = `s-btn ${state.muted ? 's-btn-slate' : 's-btn-emerald'} px-3.5 py-1 text-xs`;
+
+    const spd = state.defaultRaceSpeed || 1;
+    const spdBtn = document.getElementById('btn-set-speed');
+    spdBtn.textContent = spd === 2 ? '2x 고속' : '1x 보통';
+    spdBtn.className = `s-btn ${spd === 2 ? 's-btn-amber' : 's-btn-cyan'} px-3.5 py-1 text-xs`;
+
+    const wks = state.raceIntervalWeeks || DEFAULT_RACE_WEEKS;
+    document.getElementById('set-interval-label').textContent = `${wks}주 (약 ${Math.round(wks * 16 / 60 * 10) / 10}분)`;
+    document.querySelectorAll('[data-set-weeks]').forEach(btn => {
+      const val = Number(btn.dataset.setWeeks);
+      btn.style.background = val === wks ? 'linear-gradient(180deg, #fde047 0%, #f59e0b 100%)' : '';
+      btn.style.fontWeight = val === wks ? '900' : '700';
+    });
+
+    const inGameBox = document.getElementById('settings-ingame-actions');
+    inGameBox.classList.toggle('hidden', !fromInGame);
+    inGameBox.classList.toggle('grid', !!fromInGame);
+  }
+
+  function openSettingsModal(fromInGame = false) {
+    refreshSettingsUI(fromInGame);
+    const m = document.getElementById('settings-modal');
+    m.dataset.fromInGame = fromInGame ? '1' : '0';
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+
+  function closeSettingsModal() {
+    const m = document.getElementById('settings-modal');
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  function openRosterModal() {
+    const list = document.getElementById('roster-modal-list');
+    list.innerHTML = CATALOG.bodies.map((b, idx) => `
+      <div class="bg-white border-2 border-slate-300 rounded-lg p-2.5 space-y-1">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-black text-xs text-slate-900 truncate">${idx + 1}. ${b.name}</span>
+          <span class="shrink-0 px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-400">${b.tag}</span>
+        </div>
+        <div class="text-[10px] font-bold text-blue-700">속${b.spd} · 가${b.acc} · 코${b.crn} · 안${b.stb} · 전${b.bat} · ${b.wgt}g</div>
+        <div class="text-[10px] text-slate-600 leading-snug">${b.desc}</div>
+      </div>
+    `).join('');
+    const m = document.getElementById('roster-modal');
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+
+  function closeRosterModal() {
+    const m = document.getElementById('roster-modal');
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  function startFreshCampaign() {
+    const keepMuted = !!state.muted;
+    const keepSpeed = state.defaultRaceSpeed || 1;
+    const keepWeeks = state.raceIntervalWeeks || DEFAULT_RACE_WEEKS;
+    state = defaultState();
+    state.muted = keepMuted;
+    state.defaultRaceSpeed = keepSpeed;
+    state.raceIntervalWeeks = keepWeeks;
+    state.nextRace = { courseId: 'seoul', weeksLeft: keepWeeks };
+    saveState();
+    studio3D.rebuildCar();
+    hideTitleScreen();
+    navigateTo('hub');
+    showIntroDialogIfNeeded();
+  }
+
+  document.getElementById('btn-title-continue').onclick = () => {
+    if (!getSavedSummary()) return;
+    sfx.click();
+    state = loadState();
+    studio3D.rebuildCar();
+    hideTitleScreen();
+    navigateTo('hub');
+    showIntroDialogIfNeeded();
+  };
+
+  document.getElementById('btn-title-new').onclick = () => {
+    sfx.click();
+    if (getSavedSummary()) {
+      const ok = window.confirm('기존 저장 데이터를 초기화하고 처음부터 시작할까요?');
+      if (!ok) return;
+    }
+    startFreshCampaign();
+  };
+
+  document.getElementById('btn-title-settings').onclick = () => { sfx.click(); openSettingsModal(false); };
+  document.getElementById('btn-title-roster').onclick = () => { sfx.click(); openRosterModal(); };
+  document.getElementById('btn-roster-x').onclick = () => { sfx.click(); closeRosterModal(); };
+  document.getElementById('btn-roster-close').onclick = () => { sfx.click(); closeRosterModal(); };
+
+  const sideSetBtn = document.getElementById('btn-side-settings');
+  if (sideSetBtn) sideSetBtn.onclick = () => { sfx.click(); openSettingsModal(true); };
+
+  document.getElementById('btn-settings-x').onclick = () => { sfx.click(); closeSettingsModal(); };
+  document.getElementById('btn-settings-close').onclick = () => { sfx.click(); closeSettingsModal(); };
+  document.getElementById('btn-set-sfx').onclick = () => {
+    state.muted = !state.muted;
+    saveState();
+    updateHUD();
+    refreshSettingsUI(document.getElementById('settings-modal').dataset.fromInGame === '1');
+    if (!state.muted) sfx.click();
+  };
+  document.getElementById('btn-set-speed').onclick = () => {
+    state.defaultRaceSpeed = (state.defaultRaceSpeed || 1) === 1 ? 2 : 1;
+    saveState();
+    sfx.click();
+    refreshSettingsUI(document.getElementById('settings-modal').dataset.fromInGame === '1');
+  };
+  document.querySelectorAll('[data-set-weeks]').forEach(btn => {
+    btn.onclick = () => {
+      const wks = Number(btn.dataset.setWeeks) || DEFAULT_RACE_WEEKS;
+      state.raceIntervalWeeks = wks;
+      if (state.nextRace && state.nextRace.weeksLeft > 0) {
+        state.nextRace.weeksLeft = wks;
+      }
+      saveState();
+      updateHUD();
+      sfx.click();
+      refreshSettingsUI(document.getElementById('settings-modal').dataset.fromInGame === '1');
+      showToast(`📅 대회 개최 간격을 ${wks}주로 설정했습니다.`);
+    };
+  });
+  document.getElementById('btn-set-save-now').onclick = () => {
+    saveState();
+    sfx.snap();
+    showToast('💾 게임 데이터를 저장했습니다!');
+  };
+  document.getElementById('btn-set-to-title').onclick = () => {
+    saveState();
+    sfx.click();
+    closeSettingsModal();
+    openTitleScreen();
+  };
+
   window.addEventListener('load', () => {
     hubDiorama.init();
     studio3D.init();
     render();
     startPassiveLoop();
-
-    // Opening Kairosoft Story Introduction on first launch!
-    if (!state.seenIntro) {
-      state.seenIntro = true;
-      saveState();
-      setTimeout(() => {
-        showKairoDialog({
-          header: 'TOMICA LAB GP 개업!',
-          speaker: '전미나',
-          role: '치프 어시스턴트',
-          avatar: '👩',
-          text: `"안녕하세요 감독님! 드디어 우리만의 토미카 레이싱 팀이 문을 열었습니다.<br>자금 <strong>1,800G</strong>와 입문 머신 <strong>TOMICA PROTO-01</strong>으로 시작합니다!<br><span class='text-blue-700'>4주 뒤 '서울 미니 서킷'</span>이 자동 개최되니, 그 전에 연구소에서 파츠를 개발하고 머신을 튜닝해 보세요!"`,
-          okText: '좋아, 시작하자! ▶'
-        });
-      }, 450);
-    }
+    openTitleScreen();
   });
 })();
 </script>
