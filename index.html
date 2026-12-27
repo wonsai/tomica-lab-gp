@@ -8,17 +8,19 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+KR:wght@500;700;900&display=swap');
+  @import url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css');
 
   :root {
-    --bg-dark: #0f172a;
-    --panel-bg: #162032;
-    --panel-card: #1e293b;
-    --border-steel: #334155;
-    --accent-red: #ef4444;
-    --accent-amber: #f59e0b;
-    --accent-cyan: #06b6d4;
-    --accent-emerald: #10b981;
+    --retro-ink: #1e293b;
+    --retro-cream: #fffdf4;
+    --retro-parchment: #fef7e0;
+    --retro-sky: #dbeafe;
+    --retro-blue: #2563eb;
+    --retro-red: #e63946;
+    --retro-amber: #f59e0b;
+    --retro-green: #16a34a;
+    --retro-border: #24324a;
   }
 
   * {
@@ -32,73 +34,75 @@
     padding: 0;
     height: 100%;
     overflow: hidden;
-    font-family: 'Noto Sans KR', sans-serif;
-    background: var(--bg-dark);
-    color: #f1f5f9;
+    font-family: 'Galmuri11', 'Noto Sans KR', sans-serif;
+    background: #8fd3fe;
+    color: var(--retro-ink);
   }
 
   .font-tech {
-    font-family: 'Chakra Petch', 'Noto Sans KR', sans-serif;
+    font-family: 'Galmuri11', 'Chakra Petch', 'Noto Sans KR', sans-serif;
   }
 
-  /* Custom Crisp Scrollbar */
+  /* Retro Crisp Scrollbar */
   .studio-scroll {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: #ef4444 #0f172a;
+    scrollbar-color: #ef4444 #fde68a;
   }
   .studio-scroll::-webkit-scrollbar { width: 8px; }
-  .studio-scroll::-webkit-scrollbar-track { background: #0f172a; border-left: 1px solid #1e293b; }
+  .studio-scroll::-webkit-scrollbar-track { background: #fef3c7; border-left: 2px solid var(--retro-border); }
   .studio-scroll::-webkit-scrollbar-thumb {
     background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
     border-radius: 4px;
-    border: 1px solid #0f172a;
+    border: 1.5px solid var(--retro-border);
   }
 
-  /* Metallic Precision HUD */
+  /* Bright Retro Kairosoft HUD & Chips */
   .hud-bar {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    border-bottom: 2px solid #334155;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+    border-bottom: 3px solid var(--retro-border);
+    box-shadow: 0 3px 0 rgba(36, 50, 74, 0.35);
+    color: #fff;
   }
 
   .hud-chip {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1.5px solid #334155;
-    border-radius: 6px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-  }
-
-  /* Tactile Studio Buttons */
-  .s-btn {
-    border: 1.5px solid rgba(255,255,255,0.14);
+    background: var(--retro-cream);
+    color: var(--retro-ink);
+    border: 2px solid var(--retro-border);
     border-radius: 7px;
-    font-weight: 700;
-    transition: transform 0.08s ease, filter 0.12s ease, background 0.15s ease;
-    cursor: pointer;
-    box-shadow: 0 2px 0 rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+    box-shadow: 0 2px 0 var(--retro-border);
   }
-  .s-btn:hover:not(:disabled) { filter: brightness(1.08); }
-  .s-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0,0,0,0.45); }
-  .s-btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(0.4); }
 
-  .s-btn-red     { background: linear-gradient(180deg, #f87171 0%, #dc2626 100%); color: #fff; }
-  .s-btn-amber   { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); color: #111827; }
-  .s-btn-cyan    { background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%); color: #fff; }
-  .s-btn-emerald { background: linear-gradient(180deg, #34d399 0%, #059669 100%); color: #fff; }
-  .s-btn-slate   { background: linear-gradient(180deg, #334155 0%, #1e293b 100%); color: #e2e8f0; }
+  /* Tactile Retro Arcade Buttons */
+  .s-btn {
+    border: 2px solid var(--retro-border);
+    border-radius: 8px;
+    font-weight: 800;
+    transition: transform 0.08s ease, filter 0.12s ease;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--retro-border), inset 0 2px 0 rgba(255,255,255,0.35);
+  }
+  .s-btn:hover:not(:disabled) { filter: brightness(1.06); }
+  .s-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--retro-border); }
+  .s-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.5); }
+
+  .s-btn-red     { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); color: #fff; }
+  .s-btn-amber   { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); color: #1e293b; }
+  .s-btn-cyan    { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #fff; }
+  .s-btn-emerald { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); color: #fff; }
+  .s-btn-slate   { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: #1e293b; }
 
   .nav-tab.active {
-    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
-    color: #fff;
-    border-color: #fca5a5;
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    color: #1e293b;
+    border-color: var(--retro-border);
   }
 
-  /* Stat Progress Bars */
+  /* Retro Stat Progress Bars */
   .stat-bg {
-    background: #0b1220;
-    border: 1px solid #334155;
+    background: #e2e8f0;
+    border: 1.5px solid var(--retro-border);
     border-radius: 4px;
     height: 10px;
     overflow: hidden;
@@ -108,7 +112,23 @@
     transition: width 0.3s cubic-bezier(.22,1,.36,1);
   }
 
-  /* Landscape-First Full-Viewport Studio Shell */
+  /* Retro Panel & Glass Surfaces */
+  .glass-panel {
+    background: rgba(255, 253, 244, 0.94);
+    border: 2.5px solid var(--retro-border);
+    box-shadow: 0 4px 0 var(--retro-border), 0 10px 24px rgba(30, 41, 59, 0.22);
+    color: var(--retro-ink);
+  }
+
+  .card-panel {
+    background: var(--retro-cream);
+    border: 2px solid var(--retro-border);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 rgba(36, 50, 74, 0.2);
+    color: var(--retro-ink);
+  }
+
+  /* Landscape-First Multi-Screen Shell */
   .app-shell {
     position: relative;
     height: 100dvh;
@@ -116,15 +136,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: #090e17;
-  }
-
-  .glass-panel {
-    background: rgba(15, 23, 42, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(100, 116, 139, 0.42);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    background: linear-gradient(180deg, #93c5fd 0%, #dbeafe 45%, #fef9c3 100%);
   }
 
   .main-split {
@@ -136,25 +148,61 @@
     position: relative;
   }
 
+  /* GARAGE HUB VIEW (Sunny Retro Base Diorama) */
+  .hub-view {
+    display: none;
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 35%, #86efac 36%, #4ade80 100%);
+  }
+  .app-shell.mode-hub .hub-view { display: block; }
+  .app-shell.mode-hub .viewport-pane,
+  .app-shell.mode-hub .slot-rail,
+  .app-shell.mode-hub .inspector-pane,
+  .app-shell.mode-hub .studio-only-ctrl { display: none !important; }
+
+  .hub-hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.14s cubic-bezier(.22,1,.36,1), filter 0.14s ease;
+    z-index: 12;
+  }
+  .hub-hotspot:hover { transform: translate(-50%, -56%) scale(1.06); filter: brightness(1.05); }
+  .hub-hotspot:active { transform: translate(-50%, -48%) scale(0.98); }
+
+  /* 3D VIEWPORT (Bright Sunlit Retro Blueprint Studio) */
   .viewport-pane {
     position: relative;
-    flex: 0 0 38%;
+    flex: 0 0 36%;
     height: 100%;
-    background: radial-gradient(circle at 50% 42%, #243854 0%, #111b2c 62%, #070c14 100%);
-    border-right: 1.5px solid #334155;
+    background: radial-gradient(circle at 50% 42%, #f0f9ff 0%, #bae6fd 58%, #60a5fa 100%);
+    border-right: 3px solid var(--retro-border);
     overflow: hidden;
   }
 
   .inspector-pane {
-    flex: 1 1 62%;
+    flex: 1 1 64%;
     height: 100%;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    background: var(--panel-bg);
+    background: #fef9e7;
     overflow: hidden;
     transition: transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
   }
+
+  /* DEDICATED FULL-WIDTH SCREEN MODE (lab, garage, race, mgmt) */
+  .app-shell.mode-panel .viewport-pane { display: none !important; }
+  .app-shell.mode-panel .inspector-pane {
+    flex: 1 1 100%;
+    width: 100%;
+    background: linear-gradient(180deg, #eff6ff 0%, #fef9e7 100%);
+  }
+  .app-shell.mode-panel .studio-only-ctrl { display: none !important; }
 
   .slot-rail {
     display: none;
@@ -190,28 +238,26 @@
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: 52px;
-    bottom: 58px;
+    top: 54px;
+    bottom: 60px;
     left: 10px;
-    width: 136px;
+    width: 142px;
     z-index: 25;
     border-radius: 12px;
   }
 
   .app-shell.mode-studio .inspector-pane {
     position: fixed;
-    top: 52px;
-    bottom: 58px;
+    top: 54px;
+    bottom: 60px;
     right: 10px;
-    width: min(330px, 34vw);
+    width: min(334px, 34vw);
     height: auto;
     z-index: 25;
     border-radius: 12px;
-    background: rgba(15, 23, 42, 0.80);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(100, 116, 139, 0.45);
-    box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+    background: rgba(255, 253, 244, 0.94);
+    border: 2.5px solid var(--retro-border);
+    box-shadow: 0 4px 0 var(--retro-border), 0 12px 30px rgba(30,41,59,0.25);
   }
 
   .app-shell.mode-studio .bottom-dock {
@@ -221,31 +267,97 @@
     right: 10px;
     z-index: 30;
     border-radius: 12px;
-    background: rgba(15, 23, 42, 0.84);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(100, 116, 139, 0.45);
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+    border: 2.5px solid var(--retro-border);
+    box-shadow: 0 3px 0 var(--retro-border);
     padding: 5px 8px;
   }
 
   /* Immersive Clean 3D View Toggle */
   .app-shell.mode-studio.hud-hidden .slot-rail {
     opacity: 0;
-    transform: translateX(-160px);
+    transform: translateX(-170px);
     pointer-events: none;
   }
   .app-shell.mode-studio.hud-hidden .inspector-pane {
     opacity: 0;
-    transform: translateX(360px);
+    transform: translateX(370px);
     pointer-events: none;
   }
 
-  /* Compact Portrait Fallback (keeps landscape priority) */
+  /* Remap legacy dark utility classes inside retro panels for bright, crisp readability */
+  .retro-surface .bg-slate-900\/85,
+  .retro-surface .bg-slate-900\/90,
+  .retro-surface .bg-slate-900\/75,
+  .retro-surface .bg-slate-900\/50,
+  .retro-surface .bg-slate-900,
+  .retro-surface .bg-slate-800\/80,
+  .retro-surface .bg-slate-800\/70,
+  .retro-surface .bg-slate-800 {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+  }
+  .retro-surface .bg-slate-950\/80,
+  .retro-surface .bg-slate-950\/75,
+  .retro-surface .bg-slate-950\/70,
+  .retro-surface .bg-slate-950\/60 {
+    background-color: #fef3c7 !important;
+    color: #1e293b !important;
+  }
+  .retro-surface .bg-cyan-950\/90,
+  .retro-surface .bg-cyan-950\/85 {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+  }
+  .retro-surface .bg-emerald-950\/20 {
+    background-color: #dcfce7 !important;
+  }
+  .retro-surface .bg-red-950\/60,
+  .retro-surface .bg-red-950\/50 {
+    background-color: #fee2e2 !important;
+  }
+  .retro-surface .border-slate-700,
+  .retro-surface .border-slate-700\/80,
+  .retro-surface .border-slate-600,
+  .retro-surface .border-emerald-900\/70 {
+    border-color: #94a3b8 !important;
+  }
+  .retro-surface .border-cyan-400 {
+    border-color: #2563eb !important;
+  }
+  .retro-surface .text-white:not(.s-btn):not(.keep-white),
+  .retro-surface .text-slate-100,
+  .retro-surface .text-slate-200 {
+    color: #1e293b !important;
+  }
+  .retro-surface .text-slate-300,
+  .retro-surface .text-slate-400 {
+    color: #475569 !important;
+  }
+  .retro-surface .text-cyan-300,
+  .retro-surface .text-cyan-400 {
+    color: #0369a1 !important;
+  }
+  .retro-surface .text-emerald-300,
+  .retro-surface .text-emerald-400 {
+    color: #15803d !important;
+  }
+  .retro-surface .text-amber-300,
+  .retro-surface .text-amber-400 {
+    color: #b45309 !important;
+  }
+  .retro-surface .text-red-300,
+  .retro-surface .text-red-400 {
+    color: #b91c1c !important;
+  }
+  .retro-surface .bg-slate-800.rounded,
+  .retro-surface .bg-slate-800.overflow-hidden {
+    background-color: #cbd5e1 !important;
+  }
+
+  /* Compact Portrait Fallback */
   @media (max-width: 680px) and (orientation: portrait) {
-    .app-shell:not(.mode-studio) .main-split { flex-direction: column; }
-    .app-shell:not(.mode-studio) .viewport-pane { flex: 0 0 34%; width: 100%; height: auto; border-right: none; border-bottom: 1.5px solid #334155; }
-    .app-shell:not(.mode-studio) .inspector-pane { flex: 1 1 66%; width: 100%; }
-    .app-shell.mode-studio .slot-rail { width: 108px; }
+    .app-shell.mode-studio .slot-rail { width: 110px; }
     .app-shell.mode-studio .inspector-pane { width: 220px; }
   }
 
@@ -253,116 +365,160 @@
     width: 26px;
     height: 26px;
     border-radius: 6px;
-    border: 2px solid rgba(255,255,255,0.25);
+    border: 2px solid var(--retro-border);
     cursor: pointer;
     transition: transform 0.1s ease, border-color 0.1s ease;
   }
   .swatch-btn:hover { transform: scale(1.1); }
-  .swatch-btn.active { border-color: #fff; box-shadow: 0 0 0 2px #ef4444; transform: scale(1.1); }
+  .swatch-btn.active { border-color: #ef4444; box-shadow: 0 0 0 2px #fde047; transform: scale(1.12); }
 
-  .card-panel {
-    background: rgba(30, 41, 59, 0.78);
-    border: 1.5px solid var(--border-steel);
-    border-radius: 10px;
-  }
-
-  /* Race Board */
+  /* Retro Race Board */
   .race-board {
-    background: rgba(15, 23, 42, 0.94);
-    border: 2px solid #38bdf8;
-    border-radius: 10px;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.7);
+    background: var(--retro-cream);
+    color: var(--retro-ink);
+    border: 3px solid var(--retro-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 0 var(--retro-border), 0 16px 36px rgba(0,0,0,0.45);
     overflow: hidden;
   }
 
   @keyframes popIn { 0%{transform:scale(0.92);opacity:0;} 100%{transform:scale(1);opacity:1;} }
   .pop-in { animation: popIn 0.22s ease-out forwards; }
+  @keyframes bob { 0%,100%{transform:translate(-50%,-50%) translateY(0);} 50%{transform:translate(-50%,-50%) translateY(-4px);} }
+  .hub-bob { animation: bob 2.4s ease-in-out infinite; }
 </style>
 </head>
 <body>
 
-<div id="app-shell" class="app-shell mode-studio">
-  <!-- TOP FLOATING LANDSCAPE STUDIO HUD -->
+<div id="app-shell" class="app-shell mode-hub">
+  <!-- TOP RETRO HUD BAR -->
   <header class="hud-bar hud-bar-top shrink-0 z-30 px-2.5 py-1.5 flex items-center justify-between gap-2">
-    <!-- Left: Brand + Active Car Pill + Status Badges -->
-    <div class="flex items-center gap-2 min-w-0">
+    <!-- Left: Back to Garage Hub + Brand + Active Car Pill + Status -->
+    <div class="flex items-center gap-1.5 min-w-0">
+      <button id="btn-back-hub" class="hidden s-btn s-btn-amber px-2.5 py-1 text-xs shrink-0">◀ 🏠 차고</button>
       <div class="glass-panel rounded-lg px-2.5 py-1 flex items-center gap-2 min-w-0">
-        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-[#ef4444] to-[#991b1b] border border-[#fca5a5] flex items-center justify-center font-tech font-bold text-xs shadow shrink-0">
+        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-[#ef4444] to-[#b91c1c] border-2 border-[#1e293b] text-white flex items-center justify-center font-tech font-bold text-xs shrink-0">
           TL
         </div>
-        <span id="vp-car-name" class="font-tech font-bold text-xs sm:text-sm text-white truncate">CYBERTRUCK LAB-01</span>
-        <span id="vp-car-class" class="text-[10px] px-1.5 py-0.5 rounded bg-red-600/90 text-white font-bold shrink-0">테슬라 사이버트럭</span>
+        <span id="vp-car-name" class="font-tech font-bold text-xs sm:text-sm text-slate-900 truncate">CYBERTRUCK LAB-01</span>
+        <span id="vp-car-class" class="text-[10px] px-1.5 py-0.5 rounded bg-red-600 text-white font-bold shrink-0">테슬라 사이버트럭</span>
       </div>
-      <div id="vp-risk-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-amber-500/95 text-slate-950 font-bold shadow shrink-0">
+      <div id="vp-risk-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-amber-300 border-2 border-slate-900 text-slate-950 font-bold shrink-0">
         ⚠️ 고속 이탈 주의
       </div>
-      <div id="vp-missing-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-red-600/95 text-white font-bold shadow shrink-0">
+      <div id="vp-missing-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-red-600 border-2 border-slate-900 text-white font-bold shrink-0">
         🚫 미장착
       </div>
-      <div id="vp-bench-banner" class="hidden text-[10px] px-2 py-1 rounded-md bg-emerald-600/95 border border-emerald-300 text-white font-tech font-bold shadow shrink-0">
+      <div id="vp-bench-banner" class="hidden text-[10px] px-2 py-1 rounded-md bg-emerald-500 border-2 border-slate-900 text-white font-tech font-bold shrink-0">
         ⚡ TEST 가동
       </div>
     </div>
 
-    <!-- Right: Resources + Focus View Toggle + Mute -->
+    <!-- Right: Resources (Infinite Money Practice Mode) + Focus View + Mute -->
     <div class="flex items-center gap-1.5 shrink-0">
       <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구소 랭크">
-        <span class="text-amber-400 font-tech font-bold">R</span>
+        <span class="text-amber-600 font-tech font-bold">RANK</span>
         <span id="hud-rank" class="font-tech font-bold tabular-nums">1</span>
       </div>
-      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구 데이터 (RP)">
-        <span class="text-cyan-400">🧬</span>
-        <span id="hud-rp" class="font-tech font-bold text-cyan-300 tabular-nums">90 RP</span>
+      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구 데이터 (연습모드 무한)">
+        <span>🧬</span>
+        <span id="hud-rp" class="font-tech font-bold text-sky-700 tabular-nums">∞ RP</span>
       </div>
-      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="자금 (G)">
-        <span class="text-amber-400">🪙</span>
-        <span id="hud-gold" class="font-tech font-bold text-amber-300 tabular-nums">1,600 G</span>
+      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="자금 (연습모드 무한)">
+        <span>🪙</span>
+        <span id="hud-gold" class="font-tech font-bold text-amber-600 tabular-nums">∞ G</span>
       </div>
-      <button id="btn-hud-toggle" class="s-btn s-btn-slate px-2 py-1 text-[11px]" title="조립 패널 숨기기/열기">👁️ 집중뷰</button>
+      <button id="btn-hud-toggle" class="hidden s-btn s-btn-slate px-2 py-1 text-[11px]" title="조립 패널 숨기기/열기">👁️ 집중뷰</button>
       <button id="btn-mute" class="s-btn s-btn-slate px-2 py-1 text-xs" aria-label="음소거 토글">🔊</button>
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE: FULL-SCREEN 3D CANVAS IN STUDIO MODE / LANDSCAPE SPLIT IN OTHER TABS -->
+  <!-- MAIN MULTI-SCREEN WORKSPACE -->
   <div class="main-split">
-    <!-- INTERACTIVE 3D MODELING STUDIO VIEWPORT -->
+    <!-- 0) INTERACTIVE SUNNY RETRO GARAGE HUB (Main Entry Scene!) -->
+    <section id="garage-hub-view" class="hub-view">
+      <canvas id="hub-diorama-canvas" class="block w-full h-full"></canvas>
+
+      <!-- Clickable Building Hotspots on the Retro Garage Diorama -->
+      <button data-goto-screen="studio" class="hub-hotspot hub-bob" style="left: 50%; top: 52%;">
+        <div class="glass-panel rounded-xl px-3.5 py-2 text-center border-[3px] border-slate-900 bg-[#fffdf4]">
+          <div class="text-xs font-bold text-red-600">🛠️ 3D 조립 차고</div>
+          <div class="text-[10px] text-slate-600 font-bold">클릭하여 3D 머신 조립</div>
+        </div>
+      </button>
+
+      <button data-goto-screen="lab" class="hub-hotspot" style="left: 20%; top: 38%;">
+        <div class="glass-panel rounded-xl px-3 py-1.5 text-center bg-[#eff6ff]">
+          <div class="text-xs font-bold text-blue-700">🔬 공학 연구소</div>
+          <div class="text-[10px] text-slate-600">부품 개발 · 다이노</div>
+        </div>
+      </button>
+
+      <button data-goto-screen="race" class="hub-hotspot" style="left: 80%; top: 36%;">
+        <div class="glass-panel rounded-xl px-3.5 py-2 text-center bg-[#fef3c7]">
+          <div class="text-xs font-bold text-amber-700">🏁 월드 그랑프리</div>
+          <div class="text-[10px] text-slate-700 font-bold">3레인 3D 서킷 출전!</div>
+        </div>
+      </button>
+
+      <button data-goto-screen="garage" class="hub-hotspot" style="left: 22%; top: 72%;">
+        <div class="glass-panel rounded-xl px-3 py-1.5 text-center bg-[#f0fdf4]">
+          <div class="text-xs font-bold text-emerald-700">🚗 차고 라인업</div>
+          <div class="text-[10px] text-slate-600">머신 교체 · 신차 제작</div>
+        </div>
+      </button>
+
+      <button data-goto-screen="mgmt" class="hub-hotspot" style="left: 79%; top: 72%;">
+        <div class="glass-panel rounded-xl px-3 py-1.5 text-center bg-[#fdf4ff]">
+          <div class="text-xs font-bold text-purple-700">🏢 기지 · 스폰서</div>
+          <div class="text-[10px] text-slate-600">시설 증축 · 지원금</div>
+        </div>
+      </button>
+
+      <!-- Bottom-Left Hub Tip Banner -->
+      <div class="pointer-events-none absolute top-3 left-3 z-20 glass-panel rounded-lg px-3 py-1.5 text-xs font-bold text-slate-800">
+        🌟 <span class="text-blue-700">TOMICA LAB GP</span> 기지에 오신 것을 환영합니다! 원하는 건물을 클릭해 이동하세요. <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 text-[10px]">연습모드: 자금 무한 ∞</span>
+      </div>
+    </section>
+
+    <!-- 1) INTERACTIVE 3D MODELING STUDIO VIEWPORT (Full-Screen in studio mode!) -->
     <section class="viewport-pane" id="studio-viewport-wrap">
       <canvas id="studio-3d-canvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
       <div class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-10 hidden sm:block">
-        <div class="text-[10px] text-slate-300/80 bg-slate-950/45 border border-slate-700/50 rounded-full px-3 py-0.5 backdrop-blur-sm">
+        <div class="text-[10px] font-bold text-slate-800 bg-white/85 border-2 border-slate-800 rounded-full px-3 py-0.5 shadow">
           드래그: 360° 회전 · 스크롤: 확대/축소 · 3D 파츠 클릭: 바로 조립
         </div>
       </div>
     </section>
 
     <!-- LEFT FLOATING 9-SLOT ASSEMBLY RAIL (Studio Mode Only) -->
-    <aside id="studio-slot-rail" class="slot-rail glass-panel p-1.5 overflow-hidden">
-      <div class="text-[10px] font-tech font-bold text-emerald-300 px-1.5 py-1 border-b border-slate-700/70 flex items-center justify-between shrink-0">
+    <aside id="studio-slot-rail" class="slot-rail retro-surface glass-panel p-1.5 overflow-hidden">
+      <div class="text-[10px] font-tech font-bold text-blue-700 px-1.5 py-1 border-b-2 border-slate-300 flex items-center justify-between shrink-0">
         <span>9-SLOT</span>
-        <span class="text-[9px] text-slate-400">클릭 조립</span>
+        <span class="text-[9px] text-slate-500">클릭 조립</span>
       </div>
       <div id="slot-rail-list" class="studio-scroll flex-1 min-h-0 py-1 space-y-1"></div>
     </aside>
 
-    <!-- RIGHT FLOATING INSPECTOR DRAWER (Studio) / RIGHT PANEL (Other Tabs) -->
-    <section class="inspector-pane">
-      <div class="shrink-0 bg-slate-900/90 border-b border-slate-700/80 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+    <!-- RIGHT FLOATING INSPECTOR DRAWER (Studio) / FULL-WIDTH RETRO SCREEN (Lab, Garage, Race, Mgmt) -->
+    <section class="inspector-pane retro-surface">
+      <div class="shrink-0 bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] border-b-2 border-[#1e293b] px-3 py-1.5 flex items-center justify-between gap-2 text-white">
         <div class="flex items-center gap-1.5 min-w-0">
           <span id="panel-icon" class="text-sm">🛠️</span>
-          <h2 id="panel-title" class="font-bold text-xs sm:text-sm text-white truncate">3D 조립</h2>
+          <h2 id="panel-title" class="font-bold text-xs sm:text-sm keep-white text-white truncate">3D 조립</h2>
         </div>
         <div id="panel-actions" class="flex items-center gap-1 shrink-0"></div>
       </div>
 
       <!-- Independently Scrollable Panel Body -->
-      <div id="panel-body" class="studio-scroll flex-1 min-h-0 p-2.5 space-y-2.5"></div>
+      <div id="panel-body" class="studio-scroll flex-1 min-h-0 p-3 space-y-2.5 max-w-[1180px] w-full mx-auto"></div>
     </section>
   </div>
 
-  <!-- BOTTOM FLOATING LANDSCAPE DOCK: 3D CONTROLS + TELEMETRY + NAVIGATION -->
-  <footer class="hud-bar bottom-dock border-t-2 border-b-0 shrink-0 z-30 px-2 py-1 flex items-center justify-between gap-2">
-    <!-- Left: 3D Workbench Controls -->
-    <div class="flex items-center gap-1 shrink-0">
+  <!-- BOTTOM RETRO DOCK: 3D CONTROLS (Studio) + TELEMETRY + SCREEN NAV -->
+  <footer class="hud-bar bottom-dock border-t-3 border-b-0 shrink-0 z-30 px-2 py-1 flex items-center justify-between gap-2">
+    <!-- Left: 3D Workbench Controls (visible in studio mode) -->
+    <div class="studio-only-ctrl flex items-center gap-1 shrink-0">
       <button id="btn-3d-test" class="s-btn s-btn-emerald px-2 py-1 text-[11px] font-tech">▶ TEST</button>
       <button id="btn-3d-explode" class="s-btn s-btn-slate px-2 py-1 text-[11px]">🔧 분해조립</button>
       <button id="btn-3d-spin" class="s-btn s-btn-cyan px-2 py-1 text-[11px]">🔄 회전</button>
@@ -370,91 +526,94 @@
     </div>
 
     <!-- Center: Compact 6-Stat Live Telemetry Strip -->
-    <div class="hidden md:grid grid-cols-6 gap-2 flex-1 max-w-[460px] px-2 py-0.5 rounded-lg bg-slate-950/70 border border-slate-700/80 text-[10px]">
+    <div class="hidden md:grid grid-cols-6 gap-2 flex-1 max-w-[480px] px-2.5 py-0.5 rounded-lg bg-[#fffdf4] border-2 border-[#1e293b] text-[10px] text-slate-900">
       <div>
-        <div class="flex justify-between"><span class="text-slate-400">최고속</span><span id="st-spd" class="font-tech font-bold text-red-400">0</span></div>
+        <div class="flex justify-between"><span class="text-slate-600 font-bold">최고속</span><span id="st-spd" class="font-tech font-bold text-red-600">0</span></div>
         <div class="stat-bg !h-1.5"><div id="bar-spd" class="stat-fill bg-red-500" style="width:30%"></div></div>
       </div>
       <div>
-        <div class="flex justify-between"><span class="text-slate-400">가속</span><span id="st-acc" class="font-tech font-bold text-amber-400">0</span></div>
+        <div class="flex justify-between"><span class="text-slate-600 font-bold">가속</span><span id="st-acc" class="font-tech font-bold text-amber-600">0</span></div>
         <div class="stat-bg !h-1.5"><div id="bar-acc" class="stat-fill bg-amber-400" style="width:30%"></div></div>
       </div>
       <div>
-        <div class="flex justify-between"><span class="text-slate-400">코너</span><span id="st-crn" class="font-tech font-bold text-cyan-400">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-crn" class="stat-fill bg-cyan-400" style="width:30%"></div></div>
+        <div class="flex justify-between"><span class="text-slate-600 font-bold">코너</span><span id="st-crn" class="font-tech font-bold text-sky-600">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-crn" class="stat-fill bg-sky-500" style="width:30%"></div></div>
       </div>
       <div>
-        <div class="flex justify-between"><span class="text-slate-400">안정</span><span id="st-stb" class="font-tech font-bold text-emerald-400">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-stb" class="stat-fill bg-emerald-400" style="width:30%"></div></div>
+        <div class="flex justify-between"><span class="text-slate-600 font-bold">안정</span><span id="st-stb" class="font-tech font-bold text-emerald-600">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-stb" class="stat-fill bg-emerald-500" style="width:30%"></div></div>
       </div>
       <div>
-        <div class="flex justify-between"><span class="text-slate-400">전지</span><span id="st-bat" class="font-tech font-bold text-violet-400">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-bat" class="stat-fill bg-violet-400" style="width:30%"></div></div>
+        <div class="flex justify-between"><span class="text-slate-600 font-bold">전지</span><span id="st-bat" class="font-tech font-bold text-violet-600">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-bat" class="stat-fill bg-violet-500" style="width:30%"></div></div>
       </div>
       <div>
-        <div class="flex justify-between"><span class="text-slate-400">중량</span><span id="st-wgt" class="font-tech font-bold text-slate-200">110g</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-wgt" class="stat-fill bg-slate-400" style="width:50%"></div></div>
+        <div class="flex justify-between"><span class="text-slate-600 font-bold">중량</span><span id="st-wgt" class="font-tech font-bold text-slate-800">110g</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-wgt" class="stat-fill bg-slate-500" style="width:50%"></div></div>
       </div>
     </div>
 
-    <!-- Right: 5-Tab Navigation -->
+    <!-- Right: Multi-Screen Navigation -->
     <nav class="flex items-center gap-1 shrink-0">
+      <button data-tab="hub" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
+        <span>🏠</span><span>차고허브</span>
+      </button>
       <button data-tab="studio" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🛠️</span><span>조립</span>
+        <span>🛠️</span><span>3D조립</span>
       </button>
       <button data-tab="lab" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🔬</span><span>연구</span>
+        <span>🔬</span><span>연구소</span>
       </button>
       <button data-tab="garage" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🚗</span><span>차고</span>
+        <span>🚗</span><span>라인업</span>
       </button>
       <button data-tab="race" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
         <span>🏁</span><span>대회</span>
       </button>
       <button data-tab="mgmt" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🏢</span><span>시설</span>
+        <span>🏢</span><span>기지</span>
       </button>
     </nav>
   </footer>
 </div>
 
-<!-- ==================== CIRCUIT RACE MODAL (3D CUSTOM CAR RACING!) ==================== -->
-<div id="race-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-950/90 backdrop-blur-sm">
-  <div class="w-full max-w-[980px] rounded-xl overflow-hidden border-2 border-slate-600 shadow-2xl flex flex-col max-h-[96dvh] bg-slate-900">
+<!-- ==================== CIRCUIT RACE MODAL (3D 3-LANE CUSTOM CAR RACING!) ==================== -->
+<div id="race-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-3 bg-slate-900/70 backdrop-blur-sm">
+  <div class="w-full max-w-[1060px] rounded-xl overflow-hidden border-[3px] border-[#1e293b] shadow-2xl flex flex-col max-h-[96dvh] bg-[#fffdf4]">
     <!-- Race Top Strip -->
-    <div class="bg-slate-950 px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-700 text-xs sm:text-sm">
+    <div class="bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-3 py-2 flex items-center justify-between gap-2 border-b-[3px] border-[#1e293b] text-xs sm:text-sm text-white">
       <div class="flex items-center gap-2 min-w-0">
         <span id="race-flag" class="text-lg">🇰🇷</span>
         <span id="race-title" class="font-bold text-white truncate">서울 미니 서킷</span>
-        <span id="race-lap-badge" class="font-tech font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950 shrink-0">LAP 1/2</span>
+        <span id="race-lap-badge" class="font-tech font-bold px-2 py-0.5 rounded bg-amber-300 border-2 border-[#1e293b] text-slate-950 shrink-0">LAP 1/2</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="btn-race-speed" class="s-btn s-btn-slate px-2 py-0.5 text-xs font-tech">1x 배속</button>
-        <span id="race-clock" class="font-tech bg-slate-800 border border-slate-600 px-2 py-0.5 rounded text-cyan-300">00:00.0</span>
-        <span id="race-status" class="text-amber-300 font-bold">예선</span>
+        <span id="race-clock" class="font-tech bg-[#fffdf4] border-2 border-[#1e293b] px-2 py-0.5 rounded text-slate-900 font-bold">00:00.0</span>
+        <span id="race-status" class="bg-amber-300 text-slate-900 border-2 border-[#1e293b] px-2 py-0.5 rounded font-bold text-xs">예선</span>
       </div>
     </div>
 
     <!-- Track Canvas -->
-    <div class="relative w-full flex-1 bg-[#2a5c34] overflow-hidden min-h-[260px]">
+    <div class="relative w-full flex-1 bg-[#4ade80] overflow-hidden min-h-[280px]">
       <canvas id="race-canvas" class="block w-full"></canvas>
 
       <!-- Starting Traffic Gantry -->
-      <div id="traffic-lights" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-slate-900 border-2 border-slate-500 rounded-lg px-3 py-2 flex items-center gap-2.5 shadow-2xl">
+      <div id="traffic-lights" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-slate-900 border-[3px] border-amber-300 rounded-lg px-3 py-2 flex items-center gap-2.5 shadow-2xl">
         <div id="tl-1" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-700 border-2 border-black"></div>
         <div id="tl-2" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-700 border-2 border-black"></div>
         <div id="tl-3" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-700 border-2 border-black"></div>
       </div>
 
       <!-- Qualifying Board -->
-      <div id="quali-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center p-3 bg-slate-950/55">
+      <div id="quali-overlay" class="retro-surface hidden absolute inset-0 z-20 flex items-center justify-center p-3 bg-slate-900/45">
         <div class="race-board w-full max-w-[460px] pop-in">
-          <div id="quali-header" class="bg-gradient-to-r from-sky-700 to-indigo-700 px-4 py-2 font-bold text-white text-center border-b border-sky-400">
+          <div id="quali-header" class="bg-gradient-to-r from-[#2563eb] to-[#0284c7] px-4 py-2 font-bold keep-white text-white text-center border-b-2 border-[#1e293b]">
             🏁 공식 예선 타임 어택
           </div>
-          <div class="p-3 space-y-2">
+          <div class="p-3 space-y-2 bg-[#fffdf4]">
             <div id="quali-list" class="space-y-1"></div>
-            <div class="text-xs text-slate-300 text-center" id="quali-sub">그리드 배정 중...</div>
+            <div class="text-xs text-slate-600 text-center font-bold" id="quali-sub">그리드 배정 중...</div>
             <div class="flex justify-end">
               <button id="btn-skip-quali" class="s-btn s-btn-amber px-4 py-1.5 text-xs sm:text-sm">바로 출발 ▶</button>
             </div>
@@ -463,63 +622,64 @@
       </div>
 
       <!-- Race Results Board -->
-      <div id="result-overlay" class="hidden absolute inset-0 z-30 flex items-center justify-center p-3 bg-slate-950/65">
+      <div id="result-overlay" class="retro-surface hidden absolute inset-0 z-30 flex items-center justify-center p-3 bg-slate-900/50">
         <div class="race-board w-full max-w-[500px] max-h-[92%] flex flex-col pop-in">
-          <div id="res-header" class="bg-gradient-to-r from-amber-600 to-red-600 px-4 py-2 font-bold text-white text-center border-b border-amber-300">
+          <div id="res-header" class="bg-gradient-to-r from-[#f59e0b] to-[#ef4444] px-4 py-2 font-bold keep-white text-white text-center border-b-2 border-[#1e293b]">
             🏆 결승 레이스 결과
           </div>
-          <div class="studio-scroll p-3.5 space-y-3">
-            <div class="flex items-center justify-between gap-3 bg-slate-800/80 border border-slate-700 rounded-lg p-3">
+          <div class="studio-scroll p-3.5 space-y-3 bg-[#fffdf4]">
+            <div class="flex items-center justify-between gap-3 bg-amber-100 border-2 border-[#1e293b] rounded-lg p-3">
               <div class="flex items-center gap-3">
                 <div id="res-trophy" class="text-4xl">🏆</div>
                 <div>
-                  <div id="res-title" class="text-xl sm:text-2xl font-bold text-white">1위 우승!</div>
-                  <div id="res-sub" class="text-xs text-slate-300"></div>
+                  <div id="res-title" class="text-xl sm:text-2xl font-bold text-slate-900">1위 우승!</div>
+                  <div id="res-sub" class="text-xs text-slate-700"></div>
                 </div>
               </div>
               <div class="text-right font-tech">
-                <div id="res-gold" class="text-amber-400 font-bold text-base">+400 G</div>
-                <div id="res-rp" class="text-cyan-300 font-bold text-sm">+35 RP</div>
+                <div id="res-gold" class="text-amber-600 font-bold text-base">+400 G</div>
+                <div id="res-rp" class="text-sky-700 font-bold text-sm">+35 RP</div>
               </div>
             </div>
 
             <div id="res-standings" class="space-y-1"></div>
 
-            <div id="res-analysis" class="bg-slate-800/70 border border-slate-700 rounded-lg p-2.5 text-xs text-slate-300"></div>
+            <div id="res-analysis" class="bg-sky-50 border-2 border-slate-400 rounded-lg p-2.5 text-xs text-slate-700"></div>
 
             <div class="flex gap-2">
               <button id="btn-res-repair" class="hidden s-btn s-btn-emerald py-2 text-xs sm:text-sm px-3">🔧 파츠 수리</button>
               <button id="btn-res-again" class="s-btn s-btn-cyan py-2 text-xs sm:text-sm flex-1">🔄 재도전</button>
-              <button id="btn-res-close" class="s-btn s-btn-amber py-2 text-xs sm:text-sm flex-1">🛠️ 조립실 복귀</button>
+              <button id="btn-res-close" class="s-btn s-btn-amber py-2 text-xs sm:text-sm flex-1">🏠 돌아가기</button>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Live Telemetry Dashboard (Read-only engineering telemetry) -->
-    <div class="bg-slate-950 border-t border-slate-700 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <!-- Bottom Retro Live Telemetry & Boost Dashboard -->
+    <div class="bg-[#fef7e0] border-t-[3px] border-[#1e293b] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-slate-900">
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-1.5">
-          <span id="dash-rank" class="font-tech font-bold text-xl text-amber-400">1위</span>
-          <span id="dash-gear" class="font-tech text-xs px-1.5 py-0.5 rounded bg-sky-600 text-white font-bold">G1</span>
+          <span id="dash-rank" class="font-tech font-bold text-xl text-red-600">1위</span>
+          <span id="dash-gear" class="font-tech text-xs px-1.5 py-0.5 rounded bg-blue-600 border border-slate-900 text-white font-bold">G1</span>
         </div>
         <div>
-          <div class="text-[10px] text-slate-400 leading-none mb-1">RPM</div>
+          <div class="text-[10px] text-slate-600 font-bold leading-none mb-1">RPM</div>
           <div id="dash-rpm-leds" class="flex gap-0.5"></div>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-race-boost" class="s-btn s-btn-red px-2.5 py-1 text-xs font-bold">🔥 부스트 (1회)</button>
         <button id="btn-race-pit-bat" class="hidden s-btn s-btn-emerald px-2 py-1 text-[11px] font-bold animate-pulse">🔋 예비전지 교체</button>
         <div class="w-24 sm:w-32">
-          <div class="flex justify-between text-[10px] text-slate-400 mb-0.5"><span>BATTERY</span><span id="dash-bat-txt">100%</span></div>
-          <div class="stat-bg"><div id="dash-bat-bar" class="stat-fill bg-emerald-400" style="width:100%"></div></div>
+          <div class="flex justify-between text-[10px] text-slate-700 font-bold mb-0.5"><span>BATTERY</span><span id="dash-bat-txt">100%</span></div>
+          <div class="stat-bg"><div id="dash-bat-bar" class="stat-fill bg-emerald-500" style="width:100%"></div></div>
         </div>
         <div class="text-right font-tech">
-          <div class="text-[10px] text-slate-400 leading-none">SCALE SPEED</div>
-          <div class="text-lg sm:text-xl font-bold text-amber-300 leading-tight">
-            <span id="dash-speed">0</span><span class="text-xs text-slate-400 ml-0.5">km/h</span>
+          <div class="text-[10px] text-slate-600 font-bold leading-none">SCALE SPEED</div>
+          <div class="text-lg sm:text-xl font-bold text-red-600 leading-tight">
+            <span id="dash-speed">0</span><span class="text-xs text-slate-600 ml-0.5">km/h</span>
           </div>
         </div>
       </div>
@@ -785,9 +945,11 @@
     };
   }
 
+  const INFINITE_PRACTICE_MODE = true;
+
   const defaultState = () => ({
-    gold: 1600,
-    rp: 90,
+    gold: 99999999,
+    rp: 99999,
     unlocked: {
       bodies: ['cybertruck', 'volvo_c40', 'gt_coupe', 'rally_hatch'],
       chassis: ['std_abs'],
@@ -807,7 +969,7 @@
     pendingGold: 120,
     pendingRP: 10,
     muted: false,
-    tab: 'studio',
+    tab: 'hub',
     labCat: 'bodies',
     trayCat: 'all',
     studioSub: 'parts', // 'parts' | 'tray' | 'paint'
@@ -831,6 +993,9 @@
         }
         return {
           ...def, ...p,
+          tab: 'hub',
+          gold: INFINITE_PRACTICE_MODE ? 99999999 : (p.gold ?? def.gold),
+          rp: INFINITE_PRACTICE_MODE ? 99999 : (p.rp ?? def.rp),
           unlocked: mergedUnlocked,
           partWear: { ...(p.partWear || {}) },
           partUpgrades: { ...(p.partUpgrades || {}) },
@@ -841,7 +1006,13 @@
     } catch (e) {}
     return defaultState();
   }
-  function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function saveState() {
+    if (INFINITE_PRACTICE_MODE) {
+      state.gold = 99999999;
+      state.rp = 99999;
+    }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
 
   // ==================== AUDIO ====================
   let audioCtx = null;
@@ -1996,10 +2167,10 @@
         const pmrem = new THREE.PMREMGenerator(r);
         pmrem.compileEquirectangularShader();
         const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x0f172a);
+        envScene.background = new THREE.Color(0x93c5fd);
         const softboxMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const coolBoxMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd });
-        const warmBoxMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+        const coolBoxMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+        const warmBoxMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
         const topBox = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), softboxMat);
         topBox.position.set(0, 7, 0); topBox.rotation.x = Math.PI / 2; envScene.add(topBox);
         const leftBox = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), coolBoxMat);
@@ -2021,7 +2192,7 @@
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.15;
 
       scene = new THREE.Scene();
       const envTex = buildStudioEnvMap(renderer);
@@ -2029,35 +2200,35 @@
 
       cam = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
 
-      scene.add(new THREE.HemisphereLight(0xf0f9ff, 0x1e293b, 0.85));
-      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, 1.05));
+      const key = new THREE.DirectionalLight(0xffffff, 1.3);
       key.position.set(5, 9, 6); scene.add(key);
-      const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+      const rim = new THREE.DirectionalLight(0xbae6fd, 0.75);
       rim.position.set(-6, 5, -5); scene.add(rim);
-      const warm = new THREE.DirectionalLight(0xfef08a, 0.42);
+      const warm = new THREE.DirectionalLight(0xfef08a, 0.45);
       warm.position.set(4, 2, -6); scene.add(warm);
 
-      // Precision Construct Turntable Pad + Soft Contact Shadow
+      // Sunny Retro Pit Workbench Turntable Pad + Soft Contact Shadow
       const padGroup = new THREE.Group();
       const disk = new THREE.Mesh(
         new THREE.CylinderGeometry(2.65, 2.88, 0.24, 48),
-        new THREE.MeshStandardMaterial({ color: 0x162033, metalness: 0.72, roughness: 0.32 })
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.42 })
       );
       disk.position.y = -0.13; padGroup.add(disk);
 
       const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(2.62, 0.045, 12, 64),
-        new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.75 })
+        new THREE.TorusGeometry(2.62, 0.055, 12, 64),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.35, roughness: 0.35 })
       );
       ring.rotation.x = Math.PI / 2; ring.position.y = -0.01; padGroup.add(ring);
 
       const innerRing = new THREE.Mesh(
-        new THREE.TorusGeometry(1.92, 0.018, 8, 48),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 })
+        new THREE.TorusGeometry(1.92, 0.022, 8, 48),
+        new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.3, roughness: 0.4 })
       );
       innerRing.rotation.x = Math.PI / 2; innerRing.position.y = 0.002; padGroup.add(innerRing);
 
-      const grid = new THREE.GridHelper(4.4, 14, 0x10b981, 0x283548);
+      const grid = new THREE.GridHelper(4.4, 14, 0x2563eb, 0x93c5fd);
       grid.position.y = 0.005; padGroup.add(grid);
 
       // Soft contact shadow disc under the car
@@ -2363,6 +2534,233 @@
     saveState(); studio3D.updateBenchUI(); render();
   }
 
+  // ==================== SUNNY RETRO GARAGE HUB DIORAMA ====================
+  const hubDiorama = (() => {
+    let canvas, ctx, running = false;
+
+    function init() {
+      canvas = document.getElementById('hub-diorama-canvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      const resize = () => {
+        const p = canvas.parentElement;
+        if (!p) return;
+        const w = Math.max(320, p.clientWidth);
+        const h = Math.max(240, p.clientHeight);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+        new ResizeObserver(resize).observe(canvas.parentElement);
+      }
+      if (!running) {
+        running = true;
+        requestAnimationFrame(draw);
+      }
+    }
+
+    function drawBuilding(x, y, w, h, roofCol, wallCol, stripeCol) {
+      // Ground shadow
+      ctx.fillStyle = 'rgba(30,41,59,0.22)';
+      ctx.beginPath(); ctx.roundRect(x - w / 2 + 8, y - h / 2 + 10, w, h, 8); ctx.fill();
+      // Wall
+      ctx.fillStyle = wallCol;
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 6); ctx.fill(); ctx.stroke();
+      // Roof
+      ctx.fillStyle = roofCol;
+      ctx.beginPath();
+      ctx.moveTo(x - w / 2 - 8, y - h / 2 + 12);
+      ctx.lineTo(x, y - h / 2 - 22);
+      ctx.lineTo(x + w / 2 + 8, y - h / 2 + 12);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Striped awning
+      if (stripeCol) {
+        const awY = y - h / 2 + 10;
+        const stripes = 6;
+        const sw = w / stripes;
+        for (let i = 0; i < stripes; i++) {
+          ctx.fillStyle = i % 2 === 0 ? stripeCol : '#ffffff';
+          ctx.fillRect(x - w / 2 + i * sw, awY, sw, 11);
+        }
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+        ctx.strokeRect(x - w / 2, awY, w, 11);
+      }
+    }
+
+    function drawTree(x, y, r) {
+      ctx.fillStyle = 'rgba(30,41,59,0.2)';
+      ctx.beginPath(); ctx.ellipse(x + 2, y + r * 0.9, r * 0.8, r * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(x - 4, y + 2, 8, r * 0.9);
+      ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x, y - 2, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#86efac';
+      ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.35, r * 0.32, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function draw(now) {
+      requestAnimationFrame(draw);
+      if (state.tab !== 'hub' || !ctx) return;
+      const w = canvas.width, h = canvas.height, t = now * 0.001;
+      const horizonY = h * 0.25;
+
+      // 1. Sunny Sky & Drifting Retro Clouds
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, '#38bdf8');
+      skyGrad.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY + 10);
+
+      // Sun
+      ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(w * 0.90, h * 0.11, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Clouds
+      for (let i = 0; i < 5; i++) {
+        const cx = ((t * (10 + i * 3) + i * 260) % (w + 180)) - 90;
+        const cy = h * (0.07 + (i % 3) * 0.045);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+        ctx.arc(cx + 18, cy - 6, 22, 0, Math.PI * 2);
+        ctx.arc(cx + 38, cy, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Distant hills
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 4);
+      for (let x = 0; x <= w; x += 60) {
+        ctx.lineTo(x, horizonY - 12 - Math.sin(x * 0.009) * 14);
+      }
+      ctx.lineTo(w, horizonY + 12); ctx.closePath(); ctx.fill();
+
+      // 2. Kairosoft Checkered Grass Lawn
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(0, horizonY, w, h - horizonY);
+      ctx.fillStyle = '#86efac';
+      const tile = 44;
+      for (let gx = 0; gx < w; gx += tile) {
+        for (let gy = Math.floor(horizonY); gy < h; gy += tile) {
+          if (((Math.floor(gx / tile) + Math.floor(gy / tile)) & 1) === 0) {
+            ctx.fillRect(gx, gy, tile, tile);
+          }
+        }
+      }
+
+      // 3. Connecting Asphalt Base Roads (Center Pit Garage Hub -> 4 Facilities)
+      const cx = w * 0.50, cy = h * 0.56;
+      const pts = [
+        [w * 0.20, h * 0.42],
+        [w * 0.80, h * 0.40],
+        [w * 0.22, h * 0.74],
+        [w * 0.79, h * 0.74]
+      ];
+      ctx.lineCap = 'round';
+      pts.forEach(([px, py]) => {
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 42;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 34;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.setLineDash([10, 10]);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.setLineDash([]);
+      });
+      // Central paved plaza under Pit Garage
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 16, 150, 74, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // 4. Buildings!
+      // A) Top-Left: R&D Engineering Lab + Spinning Wind Tunnel Fan
+      const lx = w * 0.20, ly = h * 0.42;
+      drawBuilding(lx, ly, 128, 76, '#2563eb', '#eff6ff', '#38bdf8');
+      ctx.save(); ctx.translate(lx + 46, ly - 16); ctx.rotate(t * 4.5);
+      ctx.fillStyle = '#0ea5e9'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+      for (let b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.fillRect(-3, -16, 6, 16); }
+      ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // B) Top-Right: Grand Prix Circuit Gate + Mini Zooming Cars
+      const rx = w * 0.80, ry = h * 0.40;
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 26;
+      ctx.beginPath(); ctx.ellipse(rx, ry + 10, 96, 42, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.ellipse(rx, ry + 10, 96, 42, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      // Animated mini cars on the preview track
+      ['#ef4444', '#f59e0b', '#2563eb'].forEach((col, i) => {
+        const ang = t * (1.8 + i * 0.25) + i * 2.1;
+        const mx = rx + Math.cos(ang) * 96, my = ry + 10 + Math.sin(ang) * 42;
+        ctx.fillStyle = col; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(mx - 8, my - 5, 16, 10, 3); ctx.fill(); ctx.stroke();
+      });
+      // Checkered GP Arch
+      ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+      ctx.fillRect(rx - 52, ry - 48, 104, 18); ctx.strokeRect(rx - 52, ry - 48, 104, 18);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px "Galmuri11", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('GRAND PRIX', rx, ry - 35);
+
+      // C) Bottom-Left: Car Lineup Parking Lot
+      const gx = w * 0.22, gy = h * 0.74;
+      ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(gx - 85, gy - 40, 170, 80, 10); ctx.fill(); ctx.stroke();
+      const cars = state.garage || [];
+      cars.slice(0, 6).forEach((c, i) => {
+        const px = gx - 58 + (i % 3) * 58;
+        const py = gy - 16 + Math.floor(i / 3) * 34;
+        ctx.fillStyle = c.primaryColor || '#ef4444'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(px - 16, py - 9, 32, 18, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 6, py - 6, 12, 12);
+      });
+
+      // D) Bottom-Right: Base HQ & Sponsor Tower
+      const mx = w * 0.79, my = h * 0.74;
+      drawBuilding(mx, my, 134, 82, '#7c3aed', '#faf5ff', '#f59e0b');
+      ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+      ctx.fillRect(mx - 42, my - 2, 84, 24); ctx.strokeRect(mx - 42, my - 2, 84, 24);
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 10px "Galmuri11", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('SPONSOR HQ', mx, my + 14);
+
+      // E) CENTER HERO: Main 3D Pit Assembly Garage with Active Car & Working Mechanic!
+      drawBuilding(cx, cy - 6, 196, 108, '#dc2626', '#fffdf4', '#ef4444');
+      // Open garage bay door
+      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.5;
+      ctx.fillRect(cx - 56, cy - 16, 112, 58); ctx.strokeRect(cx - 56, cy - 16, 112, 58);
+      // Active car parked on lift inside the garage!
+      const actCar = getActiveCar();
+      ctx.fillStyle = actCar.primaryColor || '#cbd5e1'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(cx - 34, cy + 4, 68, 26, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(cx - 14, cy + 8, 28, 16);
+      // Wheels
+      ctx.fillStyle = '#111827';
+      [[-24, 3], [16, 3], [-24, 27], [16, 27]].forEach(([dx, dy]) => ctx.fillRect(cx + dx, cy + dy, 10, 5));
+      // Animated retro pixel mechanic bouncing next to car!
+      const mechBob = Math.abs(Math.sin(t * 6)) * 5;
+      const mechX = cx + 44, mechY = cy + 16 - mechBob;
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(mechX - 5, mechY - 4, 10, 12);
+      ctx.fillStyle = '#fed7aa'; ctx.beginPath(); ctx.arc(mechX, mechY - 9, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(mechX - 7, mechY - 15, 14, 4);
+      // Sparkle when working
+      if (Math.sin(t * 12) > 0.4) {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(cx + 30, cy + 8 - mechBob, 4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Decorative trees around base
+      [[0.07, 0.34, 18], [0.09, 0.62, 16], [0.36, 0.31, 15], [0.64, 0.31, 16], [0.92, 0.56, 18], [0.50, 0.86, 15], [0.08, 0.86, 17], [0.92, 0.86, 17]].forEach(([fx, fy, r]) => {
+        drawTree(w * fx, h * fy, r);
+      });
+    }
+
+    return { init };
+  })();
+
   // ==================== UI RENDERING ====================
   function updateHUD() {
     const car = getActiveCar();
@@ -2370,8 +2768,8 @@
     const wins = Object.values(state.trophies).filter(r => r === 1).length;
 
     document.getElementById('hud-rank').textContent = String(1 + wins);
-    document.getElementById('hud-rp').textContent = `${state.rp.toLocaleString()} RP`;
-    document.getElementById('hud-gold').textContent = `${state.gold.toLocaleString()} G`;
+    document.getElementById('hud-rp').textContent = INFINITE_PRACTICE_MODE ? '∞ RP' : `${state.rp.toLocaleString()} RP`;
+    document.getElementById('hud-gold').textContent = INFINITE_PRACTICE_MODE ? '∞ G' : `${state.gold.toLocaleString()} G`;
     document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
 
     const bodyPart = findPart('bodies', car.bodyId);
@@ -2401,16 +2799,24 @@
 
     const shell = document.getElementById('app-shell');
     if (shell) {
+      const isHub = state.tab === 'hub';
       const isStudio = state.tab === 'studio';
+      const isPanel = !isHub && !isStudio;
+      shell.classList.toggle('mode-hub', isHub);
       shell.classList.toggle('mode-studio', isStudio);
+      shell.classList.toggle('mode-panel', isPanel);
       shell.classList.toggle('hud-hidden', isStudio && !!state.studioHudHidden);
+
+      const backBtn = document.getElementById('btn-back-hub');
+      if (backBtn) backBtn.classList.toggle('hidden', isHub);
+
       const hudBtn = document.getElementById('btn-hud-toggle');
       if (hudBtn) {
         hudBtn.classList.toggle('hidden', !isStudio);
         hudBtn.textContent = state.studioHudHidden ? '🛠️ 패널열기' : '👁️ 집중뷰';
         hudBtn.className = `s-btn ${state.studioHudHidden ? 's-btn-cyan' : 's-btn-slate'} px-2 py-1 text-[11px]${isStudio ? '' : ' hidden'}`;
       }
-      requestAnimationFrame(() => studio3D.resize());
+      if (isStudio) requestAnimationFrame(() => studio3D.resize());
     }
   }
 
@@ -2427,18 +2833,18 @@
       const lv = getPartLv(sl.cat, pid);
       const isEmpty = !pid || pid === 'none' || pid === 'roller_none';
       const warnMissing = sl.required && !pid;
-      const hpCol = hp < 35 ? 'bg-red-500' : hp < 70 ? 'bg-amber-400' : 'bg-emerald-400';
+      const hpCol = hp < 35 ? 'bg-red-500' : hp < 70 ? 'bg-amber-400' : 'bg-emerald-500';
       return `
-        <button data-rail-slot="${sl.key}" class="w-full rounded-lg px-2 py-1.5 text-left border transition ${active ? 'bg-cyan-950/90 border-cyan-400 ring-1 ring-cyan-400/50' : warnMissing ? 'bg-red-950/60 border-red-500' : 'bg-slate-900/75 border-slate-700/80 hover:border-slate-500'}">
+        <button data-rail-slot="${sl.key}" class="w-full rounded-lg px-2 py-1.5 text-left border-2 transition ${active ? 'bg-blue-100 border-blue-600' : warnMissing ? 'bg-red-100 border-red-500' : 'bg-white border-slate-300 hover:border-blue-400'}">
           <div class="flex items-center justify-between gap-1 text-[10px]">
-            <span class="font-bold text-slate-200 truncate">${sl.icon} ${sl.short}</span>
-            ${lv > 0 ? `<span class="px-1 rounded bg-amber-500/20 text-amber-300 font-tech font-bold">+${lv}</span>` : ''}
+            <span class="font-bold text-slate-900 truncate">${sl.icon} ${sl.short}</span>
+            ${lv > 0 ? `<span class="px-1 rounded bg-amber-200 text-amber-900 font-tech font-bold">+${lv}</span>` : ''}
           </div>
-          <div class="text-[10px] truncate mt-0.5 ${warnMissing ? 'text-red-400 font-bold' : isEmpty ? 'text-slate-500' : 'text-slate-300'}">
+          <div class="text-[10px] truncate mt-0.5 ${warnMissing ? 'text-red-600 font-bold' : isEmpty ? 'text-slate-400' : 'text-slate-600'}">
             ${p && !isEmpty ? p.name.replace(' (TOMICA)', '').replace(' (No.22)', '') : (sl.required ? '미장착!' : '미장착')}
           </div>
-          <div class="mt-1 h-1 rounded bg-slate-800 overflow-hidden">
-            <div class="h-full ${isEmpty ? 'bg-slate-700' : hpCol}" style="width:${isEmpty ? 0 : hp}%"></div>
+          <div class="mt-1 h-1.5 rounded bg-slate-200 overflow-hidden border border-slate-400">
+            <div class="h-full ${isEmpty ? 'bg-slate-300' : hpCol}" style="width:${isEmpty ? 0 : hp}%"></div>
           </div>
         </button>
       `;
@@ -2461,14 +2867,16 @@
     const actEl = document.getElementById('panel-actions');
     const body = document.getElementById('panel-body');
 
-    if (state.tab === 'studio') {
+    if (state.tab === 'hub') {
+      return;
+    } else if (state.tab === 'studio') {
       renderSlotRail();
       iconEl.textContent = '🛠️';
       titleEl.textContent = '3D 조립';
       actEl.innerHTML = `
-        <button id="btn-sub-parts" class="s-btn ${state.studioSub === 'parts' ? 's-btn-cyan' : 's-btn-slate'} px-2 py-0.5 text-[11px]">파츠</button>
+        <button id="btn-sub-parts" class="s-btn ${state.studioSub === 'parts' ? 's-btn-amber' : 's-btn-slate'} px-2 py-0.5 text-[11px]">파츠</button>
         <button id="btn-sub-tray" class="s-btn ${state.studioSub === 'tray' ? 's-btn-emerald' : 's-btn-slate'} px-2 py-0.5 text-[11px]">트레이</button>
-        <button id="btn-sub-paint" class="s-btn ${state.studioSub === 'paint' ? 's-btn-amber' : 's-btn-slate'} px-2 py-0.5 text-[11px]">도색</button>
+        <button id="btn-sub-paint" class="s-btn ${state.studioSub === 'paint' ? 's-btn-cyan' : 's-btn-slate'} px-2 py-0.5 text-[11px]">도색</button>
       `;
       document.getElementById('btn-sub-parts').onclick = () => { state.studioSub = 'parts'; sfx.click(); studio3D.rebuildCar(); render(); };
       document.getElementById('btn-sub-tray').onclick = () => { state.studioSub = 'tray'; sfx.click(); studio3D.rebuildCar(); render(); };
@@ -3179,6 +3587,8 @@
     return { pts, total, sample, bounds: { minX, maxX, minY, maxY }, trees };
   }
 
+  const RACE_LANE_OFFSETS = [-40, 0, 40];
+
   function startRaceFlow(course) {
     const checkMissing = validateCarReady(getActiveCar());
     if (checkMissing.length) {
@@ -3202,23 +3612,24 @@
     document.getElementById('race-lap-badge').textContent = `LAP 1/${course.laps}`;
     document.getElementById('race-clock').textContent = '00:00.0';
     document.getElementById('race-status').textContent = '공식 예선';
-    document.getElementById('dash-rpm-leds').innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="w-2 h-3 rounded-sm bg-slate-700 border border-black" data-led="${i}"></div>`).join('');
+    document.getElementById('dash-rpm-leds').innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="w-2 h-3 rounded-sm bg-slate-300 border border-slate-800" data-led="${i}"></div>`).join('');
 
     const canvas = document.getElementById('race-canvas');
-    const w = Math.max(320, Math.min(980, canvas.parentElement.clientWidth || 820));
+    const w = Math.max(360, Math.min(1040, canvas.parentElement.clientWidth || 920));
     canvas.width = w;
-    canvas.height = Math.round(Math.max(260, Math.min(440, window.innerHeight * 0.62)));
+    canvas.height = Math.round(Math.max(280, Math.min(480, window.innerHeight * 0.64)));
 
     const track = buildTrack(course.waypoints);
     const pCar = getActiveCar();
     const pStats = calcCarStats(pCar, true);
 
     const racers = [
-      { id: 'player', isPlayer: true, name: pCar.name, carConfig: pCar, stats: pStats, dist: 0, lateral: -18, speedCur: 0, battery: 100, lap: 1, slipTimer: 0, slips: 0, finished: false, finishTime: 0 },
+      { id: 'player', isPlayer: true, name: pCar.name, carConfig: pCar, stats: pStats, dist: 0, lane: 1, lateral: 0, laneCooldown: 0, boostTimer: 0, speedCur: 0, battery: 100, lap: 1, slipTimer: 0, slips: 0, finished: false, finishTime: 0 },
       ...course.rivals.map((rv, i) => {
         const rs = calcCarStats(rv.car, false);
         const scaled = { spd: rs.spd * rv.scale, acc: rs.acc * rv.scale, crn: rs.crn * rv.scale, stb: rs.stb * rv.scale, bat: rs.bat * rv.scale };
-        return { id: 'rv_' + i, isPlayer: false, name: rv.name, carConfig: rv.car, stats: scaled, dist: 0, lateral: [-18, 18, -18, 18][i + 1] || 18, speedCur: 0, battery: 100, lap: 1, slipTimer: 0, slips: 0, finished: false, finishTime: 0 };
+        const lane = [0, 2, 1][i % 3];
+        return { id: 'rv_' + i, isPlayer: false, name: rv.name, carConfig: rv.car, stats: scaled, dist: 0, lane, lateral: RACE_LANE_OFFSETS[lane], laneCooldown: 0, boostTimer: 0, speedCur: 0, battery: 100, lap: 1, slipTimer: 0, slips: 0, finished: false, finishTime: 0 };
       })
     ];
 
@@ -3240,8 +3651,10 @@
       if (qualiTimer) { clearInterval(qualiTimer); qualiTimer = null; }
       qo.classList.add('hidden');
       qSorted.forEach((r, gi) => {
-        r.dist = -30 - gi * 44;
-        r.lateral = gi % 2 === 0 ? -18 : 18;
+        r.dist = -34 - gi * 58;
+        r.lane = gi % 3;
+        r.lateral = RACE_LANE_OFFSETS[r.lane];
+        r.laneCooldown = 0.4;
         const sp0 = track.sample(r.dist);
         r.smoothHeading = Math.atan2(sp0.ty, sp0.tx);
       });
@@ -3253,12 +3666,12 @@
       if (shown < qSorted.length) {
         const r = qSorted[shown];
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between px-3 py-1.5 rounded border text-xs sm:text-sm pop-in ${r.isPlayer ? 'bg-amber-400/20 border-amber-400 text-amber-200 font-bold' : 'bg-slate-800/80 border-slate-700 text-slate-200'}`;
-        row.innerHTML = `<span>${shown + 1}위 · ${r.name}</span><span class="font-tech">${r.qualiTime.toFixed(2)}s</span>`;
+        row.className = `flex items-center justify-between px-3 py-1.5 rounded border-2 text-xs sm:text-sm pop-in ${r.isPlayer ? 'bg-amber-200 border-amber-600 text-slate-900 font-bold' : 'bg-white border-slate-300 text-slate-800'}`;
+        row.innerHTML = `<span>${shown + 1}위 · ${r.name}</span><span class="font-tech font-bold">${r.qualiTime.toFixed(2)}s</span>`;
         listEl.appendChild(row); sfx.click(); shown++;
       } else {
         clearInterval(qualiTimer); qualiTimer = null;
-        document.getElementById('quali-sub').textContent = '그리드 정렬 완료! 출발 신호를 기다립니다.';
+        document.getElementById('quali-sub').textContent = '3레인 그리드 정렬 완료! 출발 신호를 기다립니다.';
         setTimeout(launchGrid, 750);
       }
     }, 280);
@@ -3274,7 +3687,24 @@
     const popups = [], confetti = [], smoke = [], skids = [];
     const cam = { x: null, y: null };
     const player = racers.find(r => r.isPlayer);
-    let pitBatUsed = false;
+    let pitBatUsed = false, boostUsed = false;
+
+    const boostBtn = document.getElementById('btn-race-boost');
+    if (boostBtn) {
+      boostBtn.disabled = false;
+      boostBtn.textContent = '🔥 부스트 (1회)';
+      boostBtn.onclick = () => {
+        if (boostUsed || phase !== 'racing' || player.finished) return;
+        boostUsed = true;
+        player.boostTimer = 2.6;
+        boostBtn.disabled = true;
+        boostBtn.textContent = '🔥 사용완료';
+        sfx.testOn();
+        const sp = track.sample(player.dist);
+        spawnPopup(sp.x + sp.nx * player.lateral, sp.y + sp.ny * player.lateral - 36, '🔥 TURBO BOOST!', '#ef4444');
+      };
+    }
+
     const pitBtn = document.getElementById('btn-race-pit-bat');
     if (pitBtn) {
       pitBtn.classList.add('hidden');
@@ -3286,10 +3716,10 @@
         pitBtn.classList.add('hidden');
         sfx.snap();
         const sp = track.sample(player.dist);
-        spawnPopup(sp.x, sp.y - 26, '🔋 예비 건전지 교체! 100%', '#34d399');
+        spawnPopup(sp.x, sp.y - 26, '🔋 예비 건전지 교체! 100%', '#16a34a');
       };
     }
-    const spawnPopup = (x, y, text, color = '#fbbf24') => popups.push({ x, y, text, color, life: 1 });
+    const spawnPopup = (x, y, text, color = '#f59e0b') => popups.push({ x, y, text, color, life: 1 });
     const spawnConfetti = (wx, wy) => {
       const cols = ['#ef4444', '#fbbf24', '#22d3ee', '#10b981', '#ffffff', '#f472b6'];
       for (let i = 0; i < 65; i++) confetti.push({ x: wx + (Math.random() - 0.5) * 90, y: wy - 20, vx: (Math.random() - 0.5) * 6, vy: -3 - Math.random() * 4, c: cols[i % cols.length], s: 5 + Math.random() * 5, r: Math.random() * 6 });
@@ -3319,19 +3749,41 @@
           const sp = track.sample(r.dist);
           const isCorner = sp.curv > 0.22;
 
-          // Engineering physics: Speed, Acceleration, Cornering, Stability, Battery!
+          // Engineering physics: Speed, Acceleration, Cornering, Stability, Battery, Boost!
           let target = 205 + r.stats.spd * 1.15;
+          if (r.boostTimer > 0) {
+            r.boostTimer -= dt;
+            target *= 1.32;
+          }
           if (isCorner) {
             const gripRatio = Math.min(1.0, 0.54 + r.stats.crn * 0.0028);
             target *= gripRatio;
-            // Corner slip / minor course-out recovery if Speed >> Stability!
             const riskExcess = Math.max(0, (r.stats.spd - r.stats.stb) * 0.00055);
             if (riskExcess > 0.008 && r.slipTimer <= 0 && Math.random() < riskExcess * (course.profile.stb / 60)) {
               r.slipTimer = 0.65;
               r.slips++;
-              if (r.isPlayer) { sfx.slip(); spawnPopup(sp.x, sp.y - 46, '⚠️ 슬립 감속!', '#f87171'); }
+              if (r.isPlayer) { sfx.slip(); spawnPopup(sp.x, sp.y - 46, '⚠️ 슬립 감속!', '#ef4444'); }
             }
           }
+
+          // 3-Lane Smart Overtaking Logic: detect slower car ahead in same lane and switch to an open lane!
+          r.laneCooldown = Math.max(0, (r.laneCooldown || 0) - dt);
+          const blocker = racers.find(o => o !== r && !o.finished && o.lane === r.lane && (o.dist - r.dist) > 0 && (o.dist - r.dist) < 76);
+          if (blocker && r.laneCooldown <= 0) {
+            const candidates = [0, 1, 2].filter(l => l !== r.lane).sort((a, b) => Math.abs(a - r.lane) - Math.abs(b - r.lane));
+            const openLane = candidates.find(l => !racers.some(o => o !== r && o.lane === l && Math.abs(o.dist - r.dist) < 58));
+            if (openLane !== undefined) {
+              r.lane = openLane;
+              r.laneCooldown = 0.75;
+            } else {
+              // No open lane right now -> gently match blocker speed to avoid stacking
+              target = Math.min(target, Math.max(120, blocker.speedCur * 0.96));
+            }
+          }
+
+          // Smooth lateral lane movement
+          const targetLat = RACE_LANE_OFFSETS[r.lane] || 0;
+          r.lateral += (targetLat - r.lateral) * Math.min(1, dt * 6.5);
 
           // Battery drain based on battery stat & course endurance demand
           const drainRate = Math.max(0.9, (5.2 - r.stats.bat * 0.025) * (course.profile.bat / 65));
@@ -3340,7 +3792,7 @@
 
           if (r.slipTimer > 0) { r.slipTimer -= dt; target *= 0.62; }
 
-          const accelRate = Math.min(6.5, 2.2 + r.stats.acc * 0.022);
+          const accelRate = Math.min(7.5, (r.boostTimer > 0 ? 5.2 : 2.2) + r.stats.acc * 0.022);
           r.speedCur += (target - r.speedCur) * Math.min(1, dt * accelRate);
           r.dist += r.speedCur * dt;
 
@@ -3348,7 +3800,7 @@
           if (newLap > r.lap && r.isPlayer) {
             r.lap = newLap;
             document.getElementById('race-lap-badge').textContent = `LAP ${r.lap}/${course.laps}`;
-            spawnPopup(sp.x, sp.y - 50, `LAP ${r.lap}`, '#22d3ee');
+            spawnPopup(sp.x, sp.y - 50, `LAP ${r.lap}`, '#0284c7');
             sfx.click();
           }
 
@@ -3363,6 +3815,29 @@
           }
         });
 
+        // Elastic Anti-Overlap Separation Pass (prevents any 2 cars from ever stacking!)
+        for (let i = 0; i < racers.length; i++) {
+          for (let j = i + 1; j < racers.length; j++) {
+            const a = racers[i], b = racers[j];
+            if (a.finished || b.finished) continue;
+            const dd = a.dist - b.dist;
+            const dl = a.lateral - b.lateral;
+            if (Math.abs(dd) < 48 && Math.abs(dl) < 30) {
+              if (Math.abs(dl) < 18) {
+                // Same lane bump: separate longitudinally + nudge rear car to another lane if free
+                const push = (48 - Math.abs(dd)) * 0.45;
+                if (dd >= 0) { a.dist += push * 0.35; b.dist -= push * 0.65; }
+                else { b.dist += push * 0.35; a.dist -= push * 0.65; }
+              } else {
+                // Side-by-side rub: push apart laterally within track bounds
+                const latPush = (30 - Math.abs(dl)) * 0.4;
+                if (dl >= 0) { a.lateral = Math.min(44, a.lateral + latPush); b.lateral = Math.max(-44, b.lateral - latPush); }
+                else { b.lateral = Math.min(44, b.lateral + latPush); a.lateral = Math.max(-44, a.lateral - latPush); }
+              }
+            }
+          }
+        }
+
         // Telemetry HUD update
         const sorted = [...racers].sort((a, b) => (a.finished && b.finished) ? a.finishTime - b.finishTime : b.dist - a.dist);
         const kmh = Math.round(player.speedCur * 0.72);
@@ -3375,14 +3850,14 @@
           pitBtn.classList.remove('hidden');
         }
         document.getElementById('dash-bat-bar').style.width = `${Math.round(player.battery)}%`;
-        document.getElementById('dash-bat-bar').className = `stat-fill ${player.battery < 30 ? 'bg-red-500' : 'bg-emerald-400'}`;
+        document.getElementById('dash-bat-bar').className = `stat-fill ${player.battery < 30 ? 'bg-red-500' : 'bg-emerald-500'}`;
         const ledsOn = Math.min(12, Math.round((kmh / 260) * 12));
         document.querySelectorAll('#dash-rpm-leds [data-led]').forEach((el, i) => {
-          el.style.background = i < ledsOn ? (i < 5 ? '#22c55e' : i < 9 ? '#facc15' : '#ef4444') : '#334155';
+          el.style.background = i < ledsOn ? (i < 5 ? '#22c55e' : i < 9 ? '#facc15' : '#ef4444') : '#cbd5e1';
         });
       }
 
-      // Smooth 360° look-ahead heading & corner smoke
+      // Smooth 360° look-ahead heading & corner/boost smoke
       racers.forEach(r => {
         const spNow = track.sample(r.dist);
         const spAhead = track.sample(r.dist + 26);
@@ -3393,10 +3868,10 @@
         while (dh < -Math.PI) dh += Math.PI * 2;
         r.smoothHeading += dh * Math.min(1, rawDt * 9.5 * raceSpeedMult);
 
-        if (phase === 'racing' && spNow.curv > 0.22 && r.speedCur > 65 && Math.random() < 0.35) {
+        if (phase === 'racing' && ((spNow.curv > 0.22 && r.speedCur > 65 && Math.random() < 0.35) || (r.boostTimer > 0 && Math.random() < 0.6))) {
           const sx = spNow.x + spNow.nx * r.lateral, sy = spNow.y + spNow.ny * r.lateral;
-          skids.push({ x: sx, y: sy + 10, life: 1 });
-          smoke.push({ x: sx - spAhead.tx * 14, y: sy + 6, r: 4 + Math.random() * 4, life: 0.65 });
+          if (spNow.curv > 0.22) skids.push({ x: sx, y: sy + 10, life: 1 });
+          smoke.push({ x: sx - spAhead.tx * 14, y: sy + 6, r: 4 + Math.random() * 4, life: 0.65, boost: r.boostTimer > 0 });
         }
       });
       if (skids.length > 140) skids.splice(0, skids.length - 140);
@@ -3424,84 +3899,109 @@
     const camX = cam ? cam.x : focus.x, camY = cam ? cam.y : focus.y;
     focusCar.y = focus.y;
 
-    // Checkerboard grass
+    // Bright Retro Checkered Grass
     ctx.fillStyle = course.grass; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = course.grass2;
     const tile = 48, ox = -((camX % (tile * 2)) + tile * 2) % (tile * 2), oy = -((camY % (tile * 2)) + tile * 2) % (tile * 2);
     for (let gx = ox - tile; gx < w + tile; gx += tile) for (let gy = oy - tile; gy < h + tile; gy += tile) if (((Math.round((gx - ox) / tile) + Math.round((gy - oy) / tile)) & 1) === 0) ctx.fillRect(gx, gy, tile, tile);
 
     ctx.save(); ctx.translate(w / 2 - camX, h / 2 - camY);
-    const roadPath = () => { ctx.beginPath(); track.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.closePath(); };
+    const roadPath = (latOffset = 0) => {
+      ctx.beginPath();
+      track.pts.forEach((p, i) => {
+        const px = p.x + (latOffset ? (p.nx || 0) * latOffset : 0);
+        const py = p.y + (latOffset ? (p.ny || 0) * latOffset : 0);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+    };
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    roadPath(); ctx.strokeStyle = course.tire2; ctx.lineWidth = 128; ctx.stroke();
-    roadPath(); ctx.setLineDash([18, 18]); ctx.strokeStyle = course.tire1; ctx.lineWidth = 122; ctx.stroke(); ctx.setLineDash([]);
-    roadPath(); ctx.strokeStyle = course.curb2; ctx.lineWidth = 104; ctx.stroke();
-    roadPath(); ctx.setLineDash([20, 20]); ctx.strokeStyle = course.curb1; ctx.lineWidth = 104; ctx.stroke(); ctx.setLineDash([]);
-    roadPath(); ctx.strokeStyle = '#475569'; ctx.lineWidth = 88; ctx.stroke();
-    roadPath(); ctx.strokeStyle = '#334155'; ctx.lineWidth = 82; ctx.stroke();
-    roadPath(); ctx.setLineDash([16, 18]); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
+    // Wide 3-Lane Circuit Road!
+    roadPath(); ctx.strokeStyle = course.tire2; ctx.lineWidth = 186; ctx.stroke();
+    roadPath(); ctx.setLineDash([20, 20]); ctx.strokeStyle = course.tire1; ctx.lineWidth = 178; ctx.stroke(); ctx.setLineDash([]);
+    roadPath(); ctx.strokeStyle = course.curb2; ctx.lineWidth = 158; ctx.stroke();
+    roadPath(); ctx.setLineDash([22, 22]); ctx.strokeStyle = course.curb1; ctx.lineWidth = 158; ctx.stroke(); ctx.setLineDash([]);
+    roadPath(); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 142; ctx.stroke();
+    roadPath(); ctx.strokeStyle = '#3f4c60'; ctx.lineWidth = 136; ctx.stroke();
 
-    // Start checkered line
+    // 2 Crisp Dashed Lane Dividers separating 3 Distinct Lanes (-40, 0, +40)
+    [-21, 21].forEach(divLat => {
+      ctx.beginPath();
+      const steps = 160;
+      for (let i = 0; i <= steps; i++) {
+        const sp = track.sample((i / steps) * track.total);
+        const lx = sp.x + sp.nx * divLat, ly = sp.y + sp.ny * divLat;
+        i === 0 ? ctx.moveTo(lx, ly) : ctx.lineTo(lx, ly);
+      }
+      ctx.closePath();
+      ctx.setLineDash([14, 16]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.52)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    // Wide 3-Lane Start Checkered Line
     const st = track.sample(0);
     ctx.save(); ctx.translate(st.x, st.y); ctx.rotate(Math.atan2(st.ty, st.tx));
-    for (let r = -4; r < 4; r++) for (let c = 0; c < 2; c++) { ctx.fillStyle = (r + c) % 2 === 0 ? '#fff' : '#0f172a'; ctx.fillRect(c * 9 - 9, r * 10, 9, 10); }
+    for (let r = -7; r < 7; r++) for (let c = 0; c < 2; c++) { ctx.fillStyle = (r + c) % 2 === 0 ? '#fff' : '#0f172a'; ctx.fillRect(c * 10 - 10, r * 9.6, 10, 9.6); }
     ctx.restore();
 
     // Trees
     track.trees.forEach(tr => {
-      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(tr.x, tr.y + tr.r * 0.85, tr.r * 0.75, tr.r * 0.35, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#5c4033'; ctx.fillRect(tr.x - 4, tr.y + 4, 8, 14);
-      ctx.fillStyle = '#2d6a4f'; ctx.strokeStyle = '#1b4332'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,0.20)'; ctx.beginPath(); ctx.ellipse(tr.x, tr.y + tr.r * 0.85, tr.r * 0.75, tr.r * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#78350f'; ctx.fillRect(tr.x - 4, tr.y + 4, 8, 14);
+      ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     });
 
-    // Skid marks & drift smoke
-    skids.forEach(k => { ctx.fillStyle = `rgba(15,23,42,${Math.max(0, k.life * 0.32)})`; ctx.beginPath(); ctx.arc(k.x, k.y, 4, 0, Math.PI * 2); ctx.fill(); });
-    smoke.forEach(m => { ctx.fillStyle = `rgba(241,245,249,${Math.max(0, m.life * 0.5)})`; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill(); });
+    // Skid marks & drift/boost smoke
+    skids.forEach(k => { ctx.fillStyle = `rgba(15,23,42,${Math.max(0, k.life * 0.30)})`; ctx.beginPath(); ctx.arc(k.x, k.y, 4, 0, Math.PI * 2); ctx.fill(); });
+    smoke.forEach(m => { ctx.fillStyle = m.boost ? `rgba(251,146,60,${Math.max(0, m.life * 0.85)})` : `rgba(255,255,255,${Math.max(0, m.life * 0.55)})`; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill(); });
 
     // Rank map
     const sorted = [...racers].sort((a, b) => (a.finished && b.finished) ? a.finishTime - b.finishTime : b.dist - a.dist);
     const rankMap = {}; sorted.forEach((r, i) => rankMap[r.id] = i + 1);
 
-    // Draw True 360° Custom 3D Mini-Cars!
+    // Draw True 360° Custom 3D Mini-Cars in 3 Distinct Lanes!
     racers.map(r => { const sp = track.sample(r.dist); return { r, x: sp.x + sp.nx * r.lateral, y: sp.y + sp.ny * r.lateral, tx: sp.tx, ty: sp.ty }; })
       .sort((a, b) => a.y - b.y)
       .forEach(({ r, x, y, tx, ty }) => {
         const wob = r.slipTimer > 0 ? Math.sin(t * 32) * 0.22 : 0;
         const heading = (typeof r.smoothHeading === 'number' ? r.smoothHeading : Math.atan2(ty, tx)) + wob;
-        ctx.fillStyle = 'rgba(0,0,0,0.34)';
-        ctx.save(); ctx.translate(x, y + 7); ctx.rotate(heading);
-        ctx.beginPath(); ctx.ellipse(0, 0, 28, 14, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,0.32)';
+        ctx.save(); ctx.translate(x, y + 6); ctx.rotate(heading);
+        ctx.beginPath(); ctx.ellipse(0, 0, 24, 12, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
-        const drew = race3D.draw(ctx, r.id, x, y - 8, 94, heading, r.dist * 0.08);
+        const drew = race3D.draw(ctx, r.id, x, y - 6, 78, heading, r.dist * 0.08);
         if (!drew) {
           ctx.fillStyle = r.carConfig.primaryColor || '#ef4444';
-          ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill();
         }
 
         const rk = rankMap[r.id];
-        ctx.fillStyle = r.isPlayer ? '#fbbf24' : '#f8fafc';
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(x - 11, y - 48, 22, 19, 4); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = r.isPlayer ? '#991b1b' : '#0f172a';
-        ctx.font = 'bold 12px "Chakra Petch", sans-serif';
+        ctx.fillStyle = r.isPlayer ? '#fde047' : '#ffffff';
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x - 11, y - 42, 22, 18, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = r.isPlayer ? '#b91c1c' : '#1e293b';
+        ctx.font = 'bold 11px "Galmuri11", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(String(rk), x, y - 38.5);
+        ctx.fillText(String(rk), x, y - 33);
       });
 
-    popups.forEach(p => { ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.font = 'bold 14px "Noto Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4; ctx.strokeText(p.text, p.x, p.y); ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y); ctx.restore(); });
+    popups.forEach(p => { ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.font = 'bold 14px "Galmuri11", "Noto Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4; ctx.strokeText(p.text, p.x, p.y); ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y); ctx.restore(); });
     confetti.forEach(c => { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r); ctx.fillStyle = c.c; ctx.fillRect(-c.s / 2, -c.s / 2, c.s, c.s * 0.65); ctx.restore(); });
     ctx.restore();
 
-    // Minimap
-    const mmW = 104, mmH = 74, mmX = w - mmW - 10, mmY = 10, b = track.bounds;
-    ctx.fillStyle = 'rgba(15,23,42,0.78)'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(mmX, mmY, mmW, mmH, 6); ctx.fill(); ctx.stroke();
+    // Retro Minimap
+    const mmW = 108, mmH = 76, mmX = w - mmW - 10, mmY = 10, b = track.bounds;
+    ctx.fillStyle = 'rgba(255,253,244,0.92)'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(mmX, mmY, mmW, mmH, 8); ctx.fill(); ctx.stroke();
     const scale = Math.min((mmW - 16) / (b.maxX - b.minX || 1), (mmH - 16) / (b.maxY - b.minY || 1));
     const mapPt = p => ({ x: mmX + 8 + (p.x - b.minX) * scale + ((mmW - 16) - (b.maxX - b.minX) * scale) / 2, y: mmY + 8 + (p.y - b.minY) * scale + ((mmH - 16) - (b.maxY - b.minY) * scale) / 2 });
     ctx.beginPath(); track.pts.forEach((p, i) => { const mp = mapPt(p); i === 0 ? ctx.moveTo(mp.x, mp.y) : ctx.lineTo(mp.x, mp.y); }); ctx.closePath();
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
-    racers.forEach(r => { const mp = mapPt(track.sample(r.dist)); ctx.fillStyle = r.isPlayer ? '#ef4444' : '#38bdf8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mp.x, mp.y, r.isPlayer ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+    racers.forEach(r => { const mp = mapPt(track.sample(r.dist)); ctx.fillStyle = r.isPlayer ? '#ef4444' : '#2563eb'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mp.x, mp.y, r.isPlayer ? 4.8 : 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
   }
 
   function showRaceResults(course, racers) {
@@ -3592,9 +4092,18 @@
   }
 
   // ==================== GLOBAL EVENTS ====================
-  document.querySelectorAll('.nav-tab').forEach(btn => btn.onclick = () => {
-    state.tab = btn.dataset.tab; sfx.click(); studio3D.rebuildCar(); render();
-  });
+  function navigateTo(tab) {
+    state.tab = tab;
+    if (tab !== 'studio') studio3D.stopTestBench();
+    sfx.click();
+    if (tab === 'studio') studio3D.rebuildCar();
+    render();
+  }
+  document.querySelectorAll('.nav-tab').forEach(btn => btn.onclick = () => navigateTo(btn.dataset.tab));
+  document.querySelectorAll('[data-goto-screen]').forEach(btn => btn.onclick = () => navigateTo(btn.dataset.gotoScreen));
+  const backHubBtn = document.getElementById('btn-back-hub');
+  if (backHubBtn) backHubBtn.onclick = () => navigateTo('hub');
+
   document.getElementById('btn-hud-toggle').onclick = () => {
     state.studioHudHidden = !state.studioHudHidden;
     sfx.click();
@@ -3666,6 +4175,7 @@
   }
 
   window.addEventListener('load', () => {
+    hubDiorama.init();
     studio3D.init();
     render();
     startPassiveLoop();
