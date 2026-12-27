@@ -908,6 +908,7 @@
   const CATALOG = {
     bodies: [
       { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '스타터3D', rp: 0, gold: 0, spd: 32, acc: 34, crn: 34, stb: 38, bat: 26, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 정밀 3D.' },
+      { id: 'toyota_epalette', name: '토요타 e-팔레트 (e-Palette)', tag: '자율주행3D', rp: 20, gold: 320, spd: 28, acc: 32, crn: 36, stb: 48, bat: 52, wgt: 42, drag: 22, dur: 98, desc: '토미카 토요타 자율주행 EV 셔틀! 대칭 캡슐 바디·대형 슬라이딩 도어·"AUTONOMOUS" 전후면 LED·초대용량 배터리 정밀 3D.' },
       { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 35, gold: 480, spd: 38, acc: 36, crn: 32, stb: 42, bat: 32, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
       { id: 'sealion_7', name: 'BYD 씨라이언 7 (SEALION 7)', tag: '신규3D', rp: 55, gold: 740, spd: 44, acc: 44, crn: 38, stb: 40, bat: 38, wgt: 34, drag: 12, dur: 96, desc: '오션-X 전면 페이시아·더블 U LED·파노라마 글라스 루프·트윈 스포일러·수적형 테일램프 정밀 3D!' },
       { id: 'countach_lpi800', name: '람보르기니 카운타크 LPI 800-4', tag: '슈퍼카3D', rp: 75, gold: 960, spd: 54, acc: 50, crn: 46, stb: 42, bat: 34, wgt: 28, drag: 9, dur: 94, desc: '토미카 No.74 1st 에디션! 초저중심 쐐기 섀시·삼각 NACA 덕트·페리스코피오 루프·6구 육각 LED·쿼드 배기 정밀 3D.' },
@@ -1023,7 +1024,7 @@
       waypoints: [{ x: 0, y: 0 }, { x: 460, y: 0 }, { x: 700, y: 120 }, { x: 700, y: 360 }, { x: 460, y: 480 }, { x: -120, y: 480 }, { x: -340, y: 360 }, { x: -340, y: 120 }, { x: -120, y: 0 }],
       rivals: [
         { name: 'K-WORKS', car: { bodyId: 'delica_mini_55', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_none', rearRollerId: 'none', gearId: 'bal_40', primaryColor: '#2563eb', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.94 },
-        { name: 'HAN-LAB', car: { bodyId: 'delica_mini_55', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'bal_40', primaryColor: '#10b981', accentColor: '#facc15', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
+        { name: 'HAN-LAB', car: { bodyId: 'toyota_epalette', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'bal_40', primaryColor: '#f1f5f9', accentColor: '#111827', rimColor: '#111827', finish: 'pearl' }, scale: 0.98 },
         { name: 'SEOUL-RC', car: { bodyId: 'cybertruck', chassisId: 'std_abs', motorId: 'rev_tune', batteryId: 'rocket_lite', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_none', rearRollerId: 'none', gearId: 'bal_40', primaryColor: '#cbd5e1', accentColor: '#111827', rimColor: '#334155', finish: 'brushed' }, scale: 1.0 }
       ]
     },
@@ -2885,6 +2886,205 @@
     });
   }
 
+  const EPALETTE_TEX_CACHE = {};
+  function getEPaletteTextures() {
+    if (EPALETTE_TEX_CACHE.ready) return EPALETTE_TEX_CACHE;
+
+    // 1) Front & Rear "(C) AUTONOMOUS (C)" glowing LED display bar
+    const fc = document.createElement('canvas');
+    fc.width = 320; fc.height = 72;
+    const fctx = fc.getContext('2d');
+    fctx.fillStyle = '#090d14';
+    fctx.fillRect(0, 0, 320, 72);
+    // Signature glowing white C-ring autonomous lamps on both sides
+    fctx.strokeStyle = '#f8fafc';
+    fctx.lineWidth = 5;
+    // Left C-ring (open inward)
+    fctx.beginPath(); fctx.arc(36, 36, 15, 0.35, Math.PI * 2 - 0.35); fctx.stroke();
+    // Right C-ring (open inward)
+    fctx.beginPath(); fctx.arc(284, 36, 15, Math.PI + 0.35, Math.PI * 3 - 0.35); fctx.stroke();
+    // Crisp "AUTONOMOUS" text
+    fctx.fillStyle = '#f1f5f9';
+    fctx.font = '700 22px "Arial", sans-serif';
+    fctx.textAlign = 'center'; fctx.textBaseline = 'middle';
+    fctx.fillText('AUTONOMOUS', 160, 37);
+    const faceBannerTex = new THREE.CanvasTexture(fc);
+    faceBannerTex.needsUpdate = true;
+
+    // 2) Side Header Sign: "e-Palette  Autonomous"
+    const sc = document.createElement('canvas');
+    sc.width = 320; sc.height = 48;
+    const sctx = sc.getContext('2d');
+    sctx.fillStyle = '#090d14';
+    sctx.fillRect(0, 0, 320, 48);
+    sctx.fillStyle = '#f8fafc';
+    sctx.font = '700 21px "Arial", sans-serif';
+    sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+    sctx.fillText('e-Palette   Autonomous', 160, 25);
+    const sideSignTex = new THREE.CanvasTexture(sc);
+    sideSignTex.needsUpdate = true;
+
+    // 3) Lower Bumper White Plate with Toyota Blue-Chrome Oval Emblem
+    const bc = document.createElement('canvas');
+    bc.width = 128; bc.height = 96;
+    const bctx = bc.getContext('2d');
+    bctx.fillStyle = '#f1f5f9';
+    bctx.fillRect(0, 0, 128, 96);
+    // Subtle blue EV hybrid glow behind Toyota oval
+    bctx.fillStyle = '#bae6fd';
+    bctx.beginPath(); bctx.ellipse(64, 48, 30, 20, 0, 0, Math.PI * 2); bctx.fill();
+    bctx.strokeStyle = '#334155'; bctx.lineWidth = 4;
+    bctx.beginPath(); bctx.ellipse(64, 48, 28, 18, 0, 0, Math.PI * 2); bctx.stroke();
+    bctx.beginPath(); bctx.ellipse(64, 48, 9, 17, 0, 0, Math.PI * 2); bctx.stroke();
+    bctx.beginPath(); bctx.ellipse(64, 42, 22, 7, 0, 0, Math.PI * 2); bctx.stroke();
+    const badgeTex = new THREE.CanvasTexture(bc);
+    badgeTex.needsUpdate = true;
+
+    EPALETTE_TEX_CACHE.faceBannerTex = faceBannerTex;
+    EPALETTE_TEX_CACHE.sideSignTex = sideSignTex;
+    EPALETTE_TEX_CACHE.badgeTex = badgeTex;
+    EPALETTE_TEX_CACHE.ready = true;
+    return EPALETTE_TEX_CACHE;
+  }
+
+  function buildEPaletteBody(bodyGroup, fin, nc) {
+    // Respect user paint; default to signature Pearl Metallic White (#f1f5f9)
+    const rawHex = (nc.primaryColor || '#f1f5f9').toLowerCase();
+    const paintHex = (rawHex === '#c81e24' || rawHex === '#cbd5e1') ? '#f1f5f9' : (nc.primaryColor || '#f1f5f9');
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: paintHex,
+      metalness: Math.min(0.45, fin.metal),
+      roughness: Math.max(0.14, fin.rough)
+    });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x090d14, metalness: 0.92, roughness: 0.08 });
+    const glossBlackMat = new THREE.MeshStandardMaterial({ color: 0x0b0f17, metalness: 0.50, roughness: 0.22 });
+    const matteBlackMat = new THREE.MeshStandardMaterial({ color: 0x181d26, metalness: 0.18, roughness: 0.72 });
+    const silverTrimMat = new THREE.MeshStandardMaterial({ color: 0xdbe4ef, metalness: 0.88, roughness: 0.20 });
+    const tex = getEPaletteTextures();
+
+    // 1) Symmetrical Tall Rounded Futuristic Capsule Shell (Tomica TOYOTA e-Palette)
+    const sideShape = new THREE.Shape();
+    sideShape.moveTo(-1.58, 0.42);
+    sideShape.lineTo(1.58, 0.42);
+    // Smooth rounded front nose -> tall vertical windshield -> rounded capsule roof -> symmetrical rear
+    sideShape.quadraticCurveTo(1.72, 0.46, 1.72, 0.68);
+    sideShape.lineTo(1.66, 1.48);
+    sideShape.quadraticCurveTo(1.62, 1.80, 1.24, 1.80);
+    sideShape.lineTo(-1.24, 1.80);
+    sideShape.quadraticCurveTo(-1.62, 1.80, -1.66, 1.48);
+    sideShape.lineTo(-1.72, 0.68);
+    sideShape.quadraticCurveTo(-1.72, 0.46, -1.58, 0.42);
+
+    const bodyGeo = new THREE.ExtrudeGeometry(sideShape, {
+      depth: 1.38,
+      bevelEnabled: true,
+      bevelThickness: 0.11,
+      bevelSize: 0.08,
+      bevelSegments: 5,
+      curveSegments: 24
+    });
+    bodyGeo.translate(0, 0, -0.69);
+    bodyGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+    // 2) Roof Autonomous LiDAR & Skylight Sensor Pod (flush on top at y = 1.80 + 0.08 = 1.88)
+    const roofPod = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.036, 0.92), glossBlackMat);
+    roofPod.position.set(0, 1.892, 0);
+    bodyGroup.add(roofPod);
+    const roofSensor = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.048, 0.46), matteBlackMat);
+    roofSensor.position.set(0, 1.898, 0);
+    bodyGroup.add(roofSensor);
+    [-0.45, 0.45].forEach(lx => {
+      const lidarBar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.056, 0.24), silverTrimMat);
+      lidarBar.position.set(lx, 1.90, 0);
+      bodyGroup.add(lidarBar);
+    });
+
+    // 3) Side Profile: Massive Wraparound Panoramic Windows + Full-Height Central Double Sliding Doors + LED Sign
+    const sideWinShape = new THREE.Shape();
+    sideWinShape.moveTo(-1.22, 0.96);
+    sideWinShape.lineTo(-0.56, 0.88);
+    sideWinShape.lineTo(-0.56, 0.46);
+    sideWinShape.lineTo(0.56, 0.46);
+    sideWinShape.lineTo(0.56, 0.88);
+    sideWinShape.lineTo(1.22, 0.96);
+    sideWinShape.quadraticCurveTo(1.36, 1.00, 1.36, 1.18);
+    sideWinShape.lineTo(1.32, 1.48);
+    sideWinShape.quadraticCurveTo(1.28, 1.62, 1.08, 1.62);
+    sideWinShape.lineTo(-1.08, 1.62);
+    sideWinShape.quadraticCurveTo(-1.28, 1.62, -1.32, 1.48);
+    sideWinShape.lineTo(-1.36, 1.18);
+    sideWinShape.quadraticCurveTo(-1.36, 1.00, -1.22, 0.96);
+    sideWinShape.closePath();
+    const sideWinGeo = new THREE.ExtrudeGeometry(sideWinShape, { depth: 0.024, bevelEnabled: false });
+
+    const sideSignMat = new THREE.MeshStandardMaterial({ map: tex.sideSignTex, roughness: 0.28, metalness: 0.2 });
+
+    [0.802, -0.802].forEach(z => {
+      const sign = z > 0 ? 1 : -1;
+      const sw = new THREE.Mesh(sideWinGeo, glassMat);
+      sw.position.z = sign > 0 ? 0.788 : -0.812;
+      bodyGroup.add(sw);
+
+      // Vertical sliding door mullions & center door seam
+      [-0.56, 0.0, 0.56].forEach((mx, idx) => {
+        const mullion = new THREE.Mesh(new THREE.BoxGeometry(idx === 1 ? 0.032 : 0.055, 1.16, 0.032), matteBlackMat);
+        mullion.position.set(mx, 1.04, sign * 0.802);
+        bodyGroup.add(mullion);
+      });
+
+      // Upper "e-Palette Autonomous" LED destination display sign
+      const signPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.14), sideSignMat);
+      signPlane.position.set(0, 1.71, sign * 0.806);
+      if (sign < 0) signPlane.rotation.y = Math.PI;
+      bodyGroup.add(signPlane);
+
+      // Matte-black lower rocker sill & compact wheel arch surrounds
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.09, 0.05), matteBlackMat);
+      sill.position.set(0, 0.42, sign * 0.79);
+      bodyGroup.add(sill);
+
+      [1.06, -1.06].forEach(ax => {
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.048, 8, 18, Math.PI), matteBlackMat);
+        arch.position.set(ax, 0.42, sign * 0.78);
+        bodyGroup.add(arch);
+      });
+    });
+
+    // 4) 100% Symmetrical Futuristic Front & Rear Faces ("(C) AUTONOMOUS (C)" LED + Toyota Emblem Arch)
+    const bannerMat = new THREE.MeshStandardMaterial({
+      map: tex.faceBannerTex,
+      emissive: 0xffffff,
+      emissiveMap: tex.faceBannerTex,
+      emissiveIntensity: 0.95,
+      roughness: 0.20
+    });
+    const badgeMat = new THREE.MeshStandardMaterial({ map: tex.badgeTex, roughness: 0.25, metalness: 0.2 });
+
+    [1, -1].forEach(dir => {
+      // Recessed tall panoramic end windshield
+      const endGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 1.10), glassMat);
+      endGlass.position.set(dir * 1.735, 1.30, 0);
+      endGlass.rotation.z = dir * 0.055;
+      bodyGroup.add(endGlass);
+
+      // "(C) AUTONOMOUS (C)" glowing white LED bar cleanly in front of the end windshield
+      const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.22), bannerMat);
+      banner.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+      banner.position.set(dir * 1.808, 0.96, 0);
+      bodyGroup.add(banner);
+
+      // Curved black lower bumper arch recess + white Toyota emblem trapezoid plate
+      const archRecess = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.82), matteBlackMat);
+      archRecess.position.set(dir * 1.785, 0.50, 0);
+      bodyGroup.add(archRecess);
+
+      const badgePlate = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.24), badgeMat);
+      badgePlate.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+      badgePlate.position.set(dir * 1.818, 0.51, 0);
+      bodyGroup.add(badgePlate);
+    });
+  }
+
   function buildCustomCarMesh(carConfig, exploded = false, opts = {}) {
     const nc = normalizeCar(carConfig);
     const root = new THREE.Group();
@@ -3048,6 +3248,8 @@
       if (customGlbBodyScene && nc.useCustomGlb) {
         const cloned = customGlbBodyScene.clone(true);
         bodyGroup.add(cloned);
+      } else if (bid === 'toyota_epalette') {
+        buildEPaletteBody(bodyGroup, fin, nc);
       } else if (bid === 'chiron_pur_sport') {
         buildChironPurSportBody(bodyGroup, fin, nc);
       } else if (bid === 'countach_lpi800') {
@@ -3095,8 +3297,9 @@
     const isSealion7 = bid === 'sealion_7';
     const isCountach = bid === 'countach_lpi800';
     const isChiron = bid === 'chiron_pur_sport';
+    const isEPalette = bid === 'toyota_epalette';
     const aeroCoverMat = new THREE.MeshStandardMaterial({ color: 0x1e222a, metalness: 0.28, roughness: 0.58 });
-    const caliperMat = new THREE.MeshStandardMaterial({ color: isChiron ? 0x2563eb : (isCountach ? 0xfacc15 : 0xef4444), metalness: 0.6, roughness: 0.3 });
+    const caliperMat = new THREE.MeshStandardMaterial({ color: isEPalette ? 0x38bdf8 : (isChiron ? 0x2563eb : (isCountach ? 0xfacc15 : 0xef4444)), metalness: 0.6, roughness: 0.3 });
 
     const buildAxle = (tid, xPos, slotKey) => {
       const grp = new THREE.Group();
@@ -3142,7 +3345,7 @@
               ridge.rotation.z = a;
               wg.add(ridge);
             }
-          } else if (isDelica) {
+          } else if (isDelica || isEPalette) {
             // Tomica Delica Mini 55th Matte-Black 5-Hole Steelie Wheel + Silver Hub Rivet
             const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(tp.r * 0.66, 0.038, 8, 22), aeroCoverMat);
             rimOuter.position.z = sign * (tp.w * 0.46);
