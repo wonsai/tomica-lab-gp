@@ -108,58 +108,150 @@
     transition: width 0.3s cubic-bezier(.22,1,.36,1);
   }
 
-  /* Full-Viewport Responsive Shell (Landscape Split / Portrait Stack) */
+  /* Landscape-First Full-Viewport Studio Shell */
   .app-shell {
+    position: relative;
     height: 100dvh;
-    width: 100%;
+    width: 100vw;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    background: #090e17;
+  }
+
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(100, 116, 139, 0.42);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
 
   .main-split {
     flex: 1;
     min-height: 0;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     overflow: hidden;
+    position: relative;
   }
 
   .viewport-pane {
     position: relative;
-    flex: 0 0 40%;
-    min-height: 210px;
-    background: radial-gradient(circle at 50% 42%, #24344d 0%, #111927 65%, #090e17 100%);
-    border-bottom: 2px solid #334155;
+    flex: 0 0 38%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 42%, #243854 0%, #111b2c 62%, #070c14 100%);
+    border-right: 1.5px solid #334155;
     overflow: hidden;
   }
 
   .inspector-pane {
-    flex: 1 1 60%;
+    flex: 1 1 62%;
+    height: 100%;
     min-height: 0;
     display: flex;
     flex-direction: column;
     background: var(--panel-bg);
     overflow: hidden;
+    transition: transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
   }
 
-  @media (min-width: 760px), (orientation: landscape) and (min-width: 620px) {
-    .main-split { flex-direction: row; }
-    .viewport-pane {
-      flex: 0 0 48%;
-      height: 100%;
-      border-bottom: none;
-      border-right: 2px solid #334155;
-    }
-    .inspector-pane {
-      flex: 1 1 52%;
-      height: 100%;
-    }
+  .slot-rail {
+    display: none;
+    transition: transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
+  }
+
+  /* FULL-SCREEN 3D ASSEMBLY MODE (studio tab) */
+  .app-shell.mode-studio .hud-bar-top {
+    position: fixed;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    z-index: 30;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    pointer-events: none;
+  }
+  .app-shell.mode-studio .hud-bar-top > * { pointer-events: auto; }
+
+  .app-shell.mode-studio .viewport-pane {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    flex: none;
+    border: none;
+    z-index: 1;
+  }
+
+  .app-shell.mode-studio .slot-rail {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 52px;
+    bottom: 58px;
+    left: 10px;
+    width: 136px;
+    z-index: 25;
+    border-radius: 12px;
+  }
+
+  .app-shell.mode-studio .inspector-pane {
+    position: fixed;
+    top: 52px;
+    bottom: 58px;
+    right: 10px;
+    width: min(330px, 34vw);
+    height: auto;
+    z-index: 25;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.80);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(100, 116, 139, 0.45);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+  }
+
+  .app-shell.mode-studio .bottom-dock {
+    position: fixed;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    z-index: 30;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(100, 116, 139, 0.45);
+    padding: 5px 8px;
+  }
+
+  /* Immersive Clean 3D View Toggle */
+  .app-shell.mode-studio.hud-hidden .slot-rail {
+    opacity: 0;
+    transform: translateX(-160px);
+    pointer-events: none;
+  }
+  .app-shell.mode-studio.hud-hidden .inspector-pane {
+    opacity: 0;
+    transform: translateX(360px);
+    pointer-events: none;
+  }
+
+  /* Compact Portrait Fallback (keeps landscape priority) */
+  @media (max-width: 680px) and (orientation: portrait) {
+    .app-shell:not(.mode-studio) .main-split { flex-direction: column; }
+    .app-shell:not(.mode-studio) .viewport-pane { flex: 0 0 34%; width: 100%; height: auto; border-right: none; border-bottom: 1.5px solid #334155; }
+    .app-shell:not(.mode-studio) .inspector-pane { flex: 1 1 66%; width: 100%; }
+    .app-shell.mode-studio .slot-rail { width: 108px; }
+    .app-shell.mode-studio .inspector-pane { width: 220px; }
   }
 
   .swatch-btn {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 6px;
     border: 2px solid rgba(255,255,255,0.25);
     cursor: pointer;
@@ -169,7 +261,7 @@
   .swatch-btn.active { border-color: #fff; box-shadow: 0 0 0 2px #ef4444; transform: scale(1.1); }
 
   .card-panel {
-    background: var(--panel-card);
+    background: rgba(30, 41, 59, 0.78);
     border: 1.5px solid var(--border-steel);
     border-radius: 10px;
   }
@@ -189,137 +281,141 @@
 </head>
 <body>
 
-<div class="app-shell">
-  <!-- TOP ENGINEERING STUDIO HUD -->
-  <header class="hud-bar shrink-0 z-30 px-3 py-1.5 flex items-center justify-between gap-2">
+<div id="app-shell" class="app-shell mode-studio">
+  <!-- TOP FLOATING LANDSCAPE STUDIO HUD -->
+  <header class="hud-bar hud-bar-top shrink-0 z-30 px-2.5 py-1.5 flex items-center justify-between gap-2">
+    <!-- Left: Brand + Active Car Pill + Status Badges -->
     <div class="flex items-center gap-2 min-w-0">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ef4444] to-[#991b1b] border border-[#fca5a5] flex items-center justify-center font-tech font-bold text-sm shadow">
-        TL
+      <div class="glass-panel rounded-lg px-2.5 py-1 flex items-center gap-2 min-w-0">
+        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-[#ef4444] to-[#991b1b] border border-[#fca5a5] flex items-center justify-center font-tech font-bold text-xs shadow shrink-0">
+          TL
+        </div>
+        <span id="vp-car-name" class="font-tech font-bold text-xs sm:text-sm text-white truncate">CYBERTRUCK LAB-01</span>
+        <span id="vp-car-class" class="text-[10px] px-1.5 py-0.5 rounded bg-red-600/90 text-white font-bold shrink-0">테슬라 사이버트럭</span>
       </div>
-      <div class="min-w-0">
-        <div class="font-tech font-bold text-sm sm:text-base tracking-wide leading-none text-white truncate">TOMICA LAB GP</div>
-        <div class="text-[10px] sm:text-xs text-slate-400 leading-tight truncate">미니카 공학 연구소 · 월드 그랑프리</div>
+      <div id="vp-risk-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-amber-500/95 text-slate-950 font-bold shadow shrink-0">
+        ⚠️ 고속 이탈 주의
+      </div>
+      <div id="vp-missing-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-red-600/95 text-white font-bold shadow shrink-0">
+        🚫 미장착
+      </div>
+      <div id="vp-bench-banner" class="hidden text-[10px] px-2 py-1 rounded-md bg-emerald-600/95 border border-emerald-300 text-white font-tech font-bold shadow shrink-0">
+        ⚡ TEST 가동
       </div>
     </div>
 
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs sm:text-sm" title="연구소 랭크">
+    <!-- Right: Resources + Focus View Toggle + Mute -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구소 랭크">
         <span class="text-amber-400 font-tech font-bold">R</span>
         <span id="hud-rank" class="font-tech font-bold tabular-nums">1</span>
       </div>
-      <div class="hud-chip px-2.5 py-1 flex items-center gap-1.5 text-xs sm:text-sm" title="연구 데이터 (RP)">
+      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구 데이터 (RP)">
         <span class="text-cyan-400">🧬</span>
-        <span id="hud-rp" class="font-tech font-bold text-cyan-300 tabular-nums">80 RP</span>
+        <span id="hud-rp" class="font-tech font-bold text-cyan-300 tabular-nums">90 RP</span>
       </div>
-      <div class="hud-chip px-2.5 py-1 flex items-center gap-1.5 text-xs sm:text-sm" title="자금 (G)">
+      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="자금 (G)">
         <span class="text-amber-400">🪙</span>
-        <span id="hud-gold" class="font-tech font-bold text-amber-300 tabular-nums">1,500 G</span>
+        <span id="hud-gold" class="font-tech font-bold text-amber-300 tabular-nums">1,600 G</span>
       </div>
-      <button id="btn-mute" class="s-btn s-btn-slate px-2 py-1 text-xs sm:text-sm" aria-label="음소거 토글">🔊</button>
+      <button id="btn-hud-toggle" class="s-btn s-btn-slate px-2 py-1 text-[11px]" title="조립 패널 숨기기/열기">👁️ 집중뷰</button>
+      <button id="btn-mute" class="s-btn s-btn-slate px-2 py-1 text-xs" aria-label="음소거 토글">🔊</button>
     </div>
   </header>
 
-  <!-- MAIN SPLIT: LEFT/TOP 3D MODELING VIEWPORT | RIGHT/BOTTOM SCROLLABLE STUDIO INSPECTOR -->
+  <!-- MAIN WORKSPACE: FULL-SCREEN 3D CANVAS IN STUDIO MODE / LANDSCAPE SPLIT IN OTHER TABS -->
   <div class="main-split">
     <!-- INTERACTIVE 3D MODELING STUDIO VIEWPORT -->
     <section class="viewport-pane" id="studio-viewport-wrap">
       <canvas id="studio-3d-canvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
-
-      <!-- Top-Left Active Machine Tag -->
-      <div class="absolute top-2.5 left-2.5 z-10 pointer-events-none flex flex-col gap-1">
-        <div class="bg-slate-900/85 border border-slate-600 rounded-md px-2.5 py-1 backdrop-blur-sm">
-          <div class="flex items-center gap-2">
-            <span id="vp-car-name" class="font-tech font-bold text-sm sm:text-base text-white">PROTO-01</span>
-            <span id="vp-car-class" class="text-[10px] px-1.5 py-0.5 rounded bg-red-600/90 text-white font-bold">GT 쿠페</span>
-          </div>
-          <div class="text-[10px] text-slate-300 mt-0.5" id="vp-car-sub">드래그해서 360° 회전 · 파츠 실시간 조립</div>
-        </div>
-        <div id="vp-risk-badge" class="hidden self-start text-[11px] px-2 py-0.5 rounded bg-amber-500/90 text-slate-950 font-bold shadow">
-          ⚠️ 고속 이탈 주의 (안정성 보강 필요)
-        </div>
-        <div id="vp-missing-badge" class="hidden self-start text-[11px] px-2 py-0.5 rounded bg-red-600/95 text-white font-bold shadow">
-          🚫 필수 파츠 미장착
-        </div>
-        <div id="vp-bench-banner" class="hidden self-start text-[11px] px-2.5 py-1 rounded bg-emerald-600/95 border border-emerald-300 text-white font-tech font-bold shadow-lg">
-          ⚡ TEST BENCH 가동 중
-        </div>
-      </div>
-
-      <!-- Top-Right 3D Construct & Camera Controls -->
-      <div class="absolute top-2.5 right-2.5 z-10 flex flex-col gap-1.5">
-        <button id="btn-3d-test" class="s-btn s-btn-emerald px-2.5 py-1 text-[11px] font-tech">▶ TEST 가동</button>
-        <button id="btn-3d-explode" class="s-btn s-btn-amber px-2.5 py-1 text-[11px]">🔧 분해조립 ON</button>
-        <button id="btn-3d-spin" class="s-btn s-btn-cyan px-2.5 py-1 text-[11px]">🔄 자동회전 ON</button>
-        <button id="btn-3d-reset" class="s-btn s-btn-slate px-2.5 py-1 text-[11px]">🎯 시점 초기화</button>
-      </div>
-
-      <!-- Bottom Compact Live Telemetry Overlay on 3D Viewport -->
-      <div class="absolute bottom-2 left-2 right-2 z-10 bg-slate-950/85 border border-slate-700 rounded-lg p-2 backdrop-blur-sm">
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-2.5 gap-y-1 text-[11px]">
-          <div>
-            <div class="flex justify-between"><span class="text-slate-400">최고속</span><span id="st-spd" class="font-tech font-bold text-red-400">0</span></div>
-            <div class="stat-bg"><div id="bar-spd" class="stat-fill bg-red-500" style="width:30%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between"><span class="text-slate-400">가속</span><span id="st-acc" class="font-tech font-bold text-amber-400">0</span></div>
-            <div class="stat-bg"><div id="bar-acc" class="stat-fill bg-amber-400" style="width:30%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between"><span class="text-slate-400">코너링</span><span id="st-crn" class="font-tech font-bold text-cyan-400">0</span></div>
-            <div class="stat-bg"><div id="bar-crn" class="stat-fill bg-cyan-400" style="width:30%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between"><span class="text-slate-400">안정성</span><span id="st-stb" class="font-tech font-bold text-emerald-400">0</span></div>
-            <div class="stat-bg"><div id="bar-stb" class="stat-fill bg-emerald-400" style="width:30%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between"><span class="text-slate-400">배터리</span><span id="st-bat" class="font-tech font-bold text-violet-400">0</span></div>
-            <div class="stat-bg"><div id="bar-bat" class="stat-fill bg-violet-400" style="width:30%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between"><span class="text-slate-400">중량</span><span id="st-wgt" class="font-tech font-bold text-slate-200">110g</span></div>
-            <div class="stat-bg"><div id="bar-wgt" class="stat-fill bg-slate-400" style="width:50%"></div></div>
-          </div>
+      <div class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-10 hidden sm:block">
+        <div class="text-[10px] text-slate-300/80 bg-slate-950/45 border border-slate-700/50 rounded-full px-3 py-0.5 backdrop-blur-sm">
+          드래그: 360° 회전 · 스크롤: 확대/축소 · 3D 파츠 클릭: 바로 조립
         </div>
       </div>
     </section>
 
-    <!-- RIGHT/BOTTOM SCROLLABLE INSPECTOR -->
+    <!-- LEFT FLOATING 9-SLOT ASSEMBLY RAIL (Studio Mode Only) -->
+    <aside id="studio-slot-rail" class="slot-rail glass-panel p-1.5 overflow-hidden">
+      <div class="text-[10px] font-tech font-bold text-emerald-300 px-1.5 py-1 border-b border-slate-700/70 flex items-center justify-between shrink-0">
+        <span>9-SLOT</span>
+        <span class="text-[9px] text-slate-400">클릭 조립</span>
+      </div>
+      <div id="slot-rail-list" class="studio-scroll flex-1 min-h-0 py-1 space-y-1"></div>
+    </aside>
+
+    <!-- RIGHT FLOATING INSPECTOR DRAWER (Studio) / RIGHT PANEL (Other Tabs) -->
     <section class="inspector-pane">
-      <!-- Sub-header -->
-      <div class="shrink-0 bg-slate-900 border-b border-slate-700 px-3 py-2 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="panel-icon" class="text-base">🛠️</span>
-          <h2 id="panel-title" class="font-bold text-sm sm:text-base text-white truncate">3D 차량 모델링 & 파츠 조립</h2>
+      <div class="shrink-0 bg-slate-900/90 border-b border-slate-700/80 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="panel-icon" class="text-sm">🛠️</span>
+          <h2 id="panel-title" class="font-bold text-xs sm:text-sm text-white truncate">3D 조립</h2>
         </div>
-        <div id="panel-actions" class="flex items-center gap-1.5 shrink-0"></div>
+        <div id="panel-actions" class="flex items-center gap-1 shrink-0"></div>
       </div>
 
       <!-- Independently Scrollable Panel Body -->
-      <div id="panel-body" class="studio-scroll flex-1 min-h-0 p-3 space-y-3"></div>
+      <div id="panel-body" class="studio-scroll flex-1 min-h-0 p-2.5 space-y-2.5"></div>
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION BAR -->
-  <nav class="hud-bar border-t-2 border-b-0 shrink-0 z-30 px-2 py-1.5">
-    <div class="max-w-[960px] mx-auto grid grid-cols-5 gap-1.5">
-      <button data-tab="studio" class="nav-tab s-btn s-btn-slate py-1.5 px-1 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
-        <span>🛠️</span><span>3D 조립</span>
+  <!-- BOTTOM FLOATING LANDSCAPE DOCK: 3D CONTROLS + TELEMETRY + NAVIGATION -->
+  <footer class="hud-bar bottom-dock border-t-2 border-b-0 shrink-0 z-30 px-2 py-1 flex items-center justify-between gap-2">
+    <!-- Left: 3D Workbench Controls -->
+    <div class="flex items-center gap-1 shrink-0">
+      <button id="btn-3d-test" class="s-btn s-btn-emerald px-2 py-1 text-[11px] font-tech">▶ TEST</button>
+      <button id="btn-3d-explode" class="s-btn s-btn-slate px-2 py-1 text-[11px]">🔧 분해조립</button>
+      <button id="btn-3d-spin" class="s-btn s-btn-cyan px-2 py-1 text-[11px]">🔄 회전</button>
+      <button id="btn-3d-reset" class="s-btn s-btn-slate px-2 py-1 text-[11px]" title="시점 초기화">🎯</button>
+    </div>
+
+    <!-- Center: Compact 6-Stat Live Telemetry Strip -->
+    <div class="hidden md:grid grid-cols-6 gap-2 flex-1 max-w-[460px] px-2 py-0.5 rounded-lg bg-slate-950/70 border border-slate-700/80 text-[10px]">
+      <div>
+        <div class="flex justify-between"><span class="text-slate-400">최고속</span><span id="st-spd" class="font-tech font-bold text-red-400">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-spd" class="stat-fill bg-red-500" style="width:30%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between"><span class="text-slate-400">가속</span><span id="st-acc" class="font-tech font-bold text-amber-400">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-acc" class="stat-fill bg-amber-400" style="width:30%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between"><span class="text-slate-400">코너</span><span id="st-crn" class="font-tech font-bold text-cyan-400">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-crn" class="stat-fill bg-cyan-400" style="width:30%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between"><span class="text-slate-400">안정</span><span id="st-stb" class="font-tech font-bold text-emerald-400">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-stb" class="stat-fill bg-emerald-400" style="width:30%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between"><span class="text-slate-400">전지</span><span id="st-bat" class="font-tech font-bold text-violet-400">0</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-bat" class="stat-fill bg-violet-400" style="width:30%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between"><span class="text-slate-400">중량</span><span id="st-wgt" class="font-tech font-bold text-slate-200">110g</span></div>
+        <div class="stat-bg !h-1.5"><div id="bar-wgt" class="stat-fill bg-slate-400" style="width:50%"></div></div>
+      </div>
+    </div>
+
+    <!-- Right: 5-Tab Navigation -->
+    <nav class="flex items-center gap-1 shrink-0">
+      <button data-tab="studio" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
+        <span>🛠️</span><span>조립</span>
       </button>
-      <button data-tab="lab" class="nav-tab s-btn s-btn-slate py-1.5 px-1 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
-        <span>🔬</span><span>연구소</span>
+      <button data-tab="lab" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
+        <span>🔬</span><span>연구</span>
       </button>
-      <button data-tab="garage" class="nav-tab s-btn s-btn-slate py-1.5 px-1 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+      <button data-tab="garage" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
         <span>🚗</span><span>차고</span>
       </button>
-      <button data-tab="race" class="nav-tab s-btn s-btn-slate py-1.5 px-1 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+      <button data-tab="race" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
         <span>🏁</span><span>대회</span>
       </button>
-      <button data-tab="mgmt" class="nav-tab s-btn s-btn-slate py-1.5 px-1 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+      <button data-tab="mgmt" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
         <span>🏢</span><span>시설</span>
       </button>
-    </div>
-  </nav>
+    </nav>
+  </footer>
 </div>
 
 <!-- ==================== CIRCUIT RACE MODAL (3D CUSTOM CAR RACING!) ==================== -->
@@ -470,6 +566,7 @@
   // ==================== ENGINEERING PARTS CATALOG (4WD CONSTRUCT 9-SLOT SYSTEM) ====================
   const CATALOG = {
     bodies: [
+      { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 0, gold: 0, spd: 36, acc: 34, crn: 30, stb: 38, bat: 30, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·전면 라이트바·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
       { id: 'volvo_c40', name: '볼보 C40 리차지 (No.22)', tag: '실물스캔', rp: 0, gold: 0, spd: 32, acc: 30, crn: 30, stb: 34, bat: 26, wgt: 33, drag: 15, dur: 92, desc: '실제 토미카 No.22 볼보 C40 리차지(1/63)를 기반으로 제작된 쿠페형 EV SUV 바디. 블랙 투톤 루프·트윈 루프 스포일러·토르의 망치 LED 재현.' },
       { id: 'gt_coupe', name: 'GT 쿠페 바디', tag: '밸런스', rp: 0, gold: 0, spd: 26, acc: 20, crn: 24, stb: 22, bat: 10, wgt: 32, drag: 18, dur: 82, desc: '낮은 무게중심의 표준 다이캐스트 쿠페 바디.' },
       { id: 'rally_hatch', name: '랠리 해치백', tag: '코너링', rp: 0, gold: 0, spd: 22, acc: 26, crn: 32, stb: 26, bat: 12, wgt: 34, drag: 22, dur: 86, desc: '짧은 휠베이스로 연속 헤어핀에 강한 바디.' },
@@ -549,6 +646,7 @@
   ];
 
   const SWATCHES = [
+    { name: '스테인리스 실버 (Cybertruck)', hex: '#cbd5e1' },
     { name: '썬더 그레이 (C40)', hex: '#4b5563' },
     { name: '페라리 레드', hex: '#dc2626' },
     { name: '미드나잇 블루', hex: '#1d4ed8' },
@@ -563,6 +661,7 @@
   ];
 
   const FINISHES = [
+    { id: 'brushed', name: '브러시드 스테인리스', metal: 0.86, rough: 0.24 },
     { id: 'gloss', name: '유광 다이캐스트', metal: 0.55, rough: 0.16 },
     { id: 'metallic', name: '메탈릭 캔디', metal: 0.85, rough: 0.22 },
     { id: 'matte', name: '무광 카본', metal: 0.18, rough: 0.68 },
@@ -655,8 +754,8 @@
   // ==================== STATE ====================
   const makeStarterCar = () => ({
     uid: 'car_1',
-    name: 'VOLVO C40 No.22',
-    bodyId: 'volvo_c40',
+    name: 'CYBERTRUCK LAB-01',
+    bodyId: 'cybertruck',
     chassisId: 'std_abs',
     motorId: 'stock_m',
     gearId: 'bal_40',
@@ -665,10 +764,10 @@
     rearTireId: 'std_t',
     frontRollerId: 'roller_none',
     rearRollerId: 'none',
-    primaryColor: '#4b5563',
-    accentColor: '#0b0f19',
-    rimColor: '#cbd5e1',
-    finish: 'metallic',
+    primaryColor: '#cbd5e1',
+    accentColor: '#111827',
+    rimColor: '#1e293b',
+    finish: 'brushed',
     wins: 0,
     bestLap: null
   });
@@ -690,7 +789,7 @@
     gold: 1600,
     rp: 90,
     unlocked: {
-      bodies: ['volvo_c40', 'gt_coupe', 'rally_hatch'],
+      bodies: ['cybertruck', 'volvo_c40', 'gt_coupe', 'rally_hatch'],
       chassis: ['std_abs'],
       motors: ['stock_m'],
       gears: ['bal_40'],
@@ -712,7 +811,8 @@
     labCat: 'bodies',
     trayCat: 'all',
     studioSub: 'parts', // 'parts' | 'tray' | 'paint'
-    selectedSlot: 'bodyId'
+    selectedSlot: 'bodyId',
+    studioHudHidden: false
   });
 
   let state = loadState();
@@ -725,8 +825,9 @@
         const p = JSON.parse(raw);
         const def = defaultState();
         const mergedUnlocked = { ...def.unlocked, ...(p.unlocked || {}) };
-        if (Array.isArray(mergedUnlocked.bodies) && !mergedUnlocked.bodies.includes('volvo_c40')) {
-          mergedUnlocked.bodies = ['volvo_c40', ...mergedUnlocked.bodies];
+        if (Array.isArray(mergedUnlocked.bodies)) {
+          if (!mergedUnlocked.bodies.includes('volvo_c40')) mergedUnlocked.bodies = ['volvo_c40', ...mergedUnlocked.bodies];
+          if (!mergedUnlocked.bodies.includes('cybertruck')) mergedUnlocked.bodies = ['cybertruck', ...mergedUnlocked.bodies];
         }
         return {
           ...def, ...p,
@@ -909,7 +1010,523 @@
     return tex;
   }
 
-  // ==================== SHARED 3D CUSTOM MINI-CAR BUILDER (9-SLOT CONSTRUCT!) ====================
+  // ==================== SHARED 3D CUSTOM MINI-CAR BUILDER (PRECISION 9-SLOT CONSTRUCT!) ====================
+  function tagSlotMeshes(group, slotKey) {
+    group.traverse(obj => {
+      if (obj.isMesh) obj.userData.slotKey = slotKey;
+    });
+  }
+
+  function makeGearGeometry(outerR, teeth, depth) {
+    const s = new THREE.Shape();
+    const innerR = outerR * 0.78;
+    const step = (Math.PI * 2) / teeth;
+    for (let i = 0; i < teeth; i++) {
+      const a0 = i * step;
+      const a1 = a0 + step * 0.22;
+      const a2 = a0 + step * 0.45;
+      const a3 = a0 + step * 0.68;
+      if (i === 0) s.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+      else s.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+      s.lineTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+      s.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+      s.lineTo(Math.cos(a3) * innerR, Math.sin(a3) * innerR);
+    }
+    s.closePath();
+    const hole = new THREE.Path();
+    hole.absarc(0, 0, outerR * 0.28, 0, Math.PI * 2, true);
+    s.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 2 });
+    geo.translate(0, 0, -depth / 2);
+    return geo;
+  }
+
+  function buildCybertruckBody(bodyGroup, bodyMat, fin, nc) {
+    // Precision Tomica Tesla Cybertruck Exoskeleton (matching reference photos)
+    const isDefaultSilver = (nc.primaryColor || '').toLowerCase() === '#cbd5e1';
+    const steelMat = new THREE.MeshStandardMaterial({
+      color: isDefaultSilver ? 0xd8dee6 : nc.primaryColor,
+      metalness: Math.max(0.72, fin.metal),
+      roughness: Math.min(0.28, fin.rough + 0.02)
+    });
+    const trimBlackMat = new THREE.MeshStandardMaterial({ color: 0x16191f, metalness: 0.18, roughness: 0.72 });
+    const darkBedMat = new THREE.MeshStandardMaterial({ color: 0x0e1116, metalness: 0.15, roughness: 0.85 });
+    const seamMat = new THREE.MeshStandardMaterial({ color: 0x1e2430, metalness: 0.3, roughness: 0.7 });
+    const glassTransMat = new THREE.MeshStandardMaterial({
+      color: 0x1a2636, metalness: 0.88, roughness: 0.08,
+      transparent: true, opacity: 0.56, side: THREE.DoubleSide
+    });
+    const interiorMat = new THREE.MeshStandardMaterial({ color: 0x181c24, metalness: 0.12, roughness: 0.82 });
+    const drlMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xe0f2fe, emissiveIntensity: 0.95 });
+    const tailLedMat = new THREE.MeshStandardMaterial({ color: 0xff2222, emissive: 0xef4444, emissiveIntensity: 0.9 });
+
+    // 1) Left & Right Sculpted Origami Side Exoskeleton Panels (with wheel arch cutouts & window recess)
+    const sideShape = new THREE.Shape();
+    sideShape.moveTo(-1.66, 0.44);
+    // Rear wheel arch cutout (trapezoidal Cybertruck arch around x = -1.06)
+    sideShape.lineTo(-1.44, 0.44);
+    sideShape.lineTo(-1.32, 0.79);
+    sideShape.lineTo(-0.80, 0.79);
+    sideShape.lineTo(-0.68, 0.44);
+    // Mid rocker sill
+    sideShape.lineTo(0.68, 0.44);
+    // Front wheel arch cutout (trapezoidal arch around x = +1.06)
+    sideShape.lineTo(0.80, 0.79);
+    sideShape.lineTo(1.32, 0.79);
+    sideShape.lineTo(1.44, 0.44);
+    // Front overhang & nose
+    sideShape.lineTo(1.66, 0.50);
+    sideShape.lineTo(1.72, 0.82);
+    // Hood crease to windshield base
+    sideShape.lineTo(1.12, 1.00);
+    // Roofline peak
+    sideShape.lineTo(0.22, 1.44);
+    // Rear deck slope to tailgate top
+    sideShape.lineTo(-1.70, 1.05);
+    sideShape.lineTo(-1.66, 0.44);
+
+    // Triangular/trapezoidal side window cutout hole
+    const winHole = new THREE.Path();
+    winHole.moveTo(0.90, 0.98);
+    winHole.lineTo(0.24, 1.33);
+    winHole.lineTo(-0.48, 1.21);
+    winHole.lineTo(-0.48, 0.98);
+    winHole.closePath();
+    sideShape.holes.push(winHole);
+
+    const sideGeo = new THREE.ExtrudeGeometry(sideShape, {
+      depth: 0.09,
+      bevelEnabled: true,
+      bevelThickness: 0.025,
+      bevelSize: 0.02,
+      bevelSegments: 2
+    });
+    sideGeo.translate(0, 0, -0.045);
+
+    [0.73, -0.73].forEach(z => {
+      const panel = new THREE.Mesh(sideGeo, steelMat);
+      panel.position.z = z;
+      bodyGroup.add(panel);
+    });
+
+    // 2) Front Hood, Angled Nose Fascia & Lower Body Core
+    const noseShape = new THREE.Shape();
+    noseShape.moveTo(0.82, 0.48);
+    noseShape.lineTo(1.65, 0.50);
+    noseShape.lineTo(1.72, 0.82);
+    noseShape.lineTo(1.12, 1.00);
+    noseShape.lineTo(0.82, 0.98);
+    noseShape.closePath();
+    const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
+      depth: 1.42, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 2
+    });
+    noseGeo.translate(0, 0, -0.71);
+    bodyGroup.add(new THREE.Mesh(noseGeo, steelMat));
+
+    // Full-width signature Cybertruck front LED lightbar
+    const frontLightbar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.055, 1.48), drlMat);
+    frontLightbar.position.set(1.725, 0.825, 0);
+    bodyGroup.add(frontLightbar);
+
+    // 3) Chunky Matte-Black Front Bumper + Recessed Vertical Air Intake Grille Slats (image_2.png)
+    const fBumper = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.21, 1.56), trimBlackMat);
+    fBumper.position.set(1.65, 0.43, 0);
+    bodyGroup.add(fBumper);
+    const fCavity = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.11, 1.24), darkBedMat);
+    fCavity.position.set(1.755, 0.41, 0);
+    bodyGroup.add(fCavity);
+    for (let i = -5; i <= 5; i++) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.10, 0.025), trimBlackMat);
+      slat.position.set(1.775, 0.41, i * 0.11);
+      bodyGroup.add(slat);
+    }
+
+    // 4) Open Recessed Rear Cargo Bed (image_3.png) + Tailgate + Rear Bumper
+    const bedFloor = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.07, 1.38), darkBedMat);
+    bedFloor.position.set(-1.05, 0.56, 0);
+    bodyGroup.add(bedFloor);
+    // Longitudinal bed floor ribs
+    for (let i = -4; i <= 4; i++) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.03, 0.045), trimBlackMat);
+      rib.position.set(-1.05, 0.605, i * 0.135);
+      bodyGroup.add(rib);
+    }
+    // Inner bed side walls & front bulkhead
+    [-0.66, 0.66].forEach(z => {
+      const bWall = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.46, 0.06), darkBedMat);
+      bWall.position.set(-1.05, 0.81, z);
+      bodyGroup.add(bWall);
+    });
+    const bedBulkhead = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.62, 1.38), darkBedMat);
+    bedBulkhead.position.set(-0.46, 0.87, 0);
+    bodyGroup.add(bedBulkhead);
+    // Matte-black bed top rail trim (left, right, rear tailgate top)
+    [-0.71, 0.71].forEach(z => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(1.30, 0.055, 0.12), trimBlackMat);
+      rail.position.set(-1.08, 1.15, z);
+      rail.rotation.z = 0.205;
+      bodyGroup.add(rail);
+    });
+    const tailTopTrim = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 1.52), trimBlackMat);
+    tailTopTrim.position.set(-1.69, 1.05, 0);
+    bodyGroup.add(tailTopTrim);
+    // Flat stainless tailgate panel
+    const tailgate = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.54, 1.48), steelMat);
+    tailgate.position.set(-1.68, 0.77, 0);
+    tailgate.rotation.z = 0.05;
+    bodyGroup.add(tailgate);
+    // Full-width slim red LED taillight strip
+    const rearLed = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.042, 1.46), tailLedMat);
+    rearLed.position.set(-1.725, 0.99, 0);
+    bodyGroup.add(rearLed);
+    // Stepped matte-black rear bumper
+    const rBumper = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.19, 1.54), trimBlackMat);
+    rBumper.position.set(-1.68, 0.43, 0);
+    bodyGroup.add(rBumper);
+    const rStep = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.54), darkBedMat);
+    rStep.position.set(-1.79, 0.40, 0);
+    bodyGroup.add(rStep);
+
+    // 5) Detailed Visible Cabin Interior (Seats, Dashboard, Steering Wheel, Center Console)
+    const cabFloor = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.08, 1.38), interiorMat);
+    cabFloor.position.set(0.22, 0.56, 0);
+    bodyGroup.add(cabFloor);
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 1.32), interiorMat);
+    dash.position.set(0.76, 0.78, 0);
+    bodyGroup.add(dash);
+    const screen = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.24), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 }));
+    screen.position.set(0.56, 0.84, 0);
+    bodyGroup.add(screen);
+    const steerWheel = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 16), trimBlackMat);
+    steerWheel.rotation.y = Math.PI / 2;
+    steerWheel.rotation.x = 0.25;
+    steerWheel.position.set(0.54, 0.88, 0.34);
+    bodyGroup.add(steerWheel);
+    // Front bucket seats + headrests
+    [-0.32, 0.32].forEach(z => {
+      const seatBase = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.38), interiorMat);
+      seatBase.position.set(0.18, 0.66, z);
+      bodyGroup.add(seatBase);
+      const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.44, 0.36), interiorMat);
+      seatBack.position.set(0.04, 0.88, z);
+      seatBack.rotation.z = 0.22;
+      bodyGroup.add(seatBack);
+      const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 0.22), trimBlackMat);
+      headrest.position.set(-0.02, 1.14, z);
+      bodyGroup.add(headrest);
+    });
+    // Rear bench seat
+    const rearSeat = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.36, 1.24), interiorMat);
+    rearSeat.position.set(-0.30, 0.82, 0);
+    rearSeat.rotation.z = 0.18;
+    bodyGroup.add(rearSeat);
+
+    // 6) Panoramic Tinted Glass Canopy (Windshield, Roof Glass, Rear Cabin Glass, Side Windows & Pillars)
+    // Windshield plane (+1.12, 1.00) -> (+0.22, 1.44): slope dy/dx = -0.44 / 0.90 -> angle = -0.455 rad
+    const wsFrame = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.042, 1.46), trimBlackMat);
+    wsFrame.position.set(0.67, 1.22, 0);
+    wsFrame.rotation.z = -0.455;
+    bodyGroup.add(wsFrame);
+    const wsGlass = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.022, 1.22), glassTransMat);
+    wsGlass.position.set(0.67, 1.242, 0);
+    wsGlass.rotation.z = -0.455;
+    bodyGroup.add(wsGlass);
+
+    // Panoramic Roof glass (+0.22, 1.44) -> (-0.46, 1.30): slope dy/dx = +0.14 / 0.68 -> angle = +0.203 rad
+    const roofFrame = new THREE.Mesh(new THREE.BoxGeometry(0.71, 0.042, 1.46), trimBlackMat);
+    roofFrame.position.set(-0.12, 1.37, 0);
+    roofFrame.rotation.z = 0.203;
+    bodyGroup.add(roofFrame);
+    const roofGlass = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.022, 1.18), glassTransMat);
+    roofGlass.position.set(-0.12, 1.392, 0);
+    roofGlass.rotation.z = 0.203;
+    bodyGroup.add(roofGlass);
+
+    // Side windows (translucent) + Black B-Pillar & C-Pillar
+    const sideWinShape = new THREE.Shape();
+    sideWinShape.moveTo(0.92, 0.97);
+    sideWinShape.lineTo(0.24, 1.34);
+    sideWinShape.lineTo(-0.49, 1.22);
+    sideWinShape.lineTo(-0.49, 0.97);
+    sideWinShape.closePath();
+    const sideWinGeo = new THREE.ShapeGeometry(sideWinShape);
+    [0.725, -0.725].forEach(z => {
+      const sw = new THREE.Mesh(sideWinGeo, glassTransMat);
+      sw.position.z = z;
+      bodyGroup.add(sw);
+      // Matte-black B-pillar (between front and rear door)
+      const bPillar = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.34, 0.08), trimBlackMat);
+      bPillar.position.set(0.14, 1.14, z * 1.01);
+      bPillar.rotation.z = -0.10;
+      bodyGroup.add(bPillar);
+      // Front quarter mirror pillar
+      const aTri = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.08), trimBlackMat);
+      aTri.position.set(0.66, 1.05, z * 1.01);
+      bodyGroup.add(aTri);
+      // Rear C-pillar edge
+      const cPillar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.08), trimBlackMat);
+      cPillar.position.set(-0.46, 1.10, z * 1.01);
+      bodyGroup.add(cPillar);
+      // Crisp vertical door seam lines on stainless panels
+      [0.14, -0.49].forEach(sx => {
+        const seam = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.54, 0.02), seamMat);
+        seam.position.set(sx, 0.72, z > 0 ? 0.79 : -0.79);
+        bodyGroup.add(seam);
+      });
+    });
+
+    // 7) Signature Angular Trapezoidal Matte-Black Wheel Arch Fender Flares & Lower Rocker Skirts
+    const flareShape = new THREE.Shape();
+    flareShape.moveTo(-0.44, 0.0);
+    flareShape.lineTo(-0.30, 0.41);
+    flareShape.lineTo(0.30, 0.41);
+    flareShape.lineTo(0.44, 0.0);
+    flareShape.lineTo(0.36, 0.0);
+    flareShape.lineTo(0.24, 0.33);
+    flareShape.lineTo(-0.24, 0.33);
+    flareShape.lineTo(-0.36, 0.0);
+    flareShape.closePath();
+    const flareGeo = new THREE.ExtrudeGeometry(flareShape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 1 });
+    flareGeo.translate(0, 0, -0.07);
+
+    [1.06, -1.06].forEach(ax => {
+      [0.77, -0.77].forEach(z => {
+        const flare = new THREE.Mesh(flareGeo, trimBlackMat);
+        flare.position.set(ax, 0.42, z);
+        bodyGroup.add(flare);
+      });
+    });
+    // Lower side rocker skirts
+    [0.78, -0.78].forEach(z => {
+      const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.09, 0.09), trimBlackMat);
+      skirt.position.set(0, 0.42, z);
+      bodyGroup.add(skirt);
+    });
+  }
+
+  function buildSculptedBody(bid, bodyGroup, bodyMat, accentMat, glassMat, carbonMat, nc) {
+    const darkTrim = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.25, roughness: 0.72 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.14 });
+    const hlMat = new THREE.MeshStandardMaterial({ color: 0xfff8dc, emissive: 0xfef08a, emissiveIntensity: 0.85 });
+    const tlMat = new THREE.MeshStandardMaterial({ color: 0xff2222, emissive: 0xef4444, emissiveIntensity: 0.85 });
+    const glassTrans = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.08, transparent: true, opacity: 0.72 });
+
+    const extrudeCentered = (shape, depth, bevel = 0.07) => {
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.75, bevelSegments: 4, curveSegments: 18
+      });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    };
+
+    if (bid === 'gt_coupe') {
+      const s = new THREE.Shape();
+      s.moveTo(-1.62, 0.42);
+      s.lineTo(1.58, 0.42);
+      s.quadraticCurveTo(1.74, 0.50, 1.68, 0.72);
+      s.quadraticCurveTo(1.48, 0.88, 0.82, 0.92);
+      s.quadraticCurveTo(0.46, 1.24, 0.16, 1.32);
+      s.lineTo(-0.56, 1.31);
+      s.quadraticCurveTo(-1.05, 1.22, -1.46, 0.94);
+      s.quadraticCurveTo(-1.70, 0.88, -1.68, 0.58);
+      s.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.44, 0.09), bodyMat));
+
+      // Tinted curved cabin wrap
+      const cabS = new THREE.Shape();
+      cabS.moveTo(0.76, 0.93);
+      cabS.quadraticCurveTo(0.42, 1.23, 0.14, 1.31);
+      cabS.lineTo(-0.56, 1.30);
+      cabS.quadraticCurveTo(-1.00, 1.20, -1.26, 0.95);
+      cabS.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.28, 0.04), glassTrans));
+
+      // Racing center stripe & hood vent
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.26, 0.04, 0.34), accentMat);
+      stripe.position.set(0.02, 0.92, 0); bodyGroup.add(stripe);
+      const splitter = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.06, 1.62), darkTrim);
+      splitter.position.set(1.62, 0.40, 0); bodyGroup.add(splitter);
+      const diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 1.46), darkTrim);
+      diffuser.position.set(-1.66, 0.46, 0); bodyGroup.add(diffuser);
+      // Side mirrors + twin exhausts
+      [-0.84, 0.84].forEach(z => {
+        const mir = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 0.14), bodyMat);
+        mir.position.set(0.52, 0.98, z); bodyGroup.add(mir);
+      });
+      [-0.34, 0.34].forEach(z => {
+        const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.18, 10), chromeMat);
+        ex.rotation.z = Math.PI / 2; ex.position.set(-1.74, 0.46, z); bodyGroup.add(ex);
+      });
+      // Sculpted LED headlights & taillights
+      [-0.52, 0.52].forEach(z => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.10, 0.30), hlMat);
+        hl.position.set(1.64, 0.68, z); hl.rotation.y = z > 0 ? -0.18 : 0.18; bodyGroup.add(hl);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.10, 0.34), tlMat);
+        tl.position.set(-1.68, 0.72, z); bodyGroup.add(tl);
+      });
+    } else if (bid === 'rally_hatch') {
+      const s = new THREE.Shape();
+      s.moveTo(-1.46, 0.42);
+      s.lineTo(1.48, 0.42);
+      s.quadraticCurveTo(1.60, 0.52, 1.56, 0.82);
+      s.lineTo(0.84, 0.94);
+      s.lineTo(0.46, 1.44);
+      s.lineTo(-0.96, 1.44);
+      s.quadraticCurveTo(-1.32, 1.36, -1.48, 0.92);
+      s.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.46, 0.08), bodyMat));
+
+      const cabS = new THREE.Shape();
+      cabS.moveTo(0.76, 0.95);
+      cabS.lineTo(0.42, 1.39);
+      cabS.lineTo(-0.92, 1.39);
+      cabS.lineTo(-1.26, 0.96);
+      cabS.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.34, 0.03), glassTrans));
+
+      // Roof scoop, rear hatch wing, rally fog pod & side stripe
+      const scoop = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.13, 0.40), accentMat);
+      scoop.position.set(0.06, 1.54, 0); bodyGroup.add(scoop);
+      const rWing = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 1.48), accentMat);
+      rWing.position.set(-1.28, 1.46, 0); bodyGroup.add(rWing);
+      const sideStripe = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.14, 1.63), accentMat);
+      sideStripe.position.set(0, 0.62, 0); bodyGroup.add(sideStripe);
+      // 4 rally fog lights on front bumper
+      [-0.42, -0.15, 0.15, 0.42].forEach(z => {
+        const fog = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.08, 12), hlMat);
+        fog.rotation.z = Math.PI / 2; fog.position.set(1.60, 0.66, z); bodyGroup.add(fog);
+      });
+      [-0.50, 0.50].forEach(z => {
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.22), tlMat);
+        tl.position.set(-1.50, 0.84, z); bodyGroup.add(tl);
+      });
+    } else if (bid === 'police_sedan') {
+      const s = new THREE.Shape();
+      s.moveTo(-1.64, 0.42);
+      s.lineTo(1.64, 0.42);
+      s.quadraticCurveTo(1.72, 0.54, 1.66, 0.84);
+      s.lineTo(0.84, 0.92);
+      s.lineTo(0.48, 1.42);
+      s.lineTo(-0.72, 1.42);
+      s.lineTo(-1.12, 0.96);
+      s.lineTo(-1.66, 0.90);
+      s.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.44, 0.07), bodyMat));
+      // Black lower police two-tone doors/fenders
+      const lowBand = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.34, 1.60), darkTrim);
+      lowBand.position.set(0, 0.57, 0); bodyGroup.add(lowBand);
+      const cabS = new THREE.Shape();
+      cabS.moveTo(0.78, 0.94);
+      cabS.lineTo(0.44, 1.38);
+      cabS.lineTo(-0.68, 1.38);
+      cabS.lineTo(-1.04, 0.96);
+      cabS.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.32, 0.03), glassTrans));
+      // Front interceptor bullbar
+      const bullbar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.96), darkTrim);
+      bullbar.position.set(1.74, 0.62, 0); bodyGroup.add(bullbar);
+      // Aerodynamic Red/Blue LED Lightbar
+      const barBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.07, 1.06), darkTrim);
+      barBase.position.set(-0.08, 1.50, 0); bodyGroup.add(barBase);
+      const rb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.44), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.95 }));
+      rb.position.set(-0.08, 1.60, 0.28); bodyGroup.add(rb);
+      const bb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.44), new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x2563eb, emissiveIntensity: 0.95 }));
+      bb.position.set(-0.08, 1.60, -0.28); bodyGroup.add(bb);
+      [-0.52, 0.52].forEach(z => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.28), hlMat);
+        hl.position.set(1.69, 0.74, z); bodyGroup.add(hl);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.32), tlMat);
+        tl.position.set(-1.68, 0.76, z); bodyGroup.add(tl);
+      });
+    } else if (bid === 'formula_mini') {
+      // Sculpted F1 monocoque nose + sidepods + halo + multi-plane wings
+      const monoS = new THREE.Shape();
+      monoS.moveTo(-1.55, 0.38);
+      monoS.lineTo(1.76, 0.38);
+      monoS.lineTo(1.76, 0.50);
+      monoS.quadraticCurveTo(0.85, 0.74, 0.18, 0.84);
+      monoS.lineTo(-0.35, 1.12);
+      monoS.lineTo(-1.42, 0.82);
+      monoS.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(monoS, 0.64, 0.05), bodyMat));
+      // Sculpted sidepods with cooling intakes
+      [-0.56, 0.56].forEach(z => {
+        const pod = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.36, 0.44), bodyMat);
+        pod.position.set(-0.36, 0.56, z); bodyGroup.add(pod);
+        const intake = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.32), darkTrim);
+        intake.position.set(0.43, 0.58, z); bodyGroup.add(intake);
+      });
+      // Driver helmet + carbon halo
+      const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), accentMat);
+      helmet.position.set(-0.08, 0.94, 0); bodyGroup.add(helmet);
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.032, 8, 16, Math.PI), darkTrim);
+      halo.rotation.x = Math.PI / 2; halo.rotation.z = -Math.PI / 2; halo.position.set(-0.04, 1.02, 0); bodyGroup.add(halo);
+      // Multi-element front wing
+      const fWing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 1.82), accentMat);
+      fWing.position.set(1.76, 0.36, 0); bodyGroup.add(fWing);
+      [-0.91, 0.91].forEach(z => {
+        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.20, 0.05), darkTrim);
+        ep.position.set(1.76, 0.42, z); bodyGroup.add(ep);
+      });
+    } else if (bid === 'heavy_dump') {
+      // Sculpted heavy dump truck cab + angled ribbed dump bed + hydraulic piston
+      const cabS = new THREE.Shape();
+      cabS.moveTo(0.46, 0.44);
+      cabS.lineTo(1.62, 0.44);
+      cabS.lineTo(1.62, 1.05);
+      cabS.lineTo(1.38, 1.56);
+      cabS.lineTo(0.48, 1.56);
+      cabS.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.40, 0.06), bodyMat));
+      const cabWin = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 1.28), glassTrans);
+      cabWin.position.set(1.42, 1.26, 0); bodyGroup.add(cabWin);
+      // Chrome front grille
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, 1.04), chromeMat);
+      grille.position.set(1.68, 0.72, 0); bodyGroup.add(grille);
+      // Ribbed dump bed
+      const bed = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.84, 1.62), bodyMat);
+      bed.position.set(-0.62, 0.96, 0); bodyGroup.add(bed);
+      const bedInner = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.24, 1.44), darkTrim);
+      bedInner.position.set(-0.62, 1.28, 0); bodyGroup.add(bedInner);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.10, 1.64), accentMat);
+      canopy.position.set(0.62, 1.42, 0); bodyGroup.add(canopy);
+      [-1.32, -0.86, -0.40, 0.06].forEach(rx => {
+        [-0.82, 0.82].forEach(z => {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.78, 0.05), accentMat);
+          rib.position.set(rx, 0.96, z); bodyGroup.add(rib);
+        });
+      });
+      [-0.50, 0.50].forEach(z => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.24), hlMat);
+        hl.position.set(1.68, 0.56, z); bodyGroup.add(hl);
+      });
+    } else {
+      // Cyber Proto X — Hypercar Le Mans Wedge with sculpted canopy & dorsal fin
+      const s = new THREE.Shape();
+      s.moveTo(-1.74, 0.38);
+      s.lineTo(1.76, 0.38);
+      s.quadraticCurveTo(1.84, 0.48, 1.66, 0.64);
+      s.quadraticCurveTo(0.92, 0.80, 0.38, 1.18);
+      s.quadraticCurveTo(-0.18, 1.24, -0.82, 0.96);
+      s.lineTo(-1.74, 0.78);
+      s.closePath();
+      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.56, 0.07), bodyMat));
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.64, 18, 12), glassTrans);
+      dome.scale.set(1.55, 0.58, 0.92); dome.position.set(0.06, 0.92, 0); bodyGroup.add(dome);
+      const finTop = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.34, 0.07), accentMat);
+      finTop.position.set(-1.10, 1.06, 0); bodyGroup.add(finTop);
+      const neonMat = new THREE.MeshStandardMaterial({ color: nc.accentColor || '#22d3ee', emissive: nc.accentColor || '#22d3ee', emissiveIntensity: 0.75 });
+      const neon = new THREE.Mesh(new THREE.BoxGeometry(3.56, 0.06, 1.72), neonMat);
+      neon.position.set(0, 0.40, 0); bodyGroup.add(neon);
+      [-0.56, 0.56].forEach(z => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.28), hlMat);
+        hl.position.set(1.58, 0.62, z); bodyGroup.add(hl);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 0.42), tlMat);
+        tl.position.set(-1.76, 0.68, z); bodyGroup.add(tl);
+      });
+    }
+  }
+
   function buildCustomCarMesh(carConfig, exploded = false, opts = {}) {
     const nc = normalizeCar(carConfig);
     const root = new THREE.Group();
@@ -919,316 +1536,244 @@
     const rimMat = new THREE.MeshStandardMaterial({ color: nc.rimColor || '#e2e8f0', metalness: 0.88, roughness: 0.2 });
     const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.08 });
     const carbonMat = new THREE.MeshStandardMaterial({ color: nc.chassisId === 'carbon_mono' ? 0x1e293b : nc.chassisId === 'low_aero' ? 0x334155 : 0x111827, metalness: 0.35, roughness: 0.55 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.18 });
     const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.88, roughness: 0.22 });
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.85, roughness: 0.25 });
 
-    const expY = exploded ? 0.95 : 0;
+    const expY = exploded ? 0.98 : 0;
     const slotGroups = {};
     const wheels = [];
     const rollerMeshes = [];
     let motorGlowMat = null;
 
-    // 1. CHASSIS UNDERBODY
+    // 1. PRECISION MECHANICAL CHASSIS UNDERBODY
     const chGroup = new THREE.Group();
     slotGroups.chassisId = chGroup;
     if (nc.chassisId) {
-      const chBase = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.2, 1.46), carbonMat);
-      chBase.position.set(0, 0.32, 0);
+      const chBase = new THREE.Mesh(new THREE.BoxGeometry(3.26, 0.16, 1.32), carbonMat);
+      chBase.position.set(0, 0.30, 0);
       chGroup.add(chBase);
-      // Battery tray ribs & front/rear shock mounts
-      const tray = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.08, 1.38), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.4, roughness: 0.6 }));
-      tray.position.set(0.08, 0.43, 0);
+      // Molded side frame rails
+      [-0.68, 0.68].forEach(z => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.12, 0.10), carbonMat);
+        rail.position.set(0, 0.36, z);
+        chGroup.add(rail);
+      });
+      // Battery bay cradle
+      const tray = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.08, 1.24), new THREE.MeshStandardMaterial({ color: 0x0b1220, metalness: 0.35, roughness: 0.65 }));
+      tray.position.set(0.12, 0.40, 0);
       chGroup.add(tray);
-      // Drive shaft (4WD center propeller shaft!)
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 }));
+      // 4WD Center Propeller Drive Shaft + Universal Couplers + Diff Housings
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 2.24, 12), steelMat);
       shaft.rotation.z = Math.PI / 2;
-      shaft.position.set(0, 0.44, 0);
+      shaft.position.set(0, 0.42, 0);
       chGroup.add(shaft);
-      // Real TOMICA No.22 Embossed Underbody Photo Texture (visible when tilting 3D view underneath!)
+      [1.06, -1.06].forEach(ax => {
+        const diff = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.40), carbonMat);
+        diff.position.set(ax, 0.38, 0);
+        chGroup.add(diff);
+        // Metal wheel axles
+        const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.66, 10), steelMat);
+        axle.rotation.x = Math.PI / 2;
+        axle.position.set(ax, 0.36, 0);
+        chGroup.add(axle);
+        // Suspension A-arms & miniature coilover shocks
+        [-0.56, 0.56].forEach(z => {
+          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.46), carbonMat);
+          arm.position.set(ax, 0.34, z);
+          chGroup.add(arm);
+          const spring = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.6, roughness: 0.3 }));
+          spring.position.set(ax, 0.48, z * 0.82);
+          spring.rotation.x = z > 0 ? 0.25 : -0.25;
+          chGroup.add(spring);
+        });
+      });
+      // Underbody plate / rivets
       const bTex = getRealTex('c40Bottom', Math.PI / 2);
       if (bTex && nc.bodyId === 'volvo_c40') {
         const bPlate = new THREE.Mesh(
-          new THREE.PlaneGeometry(3.28, 1.44),
+          new THREE.PlaneGeometry(3.22, 1.38),
           new THREE.MeshStandardMaterial({ map: bTex, metalness: 0.35, roughness: 0.55 })
         );
         bPlate.rotation.x = Math.PI / 2;
         bPlate.position.set(0, 0.215, 0);
         chGroup.add(bPlate);
       } else {
-        const rivetMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.92, roughness: 0.18 });
-        [1.32, -1.32].forEach(rx => {
-          const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12), rivetMat);
+        [1.34, -1.34].forEach(rx => {
+          const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.05, 14), steelMat);
           rivet.position.set(rx, 0.21, 0);
           chGroup.add(rivet);
         });
       }
+      tagSlotMeshes(chGroup, 'chassisId');
     }
     root.add(chGroup);
 
-    // 2. BATTERY PACK (2 Visible AA Cells inside Chassis Battery Bay!)
+    // 2. DETAILED AA BATTERY PACK (2 Cells with metallic terminals & contact clips)
     const batGroup = new THREE.Group();
     slotGroups.batteryId = batGroup;
     const batPart = findPart('batteries', nc.batteryId);
     if (batPart) {
-      const cellMat = new THREE.MeshStandardMaterial({ color: batPart.col, metalness: 0.55, roughness: 0.25, emissive: batPart.col, emissiveIntensity: 0.14 });
-      const capMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.15 });
-      [-0.46, 0.46].forEach(z => {
-        const cell = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.18, 12), cellMat);
+      const cellMat = new THREE.MeshStandardMaterial({ color: batPart.col, metalness: 0.55, roughness: 0.25, emissive: batPart.col, emissiveIntensity: 0.12 });
+      const bandMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.3, roughness: 0.45 });
+      [-0.44, 0.44].forEach(z => {
+        const cell = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 1.16, 16), cellMat);
         cell.rotation.z = Math.PI / 2;
         cell.position.set(0.12, 0.52, z);
         batGroup.add(cell);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.08, 10), capMat);
-        cap.rotation.z = Math.PI / 2;
-        cap.position.set(0.73, 0.52, z);
-        batGroup.add(cap);
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.159, 0.159, 0.26, 16), bandMat);
+        band.rotation.z = Math.PI / 2;
+        band.position.set(0.32, 0.52, z);
+        batGroup.add(band);
+        const capPos = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.08, 12), steelMat);
+        capPos.rotation.z = Math.PI / 2;
+        capPos.position.set(0.72, 0.52, z);
+        batGroup.add(capPos);
+        const capNeg = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.04, 12), steelMat);
+        capNeg.rotation.z = Math.PI / 2;
+        capNeg.position.set(-0.47, 0.52, z);
+        batGroup.add(capNeg);
       });
+      tagSlotMeshes(batGroup, 'batteryId');
     }
     root.add(batGroup);
 
-    // 3. MOTOR UNIT (Visible cylindrical motor with endbell!)
+    // 3. PRECISION MOTOR UNIT (Can, Cooling Vents, Endbell, Copper Terminals & Pinion Gear)
     const motorGroup = new THREE.Group();
     slotGroups.motorId = motorGroup;
     if (nc.motorId) {
       const motorColors = { stock_m: 0x94a3b8, rev_tune: 0x38bdf8, torque_tune: 0xf97316, plasma_dash: 0xef4444, hyper_jet: 0xfacc15 };
       const mColor = motorColors[nc.motorId] || 0x94a3b8;
-      motorGlowMat = new THREE.MeshStandardMaterial({ color: mColor, metalness: 0.82, roughness: 0.22, emissive: mColor, emissiveIntensity: nc.motorId === 'hyper_jet' || nc.motorId === 'plasma_dash' ? 0.35 : 0.1 });
-      const mx = nc.chassisId === 'mid_bal' ? -0.15 : -1.04;
-      const motorMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.68, 14), motorGlowMat);
-      motorMesh.rotation.z = Math.PI / 2;
-      motorMesh.position.set(mx, 0.54, 0);
-      motorGroup.add(motorMesh);
-      const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 12), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.4 }));
+      motorGlowMat = new THREE.MeshStandardMaterial({ color: mColor, metalness: 0.84, roughness: 0.20, emissive: mColor, emissiveIntensity: nc.motorId === 'hyper_jet' || nc.motorId === 'plasma_dash' ? 0.35 : 0.1 });
+      const mx = nc.chassisId === 'mid_bal' ? -0.14 : -1.00;
+      const motorCan = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.66, 18), motorGlowMat);
+      motorCan.rotation.z = Math.PI / 2;
+      motorCan.position.set(mx, 0.55, 0);
+      motorGroup.add(motorCan);
+      // Cooling heatsink ring
+      const finRing = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.255, 0.16, 18), carbonMat);
+      finRing.rotation.z = Math.PI / 2;
+      finRing.position.set(mx, 0.55, 0);
+      motorGroup.add(finRing);
+      // Endbell & copper terminals
+      const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.45, roughness: 0.42 }));
       bell.rotation.z = Math.PI / 2;
-      bell.position.set(mx - 0.36, 0.54, 0);
+      bell.position.set(mx - 0.38, 0.55, 0);
       motorGroup.add(bell);
+      [-0.10, 0.10].forEach(tz => {
+        const term = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.04, 0.05), copperMat);
+        term.position.set(mx - 0.48, 0.58, tz);
+        motorGroup.add(term);
+      });
+      // Brass pinion gear on motor shaft
+      const pinion = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 10), goldMat);
+      pinion.rotation.z = Math.PI / 2;
+      pinion.position.set(mx + 0.40, 0.55, 0);
+      motorGroup.add(pinion);
+      tagSlotMeshes(motorGroup, 'motorId');
     }
     root.add(motorGroup);
 
-    // 4. GEAR SET (Visible meshing spur & counter gears!)
+    // 4. TOOTHED GEAR SET (Extruded Spur & Counter Gears!)
     const gearGroup = new THREE.Group();
     slotGroups.gearId = gearGroup;
     if (nc.gearId) {
       const gCols = { bal_40: 0x38bdf8, trq_50: 0x22c55e, hi_35: 0xf97316, carbon_37: 0xfacc15 };
-      const gMat = new THREE.MeshStandardMaterial({ color: gCols[nc.gearId] || 0x38bdf8, metalness: 0.65, roughness: 0.3 });
-      const spur = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.1, 14), gMat);
-      spur.rotation.x = Math.PI / 2;
-      spur.position.set(-0.92, 0.44, 0.42);
+      const gMat = new THREE.MeshStandardMaterial({ color: gCols[nc.gearId] || 0x38bdf8, metalness: 0.62, roughness: 0.28 });
+      const spur = new THREE.Mesh(makeGearGeometry(0.24, 14, 0.09), gMat);
+      spur.position.set(-0.92, 0.44, 0.44);
       gearGroup.add(spur);
-      const counter = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.1, 12), goldMat);
-      counter.rotation.x = Math.PI / 2;
-      counter.position.set(-0.62, 0.44, 0.42);
+      const counter = new THREE.Mesh(makeGearGeometry(0.16, 10, 0.09), goldMat);
+      counter.position.set(-0.56, 0.44, 0.44);
       gearGroup.add(counter);
       rollerMeshes.push(spur, counter);
+      tagSlotMeshes(gearGroup, 'gearId');
     }
     root.add(gearGroup);
 
-    // 5. BODY SHELL (Floats above chassis with green construct guide rails when exploded!)
+    // 5. BODY SHELL (Floats above chassis with construct guide rails when exploded!)
     const bodyGroup = new THREE.Group();
     slotGroups.bodyId = bodyGroup;
     bodyGroup.position.y = expY;
     const bid = nc.bodyId;
 
     if (bid) {
-      if (bid === 'volvo_c40') {
+      if (bid === 'cybertruck') {
+        buildCybertruckBody(bodyGroup, bodyMat, fin, nc);
+      } else if (bid === 'volvo_c40') {
         if (customGlbBodyScene) {
           const cloned = customGlbBodyScene.clone(true);
           bodyGroup.add(cloned);
         } else {
-          // SMOOTH SCULPTED COUPE-SUV SHELL + REAL TOMICA PHOTO TEXTURE PROJECTION!
           const topTex = getRealTex('c40Top', 0);
           const rearTex = getRealTex('c40Rear', 0);
           const frontTex = getRealTex('c40Front', 0);
-
-          // 1) Smooth Curved Side-Profile Coupe-SUV Silhouette (ExtrudeGeometry with Bevel!)
           const shape = new THREE.Shape();
           shape.moveTo(-1.62, 0.42);
           shape.lineTo(1.56, 0.42);
-          shape.quadraticCurveTo(1.68, 0.50, 1.66, 0.72); // Rounded front bumper
-          shape.quadraticCurveTo(1.62, 0.94, 1.38, 0.98); // Front hood edge
-          shape.lineTo(0.76, 1.01);                        // Flat sculpted EV hood
-          shape.quadraticCurveTo(0.48, 1.24, 0.28, 1.38); // Sloped windshield A-pillar
-          shape.lineTo(-0.78, 1.39);                       // Flat floating coupe roof
-          shape.quadraticCurveTo(-1.12, 1.25, -1.46, 0.98);// Fastback sloping rear glass
-          shape.quadraticCurveTo(-1.66, 0.92, -1.65, 0.62);// Sculpted tailgate
+          shape.quadraticCurveTo(1.68, 0.50, 1.66, 0.72);
+          shape.quadraticCurveTo(1.62, 0.94, 1.38, 0.98);
+          shape.lineTo(0.76, 1.01);
+          shape.quadraticCurveTo(0.48, 1.24, 0.28, 1.38);
+          shape.lineTo(-0.78, 1.39);
+          shape.quadraticCurveTo(-1.12, 1.25, -1.46, 0.98);
+          shape.quadraticCurveTo(-1.66, 0.92, -1.65, 0.62);
           shape.quadraticCurveTo(-1.65, 0.46, -1.62, 0.42);
-
           const extrudeGeo = new THREE.ExtrudeGeometry(shape, {
-            depth: 1.38,
-            bevelEnabled: true,
-            bevelThickness: 0.13,
-            bevelSize: 0.08,
-            bevelSegments: 5,
-            curveSegments: 22
+            depth: 1.38, bevelEnabled: true, bevelThickness: 0.13, bevelSize: 0.08, bevelSegments: 5, curveSegments: 22
           });
-          // Center along Z axis
           extrudeGeo.translate(0, 0, -0.69);
-
-          // Recompute clean planar top-down UVs for the real top photo projection!
-          const pos = extrudeGeo.attributes.position;
-          const norm = extrudeGeo.attributes.normal;
-          const uv = extrudeGeo.attributes.uv;
-          // In c40_top_clean.jpg: top of image (v=1) is REAR (-x), bottom of image (v=0) is FRONT (+x), left/right (u) is Z!
+          const pos = extrudeGeo.attributes.position, norm = extrudeGeo.attributes.normal, uv = extrudeGeo.attributes.uv;
           for (let i = 0; i < pos.count; i++) {
-            const px = pos.getX(i);
-            const py = pos.getY(i);
-            const pz = pos.getZ(i);
-            const ny = norm.getY(i);
+            const px = pos.getX(i), py = pos.getY(i), pz = pos.getZ(i), ny = norm.getY(i);
             if (ny > 0.35) {
-              // Top-facing surfaces (hood, windshield, roof, fastback, rear pods) -> map real top photo!
-              const u = Math.max(0.02, Math.min(0.98, (pz + 0.82) / 1.64));
-              const v = Math.max(0.02, Math.min(0.98, 1 - (px + 1.68) / 3.36));
-              uv.setXY(i, u, v);
+              uv.setXY(i, Math.max(0.02, Math.min(0.98, (pz + 0.82) / 1.64)), Math.max(0.02, Math.min(0.98, 1 - (px + 1.68) / 3.36)));
             } else {
-              // Side surfaces -> sample clean metallic paint area from hood of photo
               uv.setXY(i, 0.45 + (px / 16), 0.18 + (py / 16));
             }
           }
           uv.needsUpdate = true;
-
-          // Blend user tint gently with real photo texture (white tint preserves exact real photo color!)
           const isDefaultGrey = (nc.primaryColor || '').toLowerCase() === '#4b5563';
           const photoShellMat = new THREE.MeshStandardMaterial({
-            map: topTex,
-            color: isDefaultGrey ? 0xffffff : nc.primaryColor,
-            metalness: Math.min(0.75, fin.metal + 0.05),
-            roughness: Math.max(0.14, fin.rough)
+            map: topTex, color: isDefaultGrey ? 0xffffff : nc.primaryColor,
+            metalness: Math.min(0.75, fin.metal + 0.05), roughness: Math.max(0.14, fin.rough)
           });
-          const shellMesh = new THREE.Mesh(extrudeGeo, photoShellMat);
-          bodyGroup.add(shellMesh);
-
-          // 2) Curved Real-Photo Front Fascia (Volvo Iron Mark + Thor's Hammer LEDs)
+          bodyGroup.add(new THREE.Mesh(extrudeGeo, photoShellMat));
           if (frontTex) {
-            const frontPlate = new THREE.Mesh(
-              new THREE.PlaneGeometry(1.42, 0.44),
-              new THREE.MeshStandardMaterial({ map: frontTex, metalness: 0.45, roughness: 0.28 })
-            );
-            frontPlate.rotation.y = Math.PI / 2;
-            frontPlate.position.set(1.665, 0.69, 0);
-            bodyGroup.add(frontPlate);
+            const frontPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.44), new THREE.MeshStandardMaterial({ map: frontTex, metalness: 0.45, roughness: 0.28 }));
+            frontPlate.rotation.y = Math.PI / 2; frontPlate.position.set(1.665, 0.69, 0); bodyGroup.add(frontPlate);
           }
-
-          // 3) Curved Real-Photo Rear Tailgate (Exact "V O L V O" + "C40" + Red Climbing Taillights!)
           if (rearTex) {
-            const rearPlate = new THREE.Mesh(
-              new THREE.PlaneGeometry(1.44, 0.56),
-              new THREE.MeshStandardMaterial({ map: rearTex, metalness: 0.4, roughness: 0.28 })
-            );
-            rearPlate.rotation.y = -Math.PI / 2;
-            rearPlate.position.set(-1.665, 0.72, 0);
-            bodyGroup.add(rearPlate);
+            const rearPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.44, 0.56), new THREE.MeshStandardMaterial({ map: rearTex, metalness: 0.4, roughness: 0.28 }));
+            rearPlate.rotation.y = -Math.PI / 2; rearPlate.position.set(-1.665, 0.72, 0); bodyGroup.add(rearPlate);
           }
-
-          // 4) Sleek Dark-Tinted Side Coupe Windows + Black SUV Lower Cladding
           const winShape = new THREE.Shape();
-          winShape.moveTo(-1.05, 0.99);
-          winShape.lineTo(0.45, 0.99);
-          winShape.quadraticCurveTo(0.28, 1.28, 0.14, 1.32);
-          winShape.lineTo(-0.68, 1.32);
+          winShape.moveTo(-1.05, 0.99); winShape.lineTo(0.45, 0.99);
+          winShape.quadraticCurveTo(0.28, 1.28, 0.14, 1.32); winShape.lineTo(-0.68, 1.32);
           winShape.quadraticCurveTo(-0.92, 1.18, -1.05, 0.99);
           const winGeo = new THREE.ShapeGeometry(winShape);
           const sideWinMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.92, roughness: 0.08, side: THREE.DoubleSide });
-          [0.79, -0.79].forEach(z => {
-            const sw = new THREE.Mesh(winGeo, sideWinMat);
-            sw.position.z = z;
-            bodyGroup.add(sw);
-          });
-
-          // Twin Roof-Edge Aero Pods (Signature Volvo C40 silhouette detail)
+          [0.79, -0.79].forEach(z => { const sw = new THREE.Mesh(winGeo, sideWinMat); sw.position.z = z; bodyGroup.add(sw); });
           const podMat = new THREE.MeshStandardMaterial({ color: 0x080a0f, metalness: 0.7, roughness: 0.14 });
-          [-0.44, 0.44].forEach(z => {
-            const pod = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.10, 0.20), podMat);
-            pod.position.set(-0.82, 1.43, z);
-            bodyGroup.add(pod);
-          });
+          [-0.44, 0.44].forEach(z => { const pod = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.10, 0.20), podMat); pod.position.set(-0.82, 1.43, z); bodyGroup.add(pod); });
         }
-      } else if (bid === 'gt_coupe') {
-        const lower = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.52, 1.62), bodyMat);
-        lower.position.set(0, 0.64, 0); bodyGroup.add(lower);
-        const hood = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.14, 1.48), bodyMat);
-        hood.position.set(0.95, 0.9, 0); hood.rotation.z = -0.09; bodyGroup.add(hood);
-        const cab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, 1.32), glassMat);
-        cab.position.set(-0.22, 1.1, 0); bodyGroup.add(cab);
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.12, 1.34), bodyMat);
-        roof.position.set(-0.24, 1.36, 0); bodyGroup.add(roof);
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.28, 0.05, 0.36), accentMat);
-        stripe.position.set(0, 0.91, 0); bodyGroup.add(stripe);
-      } else if (bid === 'rally_hatch') {
-        const lower = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.58, 1.62), bodyMat);
-        lower.position.set(0, 0.68, 0); bodyGroup.add(lower);
-        const cab = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.64, 1.44), glassMat);
-        cab.position.set(-0.32, 1.24, 0); bodyGroup.add(cab);
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.14, 1.46), bodyMat);
-        roof.position.set(-0.34, 1.58, 0); bodyGroup.add(roof);
-        const scoop = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.44), accentMat);
-        scoop.position.set(0.1, 1.68, 0); bodyGroup.add(scoop);
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.98, 0.14, 1.64), accentMat);
-        stripe.position.set(0, 0.56, 0); bodyGroup.add(stripe);
-      } else if (bid === 'police_sedan') {
-        const low = new THREE.Mesh(new THREE.BoxGeometry(3.22, 0.4, 1.6), new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.4, roughness: 0.3 }));
-        low.position.set(0, 0.56, 0); bodyGroup.add(low);
-        const mid = new THREE.Mesh(new THREE.BoxGeometry(3.18, 0.32, 1.58), bodyMat);
-        mid.position.set(0, 0.88, 0); bodyGroup.add(mid);
-        const cab = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.54, 1.38), glassMat);
-        cab.position.set(-0.1, 1.26, 0); bodyGroup.add(cab);
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.12, 1.4), bodyMat);
-        roof.position.set(-0.1, 1.56, 0); bodyGroup.add(roof);
-        const rb = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.42), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b }));
-        rb.position.set(0, 1.72, 0.26); bodyGroup.add(rb);
-        const bb = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.42), new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8 }));
-        bb.position.set(0, 1.72, -0.26); bodyGroup.add(bb);
-      } else if (bid === 'formula_mini') {
-        const nose = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.34, 0.72), bodyMat);
-        nose.position.set(0.15, 0.56, 0); bodyGroup.add(nose);
-        const sidepods = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.38, 1.56), bodyMat);
-        sidepods.position.set(-0.25, 0.58, 0); bodyGroup.add(sidepods);
-        const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.4, 0.62), glassMat);
-        canopy.position.set(-0.1, 0.9, 0); bodyGroup.add(canopy);
-        const fWing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 1.76), accentMat);
-        fWing.position.set(1.72, 0.38, 0); bodyGroup.add(fWing);
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.05, 0.24), accentMat);
-        stripe.position.set(0.15, 0.74, 0); bodyGroup.add(stripe);
-      } else if (bid === 'heavy_dump') {
-        const bed = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.9, 1.66), bodyMat);
-        bed.position.set(-0.62, 0.96, 0); bodyGroup.add(bed);
-        const cab = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.25, 1.54), bodyMat);
-        cab.position.set(1.02, 1.0, 0); bodyGroup.add(cab);
-        const win = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.46, 1.34), glassMat);
-        win.position.set(1.38, 1.24, 0); bodyGroup.add(win);
-        const trim = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 1.7), accentMat);
-        trim.position.set(-0.62, 1.36, 0); bodyGroup.add(trim);
       } else {
-        const wedge = new THREE.Mesh(new THREE.BoxGeometry(3.48, 0.44, 1.68), bodyMat);
-        wedge.position.set(0, 0.6, 0); bodyGroup.add(wedge);
-        const dome = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.44, 1.18), glassMat);
-        dome.position.set(-0.1, 0.96, 0); bodyGroup.add(dome);
-        const finTop = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.32, 0.08), accentMat);
-        finTop.position.set(-1.1, 1.1, 0); bodyGroup.add(finTop);
-        const neon = new THREE.Mesh(new THREE.BoxGeometry(3.52, 0.07, 1.72), new THREE.MeshStandardMaterial({ color: nc.accentColor || '#22d3ee', emissive: nc.accentColor || '#22d3ee', emissiveIntensity: 0.55 }));
-        neon.position.set(0, 0.42, 0); bodyGroup.add(neon);
+        buildSculptedBody(bid, bodyGroup, bodyMat, accentMat, glassMat, carbonMat, nc);
       }
-
-      if (bid !== 'volvo_c40') {
-      const hlMat = new THREE.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xfef08a, emissiveIntensity: 0.5 });
-      const tlMat = new THREE.MeshStandardMaterial({ color: 0xff2a2a, emissive: 0xef4444, emissiveIntensity: 0.6 });
-      [-0.5, 0.5].forEach(z => {
-        const h = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.26), hlMat);
-        h.position.set(1.64, 0.62, z); bodyGroup.add(h);
-        const t = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.26), tlMat);
-        t.position.set(-1.64, 0.62, z); bodyGroup.add(t);
-      });
-      }
+      tagSlotMeshes(bodyGroup, 'bodyId');
     }
     root.add(bodyGroup);
 
-    // 4WD CONSTRUCT ICONIC GREEN VERTICAL GUIDE RAILS (shown in studio exploded mode!)
+    // 4WD CONSTRUCT GUIDE RAILS (shown in studio exploded mode!)
     const guideGroup = new THREE.Group();
     if (opts.showGuides && bid) {
-      const railMat = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.72 });
+      const railMat = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.65 });
       const coneMat = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
-      [[1.45, 0.74], [1.45, -0.74], [-1.45, 0.74], [-1.45, -0.74]].forEach(([gx, gz]) => {
-        const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.98, 6), railMat);
+      [[1.42, 0.74], [1.42, -0.74], [-1.42, 0.74], [-1.42, -0.74]].forEach(([gx, gz]) => {
+        const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.96, 6), railMat);
         rail.position.set(gx, 0.88, gz);
         guideGroup.add(rail);
-        const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.18, 6), coneMat);
+        const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.16, 6), coneMat);
         arrow.rotation.x = Math.PI;
         arrow.position.set(gx, 0.62, gz);
         guideGroup.add(arrow);
@@ -1237,62 +1782,125 @@
     guideGroup.visible = !!exploded && !!opts.showGuides;
     root.add(guideGroup);
 
-    // 6. INDEPENDENT FRONT & REAR TIRES
+    // 6. DETAILED INDEPENDENT FRONT & REAR TIRES (Cybertruck Aero Wheels / Multi-Spoke Alloy + Brakes)
     const tireSpec = (tid) => ({
-      std_t: { r: 0.35, w: 0.24, col: 0x1f2428 },
-      low_grip: { r: 0.30, w: 0.26, col: 0x111827 },
-      large_spd: { r: 0.43, w: 0.22, col: 0x1e293b },
-      wide_soft: { r: 0.37, w: 0.35, col: 0x0f172a },
-      titanium_s: { r: 0.39, w: 0.30, col: 0x18181b }
+      std_t: { r: 0.36, w: 0.26, col: 0x1a1e24 },
+      low_grip: { r: 0.31, w: 0.28, col: 0x11151c },
+      large_spd: { r: 0.43, w: 0.24, col: 0x1b212c },
+      wide_soft: { r: 0.38, w: 0.36, col: 0x0f141c },
+      titanium_s: { r: 0.39, w: 0.31, col: 0x15181e }
     }[tid] || null);
+
+    const isCyber = bid === 'cybertruck';
+    const aeroCoverMat = new THREE.MeshStandardMaterial({ color: 0x1e222a, metalness: 0.28, roughness: 0.58 });
+    const caliperMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.6, roughness: 0.3 });
 
     const buildAxle = (tid, xPos, slotKey) => {
       const grp = new THREE.Group();
       slotGroups[slotKey] = grp;
       const tp = tireSpec(tid);
       if (tp) {
-        const tireMat = new THREE.MeshStandardMaterial({ color: tp.col, metalness: 0.1, roughness: 0.85 });
-        const wz = 0.85 + (exploded ? 0.22 : 0);
+        const tireMat = new THREE.MeshStandardMaterial({ color: tp.col, metalness: 0.08, roughness: 0.88 });
+        const wz = 0.82 + (exploded ? 0.26 : 0);
         [wz, -wz].forEach(z => {
           const wg = new THREE.Group();
           wg.position.set(xPos, tp.r, z);
-          const tire = new THREE.Mesh(new THREE.CylinderGeometry(tp.r, tp.r, tp.w, 18), tireMat);
-          tire.rotation.x = Math.PI / 2; wg.add(tire);
-          const hub = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.62, tp.r * 0.62, tp.w + 0.03, 12), rimMat);
-          hub.rotation.x = Math.PI / 2; wg.add(hub);
-          // Visual spoke notch so wheel rotation is super obvious during TEST!
-          const spoke = new THREE.Mesh(new THREE.BoxGeometry(tp.r * 1.15, 0.06, tp.w + 0.045), accentMat);
-          wg.add(spoke);
+          const sign = z > 0 ? 1 : -1;
+
+          // Main tire barrel
+          const tire = new THREE.Mesh(new THREE.CylinderGeometry(tp.r, tp.r, tp.w, 24), tireMat);
+          tire.rotation.x = Math.PI / 2;
+          wg.add(tire);
+          // Tread blocks around circumference (chunky off-road lugs for Cybertruck!)
+          const lugCount = isCyber ? 18 : 14;
+          for (let i = 0; i < lugCount; i++) {
+            const ang = (i / lugCount) * Math.PI * 2;
+            const lug = new THREE.Mesh(
+              new THREE.BoxGeometry(isCyber ? 0.075 : 0.05, isCyber ? 0.032 : 0.016, tp.w * 0.94),
+              tireMat
+            );
+            lug.position.set(Math.cos(ang) * (tp.r + 0.005), Math.sin(ang) * (tp.r + 0.005), 0);
+            lug.rotation.z = ang + Math.PI / 2;
+            wg.add(lug);
+          }
+
+          if (isCyber) {
+            // Iconic Cybertruck Hexagonal 6-Spoke Matte-Black Aero Wheel Cover
+            const dish = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.72, tp.r * 0.74, tp.w + 0.03, 6), aeroCoverMat);
+            dish.rotation.x = Math.PI / 2;
+            wg.add(dish);
+            const hexCenter = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.24, tp.r * 0.24, tp.w + 0.06, 6), new THREE.MeshStandardMaterial({ color: 0x2d333f, metalness: 0.35, roughness: 0.5 }));
+            hexCenter.rotation.x = Math.PI / 2;
+            wg.add(hexCenter);
+            for (let s = 0; s < 6; s++) {
+              const a = (s / 6) * Math.PI * 2;
+              const ridge = new THREE.Mesh(new THREE.BoxGeometry(tp.r * 0.66, 0.048, tp.w + 0.055), new THREE.MeshStandardMaterial({ color: 0x272c36, metalness: 0.35, roughness: 0.52 }));
+              ridge.position.set(Math.cos(a) * tp.r * 0.34, Math.sin(a) * tp.r * 0.34, 0);
+              ridge.rotation.z = a;
+              wg.add(ridge);
+            }
+          } else {
+            // Precision 5-Spoke Alloy Wheel + Brake Rotor & Caliper
+            const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(tp.r * 0.64, 0.036, 8, 22), rimMat);
+            rimOuter.position.z = sign * (tp.w * 0.48);
+            wg.add(rimOuter);
+            const barrel = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.64, tp.r * 0.64, tp.w * 0.92, 18), new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.5, roughness: 0.4 }));
+            barrel.rotation.x = Math.PI / 2;
+            wg.add(barrel);
+            const rotor = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.48, tp.r * 0.48, 0.04, 16), steelMat);
+            rotor.rotation.x = Math.PI / 2; rotor.position.z = sign * (tp.w * 0.15);
+            wg.add(rotor);
+            const cal = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.16, 0.07), caliperMat);
+            cal.position.set(-tp.r * 0.34, 0.06, sign * (tp.w * 0.18));
+            wg.add(cal);
+            for (let s = 0; s < 5; s++) {
+              const a = (s / 5) * Math.PI * 2;
+              const spoke = new THREE.Mesh(new THREE.BoxGeometry(tp.r * 0.64, 0.055, 0.045), rimMat);
+              spoke.position.set(Math.cos(a) * tp.r * 0.31, Math.sin(a) * tp.r * 0.31, sign * (tp.w * 0.42));
+              spoke.rotation.z = a;
+              wg.add(spoke);
+            }
+            const hubCap = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.18, tp.r * 0.18, tp.w + 0.04, 12), accentMat);
+            hubCap.rotation.x = Math.PI / 2;
+            wg.add(hubCap);
+          }
+
           grp.add(wg);
           wheels.push(wg);
         });
+        tagSlotMeshes(grp, slotKey);
       }
       root.add(grp);
     };
-    buildAxle(nc.frontTireId, 1.04, 'frontTireId');
-    buildAxle(nc.rearTireId, -1.04, 'rearTireId');
+    buildAxle(nc.frontTireId, 1.06, 'frontTireId');
+    buildAxle(nc.rearTireId, -1.06, 'rearTireId');
 
     // 7. INDEPENDENT FRONT GUIDE ROLLERS (frontRollerId)
     const frGroup = new THREE.Group();
     slotGroups.frontRollerId = frGroup;
     const frPart = findPart('rollers', nc.frontRollerId);
     if (frPart && frPart.id !== 'roller_none') {
-      const fRollerMat = new THREE.MeshStandardMaterial({ color: frPart.col, metalness: 0.85, roughness: 0.18 });
-      const fBar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 2.02), carbonMat);
-      fBar.position.set(1.78 + (exploded ? 0.24 : 0), 0.36, 0);
+      const fRollerMat = new THREE.MeshStandardMaterial({ color: frPart.col, metalness: 0.88, roughness: 0.16 });
+      const fx = 1.82 + (exploded ? 0.28 : 0);
+      const fBar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.075, 2.06), carbonMat);
+      fBar.position.set(fx, 0.35, 0);
       frGroup.add(fBar);
       [-0.98, 0.98].forEach(z => {
-        const r1 = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.1, 14), fRollerMat);
-        r1.position.set(1.82 + (exploded ? 0.24 : 0), 0.43, z);
+        const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8), steelMat);
+        pin.position.set(fx + 0.04, 0.50, z);
+        frGroup.add(pin);
+        const r1 = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.09, 18), fRollerMat);
+        r1.position.set(fx + 0.04, 0.43, z);
         frGroup.add(r1);
         rollerMeshes.push(r1);
         if (frPart.id === 'roller_carbon' || frPart.id === 'roller_titan') {
-          const r2 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.08, 14), fRollerMat);
-          r2.position.set(1.82 + (exploded ? 0.24 : 0), 0.60, z);
+          const r2 = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.08, 18), fRollerMat);
+          r2.position.set(fx + 0.04, 0.60, z);
           frGroup.add(r2);
           rollerMeshes.push(r2);
         }
       });
+      tagSlotMeshes(frGroup, 'frontRollerId');
     }
     root.add(frGroup);
 
@@ -1301,19 +1909,23 @@
     slotGroups.rearRollerId = rrGroup;
     const aid = nc.rearRollerId;
     if (aid && aid !== 'none') {
-      const rRollerMat = new THREE.MeshStandardMaterial({ color: aid === 'dual_roller' || aid === 'full_aero' ? 0x38bdf8 : 0xf59e0b, metalness: 0.85, roughness: 0.18 });
+      const rRollerMat = new THREE.MeshStandardMaterial({ color: aid === 'dual_roller' || aid === 'full_aero' ? 0x38bdf8 : 0xf59e0b, metalness: 0.88, roughness: 0.16 });
+      const rx = -1.84 - (exploded ? 0.28 : 0);
       if (aid === 'lip_wing' || aid === 'dual_roller' || aid === 'full_aero') {
-        const rBar = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 2.04), carbonMat);
-        rBar.position.set(-1.82 - (exploded ? 0.24 : 0), 0.38, 0);
+        const rBar = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.075, 2.08), carbonMat);
+        rBar.position.set(rx, 0.37, 0);
         rrGroup.add(rBar);
         [-0.98, 0.98].forEach(z => {
-          const r1 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.1, 14), rRollerMat);
-          r1.position.set(-1.86 - (exploded ? 0.24 : 0), 0.44, z);
+          const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8), steelMat);
+          pin.position.set(rx - 0.04, 0.51, z);
+          rrGroup.add(pin);
+          const r1 = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.09, 18), rRollerMat);
+          r1.position.set(rx - 0.04, 0.44, z);
           rrGroup.add(r1);
           rollerMeshes.push(r1);
           if (aid === 'dual_roller' || aid === 'full_aero') {
-            const r2 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.08, 14), rRollerMat);
-            r2.position.set(-1.86 - (exploded ? 0.24 : 0), 0.62, z);
+            const r2 = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.08, 18), rRollerMat);
+            r2.position.set(rx - 0.04, 0.62, z);
             rrGroup.add(r2);
             rollerMeshes.push(r2);
           }
@@ -1321,30 +1933,32 @@
       }
       if (aid === 'lip_wing' || aid === 'gt_wing' || aid === 'full_aero') {
         const big = aid === 'gt_wing' || aid === 'full_aero';
-        const wY = (big ? 1.48 : 1.15) + expY;
-        const wTop = new THREE.Mesh(new THREE.BoxGeometry(big ? 0.48 : 0.3, 0.08, big ? 1.82 : 1.48), big ? carbonMat : accentMat);
-        wTop.position.set(-1.52, wY, 0);
+        const wY = (big ? 1.50 : 1.18) + expY;
+        const wTop = new THREE.Mesh(new THREE.BoxGeometry(big ? 0.46 : 0.28, 0.07, big ? 1.84 : 1.48), big ? carbonMat : accentMat);
+        wTop.position.set(-1.56, wY, 0);
+        wTop.rotation.z = 0.12;
         rrGroup.add(wTop);
-        [-0.5, 0.5].forEach(z => {
-          const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, big ? 0.62 : 0.34, 0.08), carbonMat);
-          post.position.set(-1.48, wY - (big ? 0.32 : 0.18), z);
+        [-0.50, 0.50].forEach(z => {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, big ? 0.62 : 0.34, 0.06), carbonMat);
+          post.position.set(-1.52, wY - (big ? 0.32 : 0.18), z);
           rrGroup.add(post);
         });
         if (big) {
-          [-0.91, 0.91].forEach(z => {
-            const plate = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.32, 0.06), accentMat);
-            plate.position.set(-1.52, wY, z);
+          [-0.92, 0.92].forEach(z => {
+            const plate = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.32, 0.05), accentMat);
+            plate.position.set(-1.56, wY, z);
             rrGroup.add(plate);
           });
         }
       }
       if (aid === 'full_aero') {
-        [-0.98, 0.98].forEach(z => {
-          const damper = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.24, 12), goldMat);
+        [-0.96, 0.96].forEach(z => {
+          const damper = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 0.26, 16), goldMat);
           damper.position.set(-0.05, 0.48, z);
           rrGroup.add(damper);
         });
       }
+      tagSlotMeshes(rrGroup, 'rearRollerId');
     }
     root.add(rrGroup);
 
@@ -1354,7 +1968,7 @@
       const sl = ASSEMBLY_SLOTS.find(s => s.key === opts.highlightSlot);
       if (sl) {
         reticle = new THREE.Mesh(
-          new THREE.TorusGeometry(0.42, 0.032, 8, 28),
+          new THREE.TorusGeometry(0.44, 0.032, 10, 32),
           new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.85 })
         );
         reticle.rotation.x = Math.PI / 2;
@@ -1370,11 +1984,35 @@
   // ==================== INTERACTIVE 3D CONSTRUCT WORKBENCH ====================
   const studio3D = (() => {
     let renderer, scene, cam, carMesh = null, padMesh = null;
-    let autoSpin = true, exploded = true, testRunning = false;
-    let yaw = 0.68, pitch = 0.42, dist = 6.5;
-    let dragging = false, lastX = 0, lastY = 0;
+    let autoSpin = true, exploded = false, testRunning = false;
+    let yaw = 0.72, pitch = 0.36, dist = 5.4;
+    let dragging = false, downX = 0, downY = 0, lastX = 0, lastY = 0;
     let snapAnim = null; // { slotKey, startTs, dur }
-    let bodyLerpY = 0.95;
+    let bodyLerpY = 0;
+    let resizeFn = () => {};
+
+    function buildStudioEnvMap(r) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(r);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x0f172a);
+        const softboxMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const coolBoxMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd });
+        const warmBoxMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+        const topBox = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), softboxMat);
+        topBox.position.set(0, 7, 0); topBox.rotation.x = Math.PI / 2; envScene.add(topBox);
+        const leftBox = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), coolBoxMat);
+        leftBox.position.set(-8, 3, 2); leftBox.rotation.y = Math.PI / 2; envScene.add(leftBox);
+        const rightBox = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), warmBoxMat);
+        rightBox.position.set(8, 3, -2); rightBox.rotation.y = -Math.PI / 2; envScene.add(rightBox);
+        const frontBox = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), softboxMat);
+        frontBox.position.set(0, 2.5, 8); frontBox.rotation.y = Math.PI; envScene.add(frontBox);
+        const rt = pmrem.fromScene(envScene, 0.04);
+        pmrem.dispose();
+        return rt.texture;
+      } catch (e) { return null; }
+    }
 
     function init() {
       if (typeof THREE === 'undefined') return;
@@ -1382,77 +2020,140 @@
       const wrap = document.getElementById('studio-viewport-wrap');
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
 
       scene = new THREE.Scene();
-      cam = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
+      const envTex = buildStudioEnvMap(renderer);
+      if (envTex) scene.environment = envTex;
 
-      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 0.95));
-      const key = new THREE.DirectionalLight(0xffffff, 1.25);
+      cam = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+
+      scene.add(new THREE.HemisphereLight(0xf0f9ff, 0x1e293b, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
       key.position.set(5, 9, 6); scene.add(key);
-      const rim = new THREE.DirectionalLight(0x38bdf8, 0.75);
-      rim.position.set(-6, 4, -5); scene.add(rim);
-      const warm = new THREE.DirectionalLight(0xfde68a, 0.45);
+      const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+      rim.position.set(-6, 5, -5); scene.add(rim);
+      const warm = new THREE.DirectionalLight(0xfef08a, 0.42);
       warm.position.set(4, 2, -6); scene.add(warm);
 
-      // Precision Construct Turntable Pad
+      // Precision Construct Turntable Pad + Soft Contact Shadow
       const padGroup = new THREE.Group();
       const disk = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.6, 2.8, 0.24, 36),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.35 })
+        new THREE.CylinderGeometry(2.65, 2.88, 0.24, 48),
+        new THREE.MeshStandardMaterial({ color: 0x162033, metalness: 0.72, roughness: 0.32 })
       );
       disk.position.y = -0.13; padGroup.add(disk);
 
       const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(2.58, 0.048, 10, 48),
-        new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.7 })
+        new THREE.TorusGeometry(2.62, 0.045, 12, 64),
+        new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.75 })
       );
       ring.rotation.x = Math.PI / 2; ring.position.y = -0.01; padGroup.add(ring);
 
-      const grid = new THREE.GridHelper(4.4, 12, 0x10b981, 0x334155);
-      grid.position.y = 0.006; padGroup.add(grid);
+      const innerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.92, 0.018, 8, 48),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 })
+      );
+      innerRing.rotation.x = Math.PI / 2; innerRing.position.y = 0.002; padGroup.add(innerRing);
+
+      const grid = new THREE.GridHelper(4.4, 14, 0x10b981, 0x283548);
+      grid.position.y = 0.005; padGroup.add(grid);
+
+      // Soft contact shadow disc under the car
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = 128; shadowCanvas.height = 128;
+      const sctx = shadowCanvas.getContext('2d');
+      const grad = sctx.createRadialGradient(64, 64, 10, 64, 64, 60);
+      grad.addColorStop(0, 'rgba(0,0,0,0.58)');
+      grad.addColorStop(0.65, 'rgba(0,0,0,0.22)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      sctx.fillStyle = grad; sctx.fillRect(0, 0, 128, 128);
+      const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+      const shadowPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.2, 2.5),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+      );
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = 0.009;
+      padGroup.add(shadowPlane);
+
       padMesh = padGroup;
       scene.add(padMesh);
 
-      const resize = () => {
+      resizeFn = () => {
         const w = Math.max(240, wrap.clientWidth);
         const h = Math.max(180, wrap.clientHeight);
         renderer.setSize(w, h, false);
         cam.aspect = w / h;
         cam.updateProjectionMatrix();
       };
-      resize();
-      window.addEventListener('resize', resize);
+      resizeFn();
+      window.addEventListener('resize', resizeFn);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => resizeFn()).observe(wrap);
+      }
 
-      const onDown = (x, y) => { dragging = true; lastX = x; lastY = y; };
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+
+      const onDown = (x, y) => { dragging = true; downX = lastX = x; downY = lastY = y; };
       const onMove = (x, y) => {
         if (!dragging) return;
-        yaw -= (x - lastX) * 0.011;
-        pitch = Math.max(0.14, Math.min(1.22, pitch + (y - lastY) * 0.008));
+        yaw -= (x - lastX) * 0.010;
+        pitch = Math.max(0.10, Math.min(1.26, pitch + (y - lastY) * 0.008));
         lastX = x; lastY = y;
       };
-      const onUp = () => { dragging = false; };
+      const onUp = (x, y) => {
+        if (!dragging) return;
+        dragging = false;
+        // Direct 3D Part Click Selection if pointer didn't drag!
+        if (Math.hypot(x - downX, y - downY) < 6 && carMesh && state.tab === 'studio') {
+          const rect = canvas.getBoundingClientRect();
+          pointerNDC.x = ((x - rect.left) / rect.width) * 2 - 1;
+          pointerNDC.y = -((y - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, cam);
+          const hits = raycaster.intersectObjects(carMesh.children, true);
+          const hitWithSlot = hits.find(h => h.object && h.object.userData && h.object.userData.slotKey);
+          if (hitWithSlot) {
+            const slotKey = hitWithSlot.object.userData.slotKey;
+            state.selectedSlot = slotKey;
+            state.studioSub = 'parts';
+            sfx.click();
+            const sl = ASSEMBLY_SLOTS.find(s => s.key === slotKey);
+            if (sl) showToast(`${sl.icon} [${sl.label}] 슬롯 선택됨`);
+            rebuildCar();
+            render();
+          }
+        }
+      };
       canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); onDown(e.clientX, e.clientY); });
       canvas.addEventListener('pointermove', e => onMove(e.clientX, e.clientY));
-      canvas.addEventListener('pointerup', onUp);
-      canvas.addEventListener('pointercancel', onUp);
+      canvas.addEventListener('pointerup', e => onUp(e.clientX, e.clientY));
+      canvas.addEventListener('pointercancel', () => { dragging = false; });
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        dist = Math.max(3.6, Math.min(9.2, dist + e.deltaY * 0.0035));
+      }, { passive: false });
 
       rebuildCar();
 
       const loop = (now) => {
         requestAnimationFrame(loop);
-        if (autoSpin && !dragging) yaw += testRunning ? 0.014 : 0.006;
+        if (autoSpin && !dragging) yaw += testRunning ? 0.015 : 0.0045;
+        const targetBodyY = (!testRunning && exploded) ? 0.96 : 0;
+        bodyLerpY += (targetBodyY - bodyLerpY) * 0.14;
+        const effDist = dist + bodyLerpY * 1.45;
+        const lookY = 0.62 + bodyLerpY * 0.42;
         cam.position.set(
-          Math.sin(yaw) * Math.cos(pitch) * dist,
-          Math.sin(pitch) * dist + 0.6,
-          Math.cos(yaw) * Math.cos(pitch) * dist
+          Math.sin(yaw) * Math.cos(pitch) * effDist,
+          Math.sin(pitch) * effDist + lookY,
+          Math.cos(yaw) * Math.cos(pitch) * effDist
         );
-        cam.lookAt(0, 0.6, 0);
+        cam.lookAt(0, lookY, 0);
 
         if (carMesh) {
           const ud = carMesh.userData;
-          // Smoothly lower body onto chassis during TEST bench, or lift in Construct mode
-          const targetBodyY = (!testRunning && exploded) ? 0.95 : 0;
-          bodyLerpY += (targetBodyY - bodyLerpY) * 0.14;
           if (ud.bodyGroup) ud.bodyGroup.position.y = bodyLerpY;
           if (ud.guideGroup) ud.guideGroup.visible = (!testRunning && exploded && bodyLerpY > 0.25);
 
@@ -1468,7 +2169,7 @@
 
           // Wheel & roller spin + micro vibration when TEST bench is active
           const st = calcCarStats(getActiveCar(), true);
-          const spinRate = testRunning ? (0.18 + st.spd * 0.0022) : 0.025;
+          const spinRate = testRunning ? (0.18 + st.spd * 0.0022) : 0.018;
           if (ud.wheels) ud.wheels.forEach(w => { w.rotation.z -= spinRate; });
           if (ud.rollerMeshes) ud.rollerMeshes.forEach(r => { r.rotation.y += testRunning ? 0.25 : 0.02; });
           if (ud.motorGlowMat) {
@@ -1530,12 +2231,12 @@
         const st = calcCarStats(getActiveCar(), true);
         const estKmh = Math.round(st.spd * 1.15);
         const estRpm = Math.round(14000 + st.spd * 135);
-        btn.textContent = '■ STOP 정지';
+        btn.textContent = '■ STOP';
         btn.className = 's-btn s-btn-red px-2.5 py-1 text-[11px] font-tech';
-        banner.textContent = `⚡ TEST 가동 · ${estRpm.toLocaleString()} RPM · 극속 ${estKmh}km/h · ${st.wgt}g`;
+        banner.textContent = `⚡ TEST · ${estRpm.toLocaleString()} RPM · ${estKmh}km/h · ${st.wgt}g`;
         banner.classList.remove('hidden');
       } else {
-        btn.textContent = '▶ TEST 가동';
+        btn.textContent = '▶ TEST';
         btn.className = 's-btn s-btn-emerald px-2.5 py-1 text-[11px] font-tech';
         banner.classList.add('hidden');
       }
@@ -1547,6 +2248,8 @@
       toggleTestBench,
       stopTestBench,
       updateBenchUI,
+      resize: () => resizeFn(),
+      isExploded: () => exploded,
       focusSlot: (slotKey) => {
         const sl = ASSEMBLY_SLOTS.find(s => s.key === slotKey);
         if (sl && !autoSpin) yaw = sl.camYaw;
@@ -1554,7 +2257,7 @@
       },
       toggleSpin: () => { autoSpin = !autoSpin; return autoSpin; },
       toggleExplode: () => { exploded = !exploded; if (exploded && testRunning) stopTestBench(); rebuildCar(); return exploded; },
-      resetCam: () => { yaw = 0.68; pitch = 0.42; }
+      resetCam: () => { yaw = 0.72; pitch = 0.36; dist = 5.4; }
     };
   })();
 
@@ -1695,6 +2398,60 @@
     setBar('wgt', st.wgt, 180);
 
     document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.tab));
+
+    const shell = document.getElementById('app-shell');
+    if (shell) {
+      const isStudio = state.tab === 'studio';
+      shell.classList.toggle('mode-studio', isStudio);
+      shell.classList.toggle('hud-hidden', isStudio && !!state.studioHudHidden);
+      const hudBtn = document.getElementById('btn-hud-toggle');
+      if (hudBtn) {
+        hudBtn.classList.toggle('hidden', !isStudio);
+        hudBtn.textContent = state.studioHudHidden ? '🛠️ 패널열기' : '👁️ 집중뷰';
+        hudBtn.className = `s-btn ${state.studioHudHidden ? 's-btn-cyan' : 's-btn-slate'} px-2 py-1 text-[11px]${isStudio ? '' : ' hidden'}`;
+      }
+      requestAnimationFrame(() => studio3D.resize());
+    }
+  }
+
+  function renderSlotRail() {
+    const rail = document.getElementById('slot-rail-list');
+    if (!rail) return;
+    const car = getActiveCar();
+    const selSlotKey = state.selectedSlot || 'bodyId';
+    rail.innerHTML = ASSEMBLY_SLOTS.map(sl => {
+      const pid = car[sl.key];
+      const p = findPart(sl.cat, pid);
+      const active = sl.key === selSlotKey && state.studioSub === 'parts';
+      const hp = getPartHP(sl.cat, pid);
+      const lv = getPartLv(sl.cat, pid);
+      const isEmpty = !pid || pid === 'none' || pid === 'roller_none';
+      const warnMissing = sl.required && !pid;
+      const hpCol = hp < 35 ? 'bg-red-500' : hp < 70 ? 'bg-amber-400' : 'bg-emerald-400';
+      return `
+        <button data-rail-slot="${sl.key}" class="w-full rounded-lg px-2 py-1.5 text-left border transition ${active ? 'bg-cyan-950/90 border-cyan-400 ring-1 ring-cyan-400/50' : warnMissing ? 'bg-red-950/60 border-red-500' : 'bg-slate-900/75 border-slate-700/80 hover:border-slate-500'}">
+          <div class="flex items-center justify-between gap-1 text-[10px]">
+            <span class="font-bold text-slate-200 truncate">${sl.icon} ${sl.short}</span>
+            ${lv > 0 ? `<span class="px-1 rounded bg-amber-500/20 text-amber-300 font-tech font-bold">+${lv}</span>` : ''}
+          </div>
+          <div class="text-[10px] truncate mt-0.5 ${warnMissing ? 'text-red-400 font-bold' : isEmpty ? 'text-slate-500' : 'text-slate-300'}">
+            ${p && !isEmpty ? p.name.replace(' (TOMICA)', '').replace(' (No.22)', '') : (sl.required ? '미장착!' : '미장착')}
+          </div>
+          <div class="mt-1 h-1 rounded bg-slate-800 overflow-hidden">
+            <div class="h-full ${isEmpty ? 'bg-slate-700' : hpCol}" style="width:${isEmpty ? 0 : hp}%"></div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    rail.querySelectorAll('[data-rail-slot]').forEach(btn => btn.onclick = () => {
+      state.selectedSlot = btn.dataset.railSlot;
+      state.studioSub = 'parts';
+      state.studioHudHidden = false;
+      sfx.click();
+      studio3D.focusSlot(state.selectedSlot);
+      render();
+    });
   }
 
   function render() {
@@ -1705,12 +2462,13 @@
     const body = document.getElementById('panel-body');
 
     if (state.tab === 'studio') {
+      renderSlotRail();
       iconEl.textContent = '🛠️';
-      titleEl.textContent = '3D 미니카 조립 워크벤치';
+      titleEl.textContent = '3D 조립';
       actEl.innerHTML = `
-        <button id="btn-sub-parts" class="s-btn ${state.studioSub === 'parts' ? 's-btn-cyan' : 's-btn-slate'} px-2 py-1 text-[11px] sm:text-xs">9슬롯 조립</button>
-        <button id="btn-sub-tray" class="s-btn ${state.studioSub === 'tray' ? 's-btn-emerald' : 's-btn-slate'} px-2 py-1 text-[11px] sm:text-xs">트레이·강화</button>
-        <button id="btn-sub-paint" class="s-btn ${state.studioSub === 'paint' ? 's-btn-amber' : 's-btn-slate'} px-2 py-1 text-[11px] sm:text-xs">도색·마감</button>
+        <button id="btn-sub-parts" class="s-btn ${state.studioSub === 'parts' ? 's-btn-cyan' : 's-btn-slate'} px-2 py-0.5 text-[11px]">파츠</button>
+        <button id="btn-sub-tray" class="s-btn ${state.studioSub === 'tray' ? 's-btn-emerald' : 's-btn-slate'} px-2 py-0.5 text-[11px]">트레이</button>
+        <button id="btn-sub-paint" class="s-btn ${state.studioSub === 'paint' ? 's-btn-amber' : 's-btn-slate'} px-2 py-0.5 text-[11px]">도색</button>
       `;
       document.getElementById('btn-sub-parts').onclick = () => { state.studioSub = 'parts'; sfx.click(); studio3D.rebuildCar(); render(); };
       document.getElementById('btn-sub-tray').onclick = () => { state.studioSub = 'tray'; sfx.click(); studio3D.rebuildCar(); render(); };
@@ -1763,90 +2521,52 @@
       const unlockedIds = state.unlocked[selSlot.cat] || [];
 
       body.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 card-panel p-2">
-          <div class="min-w-0">
-            <div class="text-[10px] text-slate-400">작업 중인 머신 · 클릭한 슬롯을 3D에서 실시간 조립</div>
-            <div class="font-tech font-bold text-sm sm:text-base text-white truncate">${car.name}</div>
-          </div>
-          <div class="flex flex-wrap gap-1.5 shrink-0">
-            <button id="btn-rename-car" class="s-btn s-btn-slate px-2 py-1 text-[11px]">✏️ 이름</button>
-            <button id="btn-auto-preset" class="s-btn s-btn-emerald px-2 py-1 text-[11px]">⚡ 최적 조립</button>
-            ${repInfo.wornCount > 0 ? `<button id="btn-quick-repair" class="s-btn s-btn-amber px-2 py-1 text-[11px]">🔧 수리 (${repInfo.totalCost}G)</button>` : ''}
-            <button id="btn-quick-lab" class="s-btn s-btn-cyan px-2 py-1 text-[11px]">🔬 개발</button>
-          </div>
-        </div>
-
-        <!-- 4WD CONSTRUCT 9-SLOT BLUEPRINT GRID -->
-        <div class="card-panel p-2.5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-emerald-300 font-tech">📐 9-SLOT CONSTRUCT BLUEPRINT</span>
-            <span class="text-[10px] text-slate-400">슬롯 선택 → 파츠 장착·탈착</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            ${ASSEMBLY_SLOTS.map(sl => {
-              const pid = car[sl.key];
-              const p = findPart(sl.cat, pid);
-              const active = sl.key === selSlot.key;
-              const hp = getPartHP(sl.cat, pid);
-              const lv = getPartLv(sl.cat, pid);
-              const isEmpty = !pid || pid === 'none' || pid === 'roller_none';
-              const warnMissing = sl.required && !pid;
-              const hpCol = hp < 35 ? 'bg-red-500' : hp < 70 ? 'bg-amber-400' : 'bg-emerald-400';
-              return `
-                <button data-select-slot="${sl.key}" class="rounded-lg p-1.5 text-left border transition ${active ? 'bg-cyan-950/90 border-cyan-400 ring-1 ring-cyan-400/60' : warnMissing ? 'bg-red-950/50 border-red-500' : 'bg-slate-900/85 border-slate-700 hover:border-slate-500'}">
-                  <div class="flex items-center justify-between gap-1 text-[10px]">
-                    <span class="font-bold text-slate-300 truncate">${sl.icon} ${sl.short}</span>
-                    ${lv > 0 ? `<span class="px-1 rounded bg-amber-500/20 text-amber-300 font-tech font-bold">+${lv}</span>` : ''}
-                  </div>
-                  <div class="text-[11px] font-bold truncate mt-0.5 ${warnMissing ? 'text-red-400' : isEmpty ? 'text-slate-500' : 'text-white'}">
-                    ${p && !isEmpty ? p.name : (sl.required ? '미장착!' : '미장착')}
-                  </div>
-                  <div class="mt-1 h-1 rounded bg-slate-800 overflow-hidden">
-                    <div class="h-full ${isEmpty ? 'bg-slate-700' : hpCol}" style="width:${isEmpty ? 0 : hp}%"></div>
-                  </div>
-                </button>
-              `;
-            }).join('')}
+        <div class="flex flex-wrap items-center justify-between gap-1.5 card-panel p-2">
+          <div class="flex flex-wrap gap-1 w-full">
+            <button id="btn-rename-car" class="s-btn s-btn-slate px-2 py-1 text-[10px] flex-1">✏️ 이름</button>
+            <button id="btn-auto-preset" class="s-btn s-btn-emerald px-2 py-1 text-[10px] flex-1">⚡ 최적조립</button>
+            ${repInfo.wornCount > 0 ? `<button id="btn-quick-repair" class="s-btn s-btn-amber px-2 py-1 text-[10px]">🔧 수리</button>` : ''}
+            <button id="btn-quick-lab" class="s-btn s-btn-cyan px-2 py-1 text-[10px]">🔬 개발</button>
           </div>
         </div>
 
         <!-- 4WD SPEC INSPECTOR CARD FOR SELECTED SLOT -->
-        <div class="card-panel p-2.5 border-emerald-700/60 bg-slate-900/90 space-y-2">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card-panel p-2.5 border-emerald-700/60 bg-slate-900/85 space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
             <div class="min-w-0">
-              <div class="text-[10px] text-emerald-400 font-bold">${selSlot.icon} ${selSlot.label} 장착 정보</div>
-              <div class="font-bold text-sm text-white truncate">
+              <div class="text-[10px] text-emerald-400 font-bold">${selSlot.icon} ${selSlot.label}</div>
+              <div class="font-bold text-xs sm:text-sm text-white truncate">
                 ${curPart ? curPart.name : '미장착 상태'}
-                ${curLv > 0 ? `<span class="ml-1 text-xs font-tech text-amber-300">+${curLv}강</span>` : ''}
+                ${curLv > 0 ? `<span class="ml-1 text-[11px] font-tech text-amber-300">+${curLv}</span>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${curPart && curPart.id !== 'none' && curPart.id !== 'roller_none' ? `
-                ${curRepCost > 0 ? `<button id="btn-slot-repair" class="s-btn s-btn-amber px-2 py-1 text-[11px]">🔧 수리 ${curRepCost}G</button>` : ''}
-                ${curLv < 5 ? `<button id="btn-slot-upgrade" class="s-btn s-btn-emerald px-2 py-1 text-[11px]" ${state.gold < upCost ? 'disabled' : ''}>⚡ 강화 ${upCost}G</button>` : '<span class="text-[10px] font-tech text-amber-300 font-bold px-1.5">MAX</span>'}
-                <button id="btn-slot-detach" class="s-btn s-btn-slate px-2 py-1 text-[11px] text-red-300">탈착</button>
+                ${curRepCost > 0 ? `<button id="btn-slot-repair" class="s-btn s-btn-amber px-1.5 py-0.5 text-[10px]">수리</button>` : ''}
+                ${curLv < 5 ? `<button id="btn-slot-upgrade" class="s-btn s-btn-emerald px-1.5 py-0.5 text-[10px]" ${state.gold < upCost ? 'disabled' : ''}>⚡${upCost}G</button>` : '<span class="text-[10px] font-tech text-amber-300 font-bold px-1">MAX</span>'}
+                <button id="btn-slot-detach" class="s-btn s-btn-slate px-1.5 py-0.5 text-[10px] text-red-300">탈착</button>
               ` : ''}
             </div>
           </div>
 
           ${curPart && curPart.id !== 'none' && curPart.id !== 'roller_none' ? `
-            <div class="grid grid-cols-4 gap-1.5 text-[11px] font-tech bg-slate-950/80 border border-slate-700 rounded p-2">
-              <div><span class="text-slate-400 block text-[10px]">HP 내구</span><span class="${curHP < 35 ? 'text-red-400' : 'text-emerald-400'} font-bold">${Math.round(curHP * 99.99).toLocaleString()}</span></div>
-              <div><span class="text-slate-400 block text-[10px]">중량</span><span class="text-slate-200 font-bold">${curPart.wgt}g</span></div>
-              <div><span class="text-slate-400 block text-[10px]">극속/가속</span><span class="text-amber-300 font-bold">${curPart.spd}/${curPart.acc}</span></div>
-              <div><span class="text-slate-400 block text-[10px]">코너/안정</span><span class="text-cyan-300 font-bold">${curPart.crn}/${curPart.stb}</span></div>
+            <div class="grid grid-cols-4 gap-1 text-[10px] font-tech bg-slate-950/80 border border-slate-700/80 rounded p-1.5">
+              <div><span class="text-slate-400 block text-[9px]">내구</span><span class="${curHP < 35 ? 'text-red-400' : 'text-emerald-400'} font-bold">${curHP}%</span></div>
+              <div><span class="text-slate-400 block text-[9px]">중량</span><span class="text-slate-200 font-bold">${curPart.wgt}g</span></div>
+              <div><span class="text-slate-400 block text-[9px]">속/가</span><span class="text-amber-300 font-bold">${curPart.spd}/${curPart.acc}</span></div>
+              <div><span class="text-slate-400 block text-[9px]">코/안</span><span class="text-cyan-300 font-bold">${curPart.crn}/${curPart.stb}</span></div>
             </div>
-            <div class="text-[11px] text-slate-400">${curPart.desc}</div>
-          ` : `<div class="text-xs text-slate-400 bg-slate-950/60 rounded p-2">현재 파츠가 분리되어 있습니다. 아래 트레이에서 파츠를 클릭해 3D 섀시에 장착하세요.</div>`}
+            <div class="text-[10px] text-slate-300 leading-relaxed">${curPart.desc}</div>
+          ` : `<div class="text-[11px] text-slate-400 bg-slate-950/60 rounded p-2">파츠가 분리되어 있습니다. 아래 목록에서 클릭해 3D 섀시에 장착하세요.</div>`}
         </div>
 
         <!-- AVAILABLE PARTS IN TRAY FOR THIS SLOT -->
-        <div class="card-panel p-2.5 space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-200">📦 ${selSlot.label} 파츠 선택 (클릭 시 3D 장착)</span>
+        <div class="card-panel p-2 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-slate-200">📦 ${selSlot.short} 파츠 목록</span>
             <span class="text-[10px] text-slate-400">보유 ${unlockedIds.length}/${CATALOG[selSlot.cat].length}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-1 gap-1.5">
             ${CATALOG[selSlot.cat].map(p => {
               const isUnlocked = unlockedIds.includes(p.id);
               const isEquipped = car[selSlot.key] === p.id;
@@ -2873,15 +3593,20 @@
 
   // ==================== GLOBAL EVENTS ====================
   document.querySelectorAll('.nav-tab').forEach(btn => btn.onclick = () => {
-    state.tab = btn.dataset.tab; sfx.click(); render();
+    state.tab = btn.dataset.tab; sfx.click(); studio3D.rebuildCar(); render();
   });
+  document.getElementById('btn-hud-toggle').onclick = () => {
+    state.studioHudHidden = !state.studioHudHidden;
+    sfx.click();
+    updateHUD();
+  };
   document.getElementById('btn-mute').onclick = () => {
     state.muted = !state.muted; saveState(); updateHUD(); if (!state.muted) sfx.click();
   };
   document.getElementById('btn-3d-spin').onclick = e => {
     const on = studio3D.toggleSpin();
-    e.currentTarget.textContent = on ? '🔄 자동회전 ON' : '🔄 자동회전 OFF';
-    e.currentTarget.className = `s-btn ${on ? 's-btn-cyan' : 's-btn-slate'} px-2.5 py-1 text-[11px]`;
+    e.currentTarget.textContent = on ? '🔄 회전' : '⏸️ 정지';
+    e.currentTarget.className = `s-btn ${on ? 's-btn-cyan' : 's-btn-slate'} px-2 py-1 text-[11px]`;
     sfx.click();
   };
   document.getElementById('btn-3d-test').onclick = () => {
@@ -2889,8 +3614,8 @@
   };
   document.getElementById('btn-3d-explode').onclick = e => {
     const on = studio3D.toggleExplode();
-    e.currentTarget.textContent = on ? '🔧 분해조립 ON' : '🔧 분해조립 OFF';
-    e.currentTarget.className = `s-btn ${on ? 's-btn-amber' : 's-btn-slate'} px-2.5 py-1 text-[11px]`;
+    e.currentTarget.textContent = on ? '🔧 결합하기' : '🔧 분해조립';
+    e.currentTarget.className = `s-btn ${on ? 's-btn-amber' : 's-btn-slate'} px-2 py-1 text-[11px]`;
     sfx.equip();
   };
   document.getElementById('btn-3d-reset').onclick = () => { studio3D.resetCam(); sfx.click(); };
