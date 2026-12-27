@@ -726,6 +726,7 @@
   // ==================== ENGINEERING PARTS CATALOG (4WD CONSTRUCT 9-SLOT SYSTEM) ====================
   const CATALOG = {
     bodies: [
+      { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '55주년3D', rp: 0, gold: 0, spd: 34, acc: 36, crn: 36, stb: 40, bat: 28, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 헤드라이트·실버 리어게이트 정밀 3D 재현.' },
       { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 0, gold: 0, spd: 36, acc: 34, crn: 30, stb: 38, bat: 30, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·전면 라이트바·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
       { id: 'volvo_c40', name: '볼보 C40 리차지 (No.22)', tag: '실물스캔', rp: 0, gold: 0, spd: 32, acc: 30, crn: 30, stb: 34, bat: 26, wgt: 33, drag: 15, dur: 92, desc: '실제 토미카 No.22 볼보 C40 리차지(1/63)를 기반으로 제작된 쿠페형 EV SUV 바디. 블랙 투톤 루프·트윈 루프 스포일러·토르의 망치 LED 재현.' },
       { id: 'gt_coupe', name: 'GT 쿠페 바디', tag: '밸런스', rp: 0, gold: 0, spd: 26, acc: 20, crn: 24, stb: 22, bat: 10, wgt: 32, drag: 18, dur: 82, desc: '낮은 무게중심의 표준 다이캐스트 쿠페 바디.' },
@@ -951,7 +952,7 @@
     gold: 99999999,
     rp: 99999,
     unlocked: {
-      bodies: ['cybertruck', 'volvo_c40', 'gt_coupe', 'rally_hatch'],
+      bodies: ['delica_mini_55', 'cybertruck', 'volvo_c40', 'gt_coupe', 'rally_hatch'],
       chassis: ['std_abs'],
       motors: ['stock_m'],
       gears: ['bal_40'],
@@ -962,7 +963,19 @@
     },
     partWear: {},      // key: `${cat}:${id}` -> 0..100 (100 = mint HP 9999)
     partUpgrades: {},  // key: `${cat}:${id}` -> 0..5
-    garage: [makeStarterCar()],
+    garage: [
+      makeStarterCar(),
+      {
+        ...makeStarterCar(),
+        uid: 'car_2',
+        name: 'DELICA MINI 55TH',
+        bodyId: 'delica_mini_55',
+        primaryColor: '#dc2626',
+        accentColor: '#111827',
+        rimColor: '#111827',
+        finish: 'metallic'
+      }
+    ],
     activeCarUid: 'car_1',
     facilities: { windTunnel: 1, dyno: 1, printer3d: 0, sponsorBoard: 0 },
     trophies: {},
@@ -990,6 +1003,7 @@
         if (Array.isArray(mergedUnlocked.bodies)) {
           if (!mergedUnlocked.bodies.includes('volvo_c40')) mergedUnlocked.bodies = ['volvo_c40', ...mergedUnlocked.bodies];
           if (!mergedUnlocked.bodies.includes('cybertruck')) mergedUnlocked.bodies = ['cybertruck', ...mergedUnlocked.bodies];
+          if (!mergedUnlocked.bodies.includes('delica_mini_55')) mergedUnlocked.bodies = ['delica_mini_55', ...mergedUnlocked.bodies];
         }
         return {
           ...def, ...p,
@@ -1698,6 +1712,380 @@
     }
   }
 
+  const DELICA55_TEX_CACHE = {};
+  function getDelicaMini55Textures() {
+    if (DELICA55_TEX_CACHE.ready) return DELICA55_TEX_CACHE;
+    const makeTex = (w, h, drawFn) => {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      drawFn(c.getContext('2d'), w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      return tex;
+    };
+
+    const drawRalliart = (ctx, x, y, scale = 1) => {
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.font = 'italic 900 28px "Chakra Petch", sans-serif';
+      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('RALLI', -86, 0);
+      // Iconic RALLIART Red-Orange-Yellow slanted bars
+      ['#dc2626', '#f97316', '#facc15'].forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(4 + i * 9, -12); ctx.lineTo(11 + i * 9, -12);
+        ctx.lineTo(6 + i * 9, 12); ctx.lineTo(-1 + i * 9, 12);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('ART', 33, 0);
+      ctx.restore();
+    };
+
+    const draw55Badge = (ctx, x, y, r = 54) => {
+      ctx.save(); ctx.translate(x, y);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.15, r, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = Math.max(3, r * 0.08);
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.04, r * 0.90, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#111827';
+      ctx.font = `italic 900 ${Math.round(r * 1.18)}px "Chakra Petch", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('55', -r * 0.06, r * 0.05);
+      ctx.font = `900 ${Math.round(r * 0.30)}px "Chakra Petch", sans-serif`;
+      ctx.fillText('TH', r * 0.64, -r * 0.34);
+      ctx.restore();
+    };
+
+    const drawDiamonds = (ctx, x, y, s = 12, col = '#ffffff') => {
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = col;
+      // Top diamond
+      ctx.beginPath(); ctx.moveTo(0, -s * 1.4); ctx.lineTo(s * 0.52, -s * 0.45); ctx.lineTo(0, 0); ctx.lineTo(-s * 0.52, -s * 0.45); ctx.closePath(); ctx.fill();
+      // Left-bottom diamond
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s * 0.55, s * 0.9); ctx.lineTo(-s * 1.35, s * 0.9); ctx.lineTo(-s * 0.8, 0); ctx.closePath(); ctx.fill();
+      // Right-bottom diamond
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s * 0.8, 0); ctx.lineTo(s * 1.35, s * 0.9); ctx.lineTo(s * 0.55, s * 0.9); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    };
+
+    // 1) Side Lower Livery (left & right mirrored so text always reads forward!)
+    const drawSide = (ctx, w, h, flip) => {
+      ctx.save();
+      if (flip) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      // Base metallic crimson red
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#dc2626'); grad.addColorStop(0.55, '#b91c1c'); grad.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+      // Black diagonal rally graphic on lower/rear
+      ctx.fillStyle = '#11141a';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.72); ctx.lineTo(w * 0.48, h * 0.72);
+      ctx.lineTo(w * 0.68, h * 0.22); ctx.lineTo(w, h * 0.22);
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+      // Red accent stripe inside black
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.24, h * 0.84); ctx.lineTo(w * 0.64, h * 0.84);
+      ctx.lineTo(w * 0.76, h * 0.56); ctx.lineTo(w * 0.68, h * 0.56);
+      ctx.lineTo(w * 0.58, h * 0.76); ctx.lineTo(w * 0.28, h * 0.76); ctx.closePath(); ctx.fill();
+      // 7 Diagonal Metallic Silver Speed Stripes
+      ctx.fillStyle = '#cbd5e1';
+      for (let i = 0; i < 7; i++) {
+        const sx = w * 0.57 + i * 15;
+        ctx.beginPath();
+        ctx.moveTo(sx + 24, h * 0.10); ctx.lineTo(sx + 32, h * 0.10);
+        ctx.lineTo(sx + 4, h * 0.68); ctx.lineTo(sx - 4, h * 0.68);
+        ctx.closePath(); ctx.fill();
+      }
+      // Silver rear bumper corner wrap
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(w * 0.83, h * 0.54, w * 0.17, h * 0.22);
+      ctx.restore();
+
+      // Readable text & badges (unflipped coordinates!)
+      const fx = flip ? (u => w * (1 - u)) : (u => w * u);
+      draw55Badge(ctx, fx(0.36), h * 0.50, 56);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 22px "Chakra Petch", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('TOMICA', fx(0.14), h * 0.34);
+      ctx.font = '900 18px "Chakra Petch", sans-serif';
+      ctx.fillText('DELICA MINI', fx(0.64), h * 0.69);
+      drawRalliart(ctx, fx(0.88), h * 0.38, 0.62);
+    };
+
+    DELICA55_TEX_CACHE.sideL = makeTex(512, 224, (c, w, h) => drawSide(c, w, h, false));
+    DELICA55_TEX_CACHE.sideR = makeTex(512, 224, (c, w, h) => drawSide(c, w, h, true));
+
+    // 2) Front Fascia (Cute U-shaped Semi-Circular LEDs + Dynamic Shield + DELICA + Skid Plate)
+    DELICA55_TEX_CACHE.front = makeTex(512, 384, (ctx, w, h) => {
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 0, w, h);
+      // Gloss-black Dynamic Shield center frame
+      ctx.fillStyle = '#11141a';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.18, 0); ctx.lineTo(w * 0.82, 0);
+      ctx.lineTo(w * 0.86, h * 0.56); ctx.lineTo(w * 0.98, h * 0.62);
+      ctx.lineTo(w * 0.98, h); ctx.lineTo(w * 0.02, h);
+      ctx.lineTo(w * 0.02, h * 0.62); ctx.lineTo(w * 0.14, h * 0.56);
+      ctx.closePath(); ctx.fill();
+      // Upper black grille slots + Mitsubishi 3-diamond badge
+      ctx.fillStyle = '#1f2937';
+      ctx.fillRect(w * 0.22, h * 0.06, w * 0.56, h * 0.19);
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = '#374151'; ctx.lineWidth = 4;
+        ctx.strokeRect(w * 0.24 + i * (w * 0.088), h * 0.08, w * 0.072, h * 0.14);
+      }
+      drawDiamonds(ctx, w * 0.50, h * 0.16, 15, '#f8fafc');
+      // Iconic Cute Semi-Circular U-Shaped White LED Headlights!
+      [w * 0.115, w * 0.885].forEach(hx => {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(hx - 46, h * 0.04, 92, h * 0.26, 16); ctx.fill();
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.arc(hx, h * 0.14, 28, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath(); ctx.arc(hx, h * 0.14, 10, 0, Math.PI * 2); ctx.fill();
+      });
+      // Bold white DELICA lettering
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 40px "Chakra Petch", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('D E L I C A', w * 0.50, h * 0.39);
+      // Lower grille mesh + red chin trim + rugged silver skid blocks
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(w * 0.20, h * 0.62, w * 0.60, h * 0.11);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(w * 0.16, h * 0.74, w * 0.68, h * 0.22);
+      ctx.fillStyle = '#94a3b8';
+      [0.24, 0.44, 0.64].forEach(fx => ctx.fillRect(w * fx, h * 0.86, w * 0.12, h * 0.08));
+    });
+
+    // 3) Rear Tailgate (RALLIART rear glass + DELICA MINI bar + Silver TOMICA 55TH + Rugged Bumper)
+    DELICA55_TEX_CACHE.rear = makeTex(512, 512, (ctx, w, h) => {
+      // Upper tinted rear glass
+      ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, w, h * 0.34);
+      ctx.fillStyle = '#090d14'; ctx.fillRect(w * 0.08, h * 0.04, w * 0.84, h * 0.26);
+      drawRalliart(ctx, w * 0.50, h * 0.15, 1.35);
+      // Crimson strip + Gloss black DELICA MINI bar
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, h * 0.34, w, h * 0.06);
+      ctx.fillStyle = '#11141a'; ctx.fillRect(0, h * 0.40, w, h * 0.10);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 32px "Chakra Petch", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('D E L I C A  MINI', w * 0.50, h * 0.45);
+      // Metallic silver lower tailgate with TOMICA & 55TH!
+      const sGrad = ctx.createLinearGradient(0, h * 0.50, 0, h * 0.80);
+      sGrad.addColorStop(0, '#cbd5e1'); sGrad.addColorStop(0.5, '#94a3b8'); sGrad.addColorStop(1, '#64748b');
+      ctx.fillStyle = sGrad; ctx.fillRect(0, h * 0.50, w, h * 0.30);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 44px "Chakra Petch", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('TOMICA', w * 0.10, h * 0.68);
+      draw55Badge(ctx, w * 0.72, h * 0.67, 50);
+      // Black rugged rear bumper + red vertical reflectors + silver skid blocks
+      ctx.fillStyle = '#11141a'; ctx.fillRect(0, h * 0.80, w, h * 0.20);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(w * 0.06, h * 0.83, w * 0.06, h * 0.11);
+      ctx.fillRect(w * 0.88, h * 0.83, w * 0.06, h * 0.11);
+      ctx.fillStyle = '#94a3b8';
+      [0.24, 0.44, 0.64].forEach(fx => ctx.fillRect(w * fx, h * 0.89, w * 0.12, h * 0.07));
+    });
+
+    // 4) Roof + Hood Decal Texture
+    DELICA55_TEX_CACHE.roof = makeTex(512, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 0, w, h);
+      // Black rally tiger stripes at front of roof (+X is right)
+      ctx.fillStyle = '#11141a';
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.72, i * 44); ctx.lineTo(w, i * 44 + 18);
+        ctx.lineTo(w, i * 44 + 36); ctx.lineTo(w * 0.66, i * 44 + 14);
+        ctx.closePath(); ctx.fill();
+      }
+      // Center 55TH red/white emblem
+      draw55Badge(ctx, w * 0.62, h * 0.50, 44);
+      // Mitsubishi 3-diamonds
+      drawDiamonds(ctx, w * 0.30, h * 0.50, 22, '#ffffff');
+      // Rear RALLIART banner (rotated vertically along rear edge)
+      ctx.save(); ctx.translate(w * 0.10, h * 0.50); ctx.rotate(-Math.PI / 2);
+      drawRalliart(ctx, 0, 0, 0.95);
+      ctx.restore();
+    });
+
+    DELICA55_TEX_CACHE.hood = makeTex(512, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#11141a';
+      ctx.fillRect(0, h * 0.15, w, h * 0.70);
+      drawRalliart(ctx, w * 0.48, h * 0.52, 1.35);
+      draw55Badge(ctx, w * 0.83, h * 0.52, 46);
+    });
+
+    DELICA55_TEX_CACHE.ready = true;
+    return DELICA55_TEX_CACHE;
+  }
+
+  function buildDelicaMini55Body(bodyGroup, fin, nc) {
+    const tex = getDelicaMini55Textures();
+    const isDefaultRed = ['#dc2626', '#cbd5e1'].includes((nc.primaryColor || '').toLowerCase());
+    const crimsonMat = new THREE.MeshStandardMaterial({
+      color: isDefaultRed ? 0xc81e2b : nc.primaryColor,
+      metalness: Math.max(0.62, fin.metal),
+      roughness: Math.min(0.24, fin.rough)
+    });
+    const trimBlackMat = new THREE.MeshStandardMaterial({ color: 0x11141a, metalness: 0.22, roughness: 0.68 });
+    const glassTransMat = new THREE.MeshStandardMaterial({
+      color: 0x111827, metalness: 0.88, roughness: 0.08,
+      transparent: true, opacity: 0.60, side: THREE.DoubleSide
+    });
+    const interiorMat = new THREE.MeshStandardMaterial({ color: 0x181c24, metalness: 0.15, roughness: 0.82 });
+    const tailRedMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.65 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.82, roughness: 0.25 });
+
+    // 1) Tall Cute Boxy Kei-SUV Lower Body Core (x: -1.46 to +1.48, y: 0.44 to 1.06, z: ±0.72)
+    const lowerCore = new THREE.Mesh(new THREE.BoxGeometry(2.90, 0.62, 1.44), crimsonMat);
+    lowerCore.position.set(0.01, 0.75, 0);
+    bodyGroup.add(lowerCore);
+
+    // Rounded short snub hood (+1.02 to +1.48)
+    const hoodMesh = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.14, 1.42), crimsonMat);
+    hoodMesh.position.set(1.18, 1.08, 0);
+    hoodMesh.rotation.z = -0.16;
+    bodyGroup.add(hoodMesh);
+    // Hood RALLIART + 55 decal plate
+    const hoodDecal = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.32, 0.48),
+      new THREE.MeshStandardMaterial({ map: tex.hood, metalness: 0.45, roughness: 0.25 })
+    );
+    hoodDecal.rotation.x = -Math.PI / 2;
+    hoodDecal.rotation.z = Math.PI / 2;
+    hoodDecal.rotation.y = 0.16;
+    hoodDecal.position.set(1.20, 1.158, 0);
+    bodyGroup.add(hoodDecal);
+
+    // 2) Side Livery Panels (55TH + TOMICA + DELICA MINI + RALLIART + Silver Stripes!)
+    const sideMatL = new THREE.MeshStandardMaterial({ map: tex.sideL, metalness: 0.55, roughness: 0.24 });
+    const sideMatR = new THREE.MeshStandardMaterial({ map: tex.sideR, metalness: 0.55, roughness: 0.24 });
+    const pL = new THREE.Mesh(new THREE.PlaneGeometry(2.86, 0.60), sideMatL);
+    pL.position.set(0.01, 0.75, 0.726);
+    bodyGroup.add(pL);
+    const pR = new THREE.Mesh(new THREE.PlaneGeometry(2.86, 0.60), sideMatR);
+    pR.rotation.y = Math.PI;
+    pR.position.set(0.01, 0.75, -0.726);
+    bodyGroup.add(pR);
+
+    // 3) Front Fascia Plate (Cute U-shaped LEDs + Dynamic Shield + DELICA)
+    const frontPlate = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.44, 0.68),
+      new THREE.MeshStandardMaterial({ map: tex.front, metalness: 0.45, roughness: 0.26 })
+    );
+    frontPlate.rotation.y = Math.PI / 2;
+    frontPlate.position.set(1.472, 0.76, 0);
+    bodyGroup.add(frontPlate);
+    // Rugged black 3D front bumper guard
+    const fGuard = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.20, 1.48), trimBlackMat);
+    fGuard.position.set(1.46, 0.49, 0);
+    bodyGroup.add(fGuard);
+
+    // 4) Tall Greenhouse Cabin + Visible 4-Seat Interior + Pillars!
+    const cabFloor = new THREE.Mesh(new THREE.BoxGeometry(2.10, 0.08, 1.30), interiorMat);
+    cabFloor.position.set(-0.24, 0.92, 0);
+    bodyGroup.add(cabFloor);
+    // 4 Bucket Seats visible through translucent Kei-SUV windows
+    [0.18, -0.58].forEach(sx => {
+      [-0.30, 0.30].forEach(sz => {
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.44, 0.34), interiorMat);
+        seat.position.set(sx, 1.24, sz); seat.rotation.z = 0.14;
+        bodyGroup.add(seat);
+      });
+    });
+    // Translucent Tall Windows (Front Windshield, Sides)
+    const ws = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.68, 1.32), glassTransMat);
+    ws.position.set(0.76, 1.40, 0); ws.rotation.z = 0.30;
+    bodyGroup.add(ws);
+    // MITSUBISHI MOTORS top windshield banner
+    const bannerCanvas = document.createElement('canvas');
+    bannerCanvas.width = 256; bannerCanvas.height = 48;
+    const bctx = bannerCanvas.getContext('2d');
+    bctx.fillStyle = '#11141a'; bctx.fillRect(0, 0, 256, 48);
+    bctx.fillStyle = '#ffffff'; bctx.font = 'bold 21px "Chakra Petch", sans-serif';
+    bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+    bctx.fillText('MITSUBISHI MOTORS', 128, 25);
+    const bannerTex = new THREE.CanvasTexture(bannerCanvas);
+    const wsBanner = new THREE.Mesh(new THREE.PlaneGeometry(1.30, 0.12), new THREE.MeshBasicMaterial({ map: bannerTex }));
+    wsBanner.rotation.y = Math.PI / 2; wsBanner.rotation.x = 0;
+    wsBanner.position.set(0.695, 1.66, 0); wsBanner.rotation.z = 0;
+    // Slight tilt to sit flush on top of windshield
+    const wsBannerGrp = new THREE.Group();
+    wsBannerGrp.position.set(0.675, 1.66, 0); wsBannerGrp.rotation.z = 0.30;
+    const wsBannerPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.30, 0.12), new THREE.MeshBasicMaterial({ map: bannerTex }));
+    wsBannerPlane.rotation.y = Math.PI / 2; wsBannerPlane.position.x = 0.025;
+    wsBannerGrp.add(wsBannerPlane);
+    bodyGroup.add(wsBannerGrp);
+
+    // Side translucent glass + Black A/B/C Pillars + Crimson C-pillar accent
+    [-0.71, 0.71].forEach(z => {
+      const sideGlass = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 0.62), glassTransMat);
+      sideGlass.position.set(-0.34, 1.38, z);
+      bodyGroup.add(sideGlass);
+      // Black A-pillar (slanted)
+      const aPil = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.68, 0.06), trimBlackMat);
+      aPil.position.set(0.74, 1.38, z); aPil.rotation.z = 0.30; bodyGroup.add(aPil);
+      // Black B-pillar & C-pillar
+      [0.02, -0.78].forEach(px => {
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.64, 0.06), trimBlackMat);
+        pil.position.set(px, 1.38, z); bodyGroup.add(pil);
+      });
+      // Crimson D-pillar rear block
+      const dPil = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.42, 0.07), crimsonMat);
+      dPil.position.set(-1.26, 1.24, z); bodyGroup.add(dPil);
+    });
+
+    // 5) Tall Boxy Roof + Procedural 55TH / RALLIART Roof Decal + Rear Spoiler!
+    const roofBox = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.14, 1.44), crimsonMat);
+    roofBox.position.set(-0.38, 1.74, 0);
+    bodyGroup.add(roofBox);
+    const roofDecal = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.12, 1.34),
+      new THREE.MeshStandardMaterial({ map: tex.roof, metalness: 0.55, roughness: 0.24 })
+    );
+    roofDecal.rotation.x = -Math.PI / 2;
+    roofDecal.position.set(-0.38, 1.815, 0);
+    bodyGroup.add(roofDecal);
+    // Cute rear roof spoiler lip
+    const roofSpoiler = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.08, 1.40), crimsonMat);
+    roofSpoiler.position.set(-1.50, 1.76, 0);
+    bodyGroup.add(roofSpoiler);
+
+    // 6) Rear Tailgate (Full Height Texture + Vertical 3D Red/Silver Taillights)
+    const rearPlate = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.44, 1.24),
+      new THREE.MeshStandardMaterial({ map: tex.rear, metalness: 0.45, roughness: 0.28 })
+    );
+    rearPlate.rotation.y = -Math.PI / 2;
+    rearPlate.position.set(-1.452, 1.07, 0);
+    bodyGroup.add(rearPlate);
+    [-0.68, 0.68].forEach(z => {
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.42, 0.14), tailRedMat);
+      tl.position.set(-1.45, 1.26, z); bodyGroup.add(tl);
+      const tlIn = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.30, 0.07), silverMat);
+      tlIn.position.set(-1.48, 1.26, z); bodyGroup.add(tlIn);
+    });
+
+    // 7) Rugged Black Wheel Arch Fender Flares & Lower Rocker Skirts
+    [1.06, -1.06].forEach(ax => {
+      [-0.73, 0.73].forEach(z => {
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.055, 8, 14, Math.PI), trimBlackMat);
+        arch.position.set(ax, 0.44, z);
+        bodyGroup.add(arch);
+      });
+    });
+    [-0.74, 0.74].forEach(z => {
+      const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.09, 0.06), trimBlackMat);
+      skirt.position.set(0, 0.43, z); bodyGroup.add(skirt);
+    });
+  }
+
   function buildCustomCarMesh(carConfig, exploded = false, opts = {}) {
     const nc = normalizeCar(carConfig);
     const root = new THREE.Group();
@@ -1869,7 +2257,9 @@
     const bid = nc.bodyId;
 
     if (bid) {
-      if (bid === 'cybertruck') {
+      if (bid === 'delica_mini_55') {
+        buildDelicaMini55Body(bodyGroup, fin, nc);
+      } else if (bid === 'cybertruck') {
         buildCybertruckBody(bodyGroup, bodyMat, fin, nc);
       } else if (bid === 'volvo_c40') {
         if (customGlbBodyScene) {
@@ -1963,6 +2353,7 @@
     }[tid] || null);
 
     const isCyber = bid === 'cybertruck';
+    const isDelica = bid === 'delica_mini_55';
     const aeroCoverMat = new THREE.MeshStandardMaterial({ color: 0x1e222a, metalness: 0.28, roughness: 0.58 });
     const caliperMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.6, roughness: 0.3 });
 
@@ -2010,6 +2401,24 @@
               ridge.rotation.z = a;
               wg.add(ridge);
             }
+          } else if (isDelica) {
+            // Tomica Delica Mini 55th Matte-Black 5-Hole Steelie Wheel + Silver Hub Rivet
+            const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(tp.r * 0.66, 0.038, 8, 22), aeroCoverMat);
+            rimOuter.position.z = sign * (tp.w * 0.46);
+            wg.add(rimOuter);
+            const dish = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.64, tp.r * 0.64, tp.w + 0.02, 18), aeroCoverMat);
+            dish.rotation.x = Math.PI / 2;
+            wg.add(dish);
+            for (let s = 0; s < 5; s++) {
+              const a = (s / 5) * Math.PI * 2;
+              const hole = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.13, tp.r * 0.13, tp.w + 0.045, 10), new THREE.MeshStandardMaterial({ color: 0x090b0f, metalness: 0.1, roughness: 0.9 }));
+              hole.rotation.x = Math.PI / 2;
+              hole.position.set(Math.cos(a) * tp.r * 0.38, Math.sin(a) * tp.r * 0.38, 0);
+              wg.add(hole);
+            }
+            const rivet = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.14, tp.r * 0.14, tp.w + 0.06, 12), steelMat);
+            rivet.rotation.x = Math.PI / 2;
+            wg.add(rivet);
           } else {
             // Precision 5-Spoke Alloy Wheel + Brake Rotor & Caliper
             const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(tp.r * 0.64, 0.036, 8, 22), rimMat);
@@ -2311,6 +2720,10 @@
 
       const loop = (now) => {
         requestAnimationFrame(loop);
+        // Pause studio WebGL rendering when not on the 3D assembly screen or during a race to prevent GPU contention!
+        const raceModalEl = document.getElementById('race-modal');
+        if (state.tab !== 'studio' || (raceModalEl && !raceModalEl.classList.contains('hidden'))) return;
+
         if (autoSpin && !dragging) yaw += testRunning ? 0.015 : 0.0045;
         const targetBodyY = (!testRunning && exploded) ? 0.96 : 0;
         bodyLerpY += (targetBodyY - bodyLerpY) * 0.14;
@@ -2358,9 +2771,22 @@
       requestAnimationFrame(loop);
     }
 
+    function disposeObject3D(obj) {
+      if (!obj) return;
+      obj.traverse(child => {
+        if (child.isMesh) {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach(m => { if (m && m.dispose) m.dispose(); });
+          }
+        }
+      });
+    }
+
     function rebuildCar(snapSlotKey = null) {
       if (!scene) return;
-      if (carMesh) { scene.remove(carMesh); carMesh = null; }
+      if (carMesh) { scene.remove(carMesh); disposeObject3D(carMesh); carMesh = null; }
       const effectiveExplode = exploded && !testRunning;
       carMesh = buildCustomCarMesh(getActiveCar(), effectiveExplode, {
         showGuides: true,
@@ -2434,17 +2860,33 @@
 
   // ==================== OFFSCREEN 3D RACE CAR RENDERER ====================
   const race3D = (() => {
-    let renderer = null, scene = null, cam = null;
+    let renderer = null, scene = null, cam = null, contextLost = false;
     const meshes = new Map();
     const px = 128;
 
+    function disposeMesh(obj) {
+      if (!obj) return;
+      obj.traverse(child => {
+        if (child.isMesh) {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach(m => { if (m && m.dispose) m.dispose(); });
+          }
+        }
+      });
+    }
+
     function init() {
+      if (contextLost) return false;
       if (renderer || typeof THREE === 'undefined') return !!renderer;
       try {
-        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
         renderer.setSize(px, px);
         renderer.setPixelRatio(1);
         renderer.setClearColor(0x000000, 0);
+        renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); contextLost = true; }, false);
+        renderer.domElement.addEventListener('webglcontextrestored', () => { contextLost = false; }, false);
         scene = new THREE.Scene();
         const d = 2.65;
         cam = new THREE.OrthographicCamera(-d, d, d, -d, 0.1, 40);
@@ -2459,7 +2901,7 @@
 
     function prepareRacers(racers) {
       if (!init()) return false;
-      meshes.forEach(m => scene.remove(m));
+      meshes.forEach(m => { scene.remove(m); disposeMesh(m); });
       meshes.clear();
       racers.forEach(r => {
         const m = buildCustomCarMesh(r.carConfig, false, { showGuides: false });
@@ -2472,16 +2914,20 @@
 
     function draw(ctx2d, id, x, y, drawSize, headingRad, wheelSpin) {
       const m = meshes.get(id);
-      if (!renderer || !m) return false;
-      m.visible = true;
-      m.rotation.y = -headingRad;
-      if (m.userData && m.userData.wheels) {
-        m.userData.wheels.forEach(w => { w.rotation.z = -wheelSpin; });
+      if (contextLost || !renderer || !m) return false;
+      try {
+        m.visible = true;
+        m.rotation.y = -headingRad;
+        if (m.userData && m.userData.wheels) {
+          m.userData.wheels.forEach(w => { w.rotation.z = -wheelSpin; });
+        }
+        renderer.render(scene, cam);
+        m.visible = false;
+        ctx2d.drawImage(renderer.domElement, x - drawSize / 2, y - drawSize / 2, drawSize, drawSize);
+        return true;
+      } catch (e) {
+        return false;
       }
-      renderer.render(scene, cam);
-      m.visible = false;
-      ctx2d.drawImage(renderer.domElement, x - drawSize / 2, y - drawSize / 2, drawSize, drawSize);
-      return true;
     }
 
     return { prepareRacers, draw };
@@ -3578,16 +4024,28 @@
       trees.push({ x: (minX + maxX) / 2 + Math.cos(ang) * ((maxX - minX) * 0.62 + (i % 3) * 70), y: (minY + maxY) / 2 + Math.sin(ang) * ((maxY - minY) * 0.62 + (i % 2) * 80), r: 16 + (i % 3) * 4 });
     }
     function sample(dist) {
-      let d = ((dist % total) + total) % total, lo = 0, hi = pts.length - 1;
+      const safeDist = Number.isFinite(dist) ? dist : 0;
+      let d = ((safeDist % total) + total) % total, lo = 0, hi = pts.length - 1;
       while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (cum[mid] <= d) lo = mid; else hi = mid - 1; }
       const a = pts[lo], b = pts[(lo + 1) % pts.length], f = (d - cum[lo]) / ((cum[lo + 1] - cum[lo]) || 1);
       const dx = b.x - a.x, dy = b.y - a.y, mag = Math.hypot(dx, dy) || 1;
       return { x: a.x + dx * f, y: a.y + dy * f, tx: dx / mag, ty: dy / mag, nx: -dy / mag, ny: dx / mag, curv: curv[lo] };
     }
-    return { pts, total, sample, bounds: { minX, maxX, minY, maxY }, trees };
+    // Precompute 3-lane divider polylines once (avoids 320+ binary searches per animation frame!)
+    const laneDividers = [-21, 21].map(divLat => {
+      const arr = [];
+      const steps = 160;
+      for (let i = 0; i <= steps; i++) {
+        const sp = sample((i / steps) * total);
+        arr.push({ x: sp.x + sp.nx * divLat, y: sp.y + sp.ny * divLat });
+      }
+      return arr;
+    });
+    return { pts, total, sample, bounds: { minX, maxX, minY, maxY }, trees, laneDividers };
   }
 
   const RACE_LANE_OFFSETS = [-40, 0, 40];
+  let qualiLaunchTimeout = null;
 
   function startRaceFlow(course) {
     const checkMissing = validateCarReady(getActiveCar());
@@ -3598,8 +4056,9 @@
     }
     studio3D.stopTestBench();
     lastRaceCourse = course;
-    if (raceAnimId) cancelAnimationFrame(raceAnimId);
-    if (qualiTimer) clearInterval(qualiTimer);
+    if (raceAnimId) { cancelAnimationFrame(raceAnimId); raceAnimId = null; }
+    if (qualiTimer) { clearInterval(qualiTimer); qualiTimer = null; }
+    if (qualiLaunchTimeout) { clearTimeout(qualiLaunchTimeout); qualiLaunchTimeout = null; }
     raceSpeedMult = 1;
     document.getElementById('btn-race-speed').textContent = '1x 배속';
 
@@ -3646,9 +4105,13 @@
     const qSorted = [...racers].sort((a, b) => a.qualiTime - b.qualiTime);
     const listEl = document.getElementById('quali-list'); listEl.innerHTML = '';
     let shown = 0;
+    let gridLaunched = false;
 
     const launchGrid = () => {
+      if (gridLaunched) return;
+      gridLaunched = true;
       if (qualiTimer) { clearInterval(qualiTimer); qualiTimer = null; }
+      if (qualiLaunchTimeout) { clearTimeout(qualiLaunchTimeout); qualiLaunchTimeout = null; }
       qo.classList.add('hidden');
       qSorted.forEach((r, gi) => {
         r.dist = -34 - gi * 58;
@@ -3672,7 +4135,7 @@
       } else {
         clearInterval(qualiTimer); qualiTimer = null;
         document.getElementById('quali-sub').textContent = '3레인 그리드 정렬 완료! 출발 신호를 기다립니다.';
-        setTimeout(launchGrid, 750);
+        qualiLaunchTimeout = setTimeout(launchGrid, 750);
       }
     }, 280);
   }
@@ -3857,15 +4320,17 @@
         });
       }
 
-      // Smooth 360° look-ahead heading & corner/boost smoke
+      // Smooth 360° look-ahead heading & corner/boost smoke (O(1) angle wrap — impossible to freeze!)
       racers.forEach(r => {
+        if (!Number.isFinite(r.dist)) r.dist = 0;
+        if (!Number.isFinite(r.lateral)) r.lateral = 0;
+        if (!Number.isFinite(r.speedCur)) r.speedCur = 0;
         const spNow = track.sample(r.dist);
         const spAhead = track.sample(r.dist + 26);
         const targetH = Math.atan2(spAhead.ty, spAhead.tx);
-        if (typeof r.smoothHeading !== 'number') r.smoothHeading = targetH;
-        let dh = targetH - r.smoothHeading;
-        while (dh > Math.PI) dh -= Math.PI * 2;
-        while (dh < -Math.PI) dh += Math.PI * 2;
+        if (!Number.isFinite(r.smoothHeading)) r.smoothHeading = targetH;
+        const rawDh = targetH - r.smoothHeading;
+        const dh = Math.atan2(Math.sin(rawDh), Math.cos(rawDh));
         r.smoothHeading += dh * Math.min(1, rawDt * 9.5 * raceSpeedMult);
 
         if (phase === 'racing' && ((spNow.curv > 0.22 && r.speedCur > 65 && Math.random() < 0.35) || (r.boostTimer > 0 && Math.random() < 0.6))) {
@@ -3883,7 +4348,11 @@
       for (let i = popups.length - 1; i >= 0; i--) if (popups[i].life <= 0) popups.splice(i, 1);
       confetti.forEach(c => { c.x += c.vx; c.y += c.vy; c.vy += 0.16; c.r += 0.14; });
 
-      drawCircuitFrame(canvas, course, track, racers, player, now / 1000, popups, confetti, cam, smoke, skids);
+      try {
+        drawCircuitFrame(canvas, course, track, racers, player, now / 1000, popups, confetti, cam, smoke, skids);
+      } catch (e) {
+        console.warn('drawCircuitFrame recovered:', e);
+      }
       if (phase !== 'done' || confetti.some(c => c.y < (player.y || 0) + 500)) raceAnimId = requestAnimationFrame(frame);
     }
     raceAnimId = requestAnimationFrame(frame);
@@ -3906,13 +4375,9 @@
     for (let gx = ox - tile; gx < w + tile; gx += tile) for (let gy = oy - tile; gy < h + tile; gy += tile) if (((Math.round((gx - ox) / tile) + Math.round((gy - oy) / tile)) & 1) === 0) ctx.fillRect(gx, gy, tile, tile);
 
     ctx.save(); ctx.translate(w / 2 - camX, h / 2 - camY);
-    const roadPath = (latOffset = 0) => {
+    const roadPath = () => {
       ctx.beginPath();
-      track.pts.forEach((p, i) => {
-        const px = p.x + (latOffset ? (p.nx || 0) * latOffset : 0);
-        const py = p.y + (latOffset ? (p.ny || 0) * latOffset : 0);
-        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-      });
+      track.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
       ctx.closePath();
     };
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -3924,15 +4389,10 @@
     roadPath(); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 142; ctx.stroke();
     roadPath(); ctx.strokeStyle = '#3f4c60'; ctx.lineWidth = 136; ctx.stroke();
 
-    // 2 Crisp Dashed Lane Dividers separating 3 Distinct Lanes (-40, 0, +40)
-    [-21, 21].forEach(divLat => {
+    // 2 Precomputed Crisp Dashed Lane Dividers separating 3 Distinct Lanes (-40, 0, +40)
+    (track.laneDividers || []).forEach(divPts => {
       ctx.beginPath();
-      const steps = 160;
-      for (let i = 0; i <= steps; i++) {
-        const sp = track.sample((i / steps) * track.total);
-        const lx = sp.x + sp.nx * divLat, ly = sp.y + sp.ny * divLat;
-        i === 0 ? ctx.moveTo(lx, ly) : ctx.lineTo(lx, ly);
-      }
+      divPts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
       ctx.closePath();
       ctx.setLineDash([14, 16]);
       ctx.strokeStyle = 'rgba(255,255,255,0.52)';
