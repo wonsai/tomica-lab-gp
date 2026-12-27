@@ -821,6 +821,78 @@
   </div>
 </div>
 
+<!-- AUTHENTIC KAIROSOFT DIALOGUE / EVENT / LEVEL-UP MODAL ('대화창' — matches video!) -->
+<div id="kairo-dialog-modal" class="fixed inset-0 z-[55] hidden items-center justify-center p-3 bg-slate-900/50">
+  <div class="w-full max-w-[460px] rounded-xl overflow-hidden border-[3px] border-[#0f172a] shadow-2xl bg-[#f1f5f9] pop-in">
+    <div id="kd-header" class="kairo-red-head px-4 py-1.5 font-bold text-center text-sm tracking-wide">대화창</div>
+    <div class="p-3.5 space-y-2.5 bg-[#f8fafc]">
+      <div id="kd-spotlight" class="hidden flex items-center gap-3 bg-white border-2 border-slate-300 rounded-lg p-2.5">
+        <div class="w-20 h-20 rounded border-2 border-slate-900 bg-gradient-to-b from-slate-900 via-amber-100/20 to-slate-950 flex flex-col items-center justify-center shrink-0">
+          <div id="kd-spot-tag" class="text-[10px] font-tech font-black text-amber-300">LevelUP!!</div>
+          <div id="kd-spot-icon" class="text-3xl mt-0.5">🧑‍🔧</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div id="kd-spot-title" class="font-bold text-sm text-blue-700">개발 완료!</div>
+          <div id="kd-spot-sub" class="text-xs text-slate-700 mt-1"></div>
+        </div>
+      </div>
+      <div id="kd-speech-wrap" class="bg-white border-[2.5px] border-[#64748b] rounded-lg p-3.5 text-sm font-bold text-slate-900 leading-relaxed min-h-[78px] relative">
+        <div id="kd-text"></div>
+        <span class="absolute right-2.5 bottom-1.5 text-[10px] text-slate-600 animate-bounce">▼</span>
+      </div>
+      <div id="kd-stats-row" class="hidden flex flex-wrap gap-2 justify-center text-xs font-bold text-blue-700 bg-white border border-slate-300 rounded px-2.5 py-1.5"></div>
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-2">
+          <span id="kd-avatar" class="text-2xl bg-amber-100 border-2 border-slate-900 rounded-lg w-9 h-9 flex items-center justify-center">👩</span>
+          <div>
+            <div id="kd-speaker" class="text-xs font-black text-slate-900">전미나</div>
+            <div id="kd-role" class="text-[10px] text-slate-500 font-bold">치프 어시스턴트</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-kd-secondary" class="hidden kairo-silver-btn px-3 py-1.5 text-xs">취소</button>
+          <button id="btn-kd-ok" class="s-btn s-btn-cyan px-5 py-1.5 text-xs sm:text-sm">확인 ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHENTIC KAIROSOFT PRE-RACE ENTRY MODAL ('OO 서킷에 출발' — matches frame_06!) -->
+<div id="race-entry-modal" class="fixed inset-0 z-[54] hidden items-center justify-center p-3 bg-slate-900/55">
+  <div class="w-full max-w-[460px] rounded-xl overflow-hidden border-[3px] border-[#0f172a] shadow-2xl bg-[#f8fafc] pop-in">
+    <div id="re-header" class="kairo-red-head px-4 py-1.5 font-bold text-center text-sm">서울 미니 서킷에 출발</div>
+    <div class="p-3.5 space-y-3">
+      <div class="grid grid-cols-5 text-center text-[11px] font-bold text-blue-700">
+        <div>속도</div><div>가속</div><div>커브</div><div>안정</div><div>노면</div>
+      </div>
+      <div class="bg-white border-2 border-slate-400 rounded-lg p-2.5 space-y-2">
+        <div class="grid grid-cols-5 text-center items-center">
+          <div id="re-spd" class="kairo-date text-lg">80</div>
+          <div id="re-acc" class="kairo-date text-lg">75</div>
+          <div id="re-crn" class="kairo-date text-lg">60</div>
+          <div id="re-stb" class="kairo-date text-lg">65</div>
+          <div id="re-surf" class="text-lg font-black text-amber-500">◎</div>
+        </div>
+        <div class="border-t border-slate-200 pt-2 grid grid-cols-2 gap-1.5 text-xs">
+          <div class="flex items-center justify-between bg-amber-50 px-2 py-1 rounded border border-slate-300">
+            <span class="text-blue-700 font-bold">머신</span>
+            <span id="re-car" class="font-bold text-slate-900 truncate ml-1">TOMICA PROTO-01</span>
+          </div>
+          <div class="flex items-center justify-between bg-amber-50 px-2 py-1 rounded border border-slate-300">
+            <span class="text-blue-700 font-bold">레이서</span>
+            <span id="re-driver" class="font-bold text-slate-900 truncate ml-1">권이랑 Lv.1</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-re-skip" class="kairo-silver-btn px-4 py-2 text-xs">기권 (다음 대회)</button>
+        <button id="btn-re-go" class="s-btn s-btn-emerald px-7 py-2 text-sm flex-1">출발 ☞</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-[60] hidden pointer-events-none">
   <div id="toast-inner" class="bg-slate-900 border-2 border-cyan-400 text-white px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold shadow-2xl pop-in"></div>
@@ -830,20 +902,20 @@
 (() => {
   'use strict';
 
-  const SAVE_KEY = 'tomica_lab_gp_pro_v2';
+  const SAVE_KEY = 'tomica_lab_gp_story_v3';
 
   // ==================== ENGINEERING PARTS CATALOG (4WD CONSTRUCT 9-SLOT SYSTEM) ====================
   const CATALOG = {
     bodies: [
-      { id: 'sealion_7', name: 'BYD 씨라이언 7 (SEALION 7)', tag: '신규3D', rp: 0, gold: 0, spd: 40, acc: 42, crn: 36, stb: 38, bat: 36, wgt: 34, drag: 12, dur: 96, desc: '오션-X 전면 페이시아·더블 U LED 헤드라이트·파노라마 글라스 루프·트윈 리어 스포일러·수적형 풀와이드 테일램프·10스포크 투톤 휠 정밀 3D 재현!' },
-      { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '55주년3D', rp: 0, gold: 0, spd: 34, acc: 36, crn: 36, stb: 40, bat: 28, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 헤드라이트·실버 리어게이트 정밀 3D 재현.' },
-      { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 0, gold: 0, spd: 36, acc: 34, crn: 30, stb: 38, bat: 30, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·전면 라이트바·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
-      { id: 'gt_coupe', name: 'GT 쿠페 바디', tag: '밸런스', rp: 0, gold: 0, spd: 26, acc: 20, crn: 24, stb: 22, bat: 10, wgt: 32, drag: 18, dur: 82, desc: '낮은 무게중심의 표준 다이캐스트 쿠페 바디.' },
-      { id: 'rally_hatch', name: '랠리 해치백', tag: '코너링', rp: 0, gold: 0, spd: 22, acc: 26, crn: 32, stb: 26, bat: 12, wgt: 34, drag: 22, dur: 86, desc: '짧은 휠베이스로 연속 헤어핀에 강한 바디.' },
-      { id: 'police_sedan', name: '인터셉터 경찰차', tag: '고내구', rp: 25, gold: 300, spd: 30, acc: 24, crn: 28, stb: 36, bat: 14, wgt: 40, drag: 20, dur: 94, desc: '경광등이 달린 묵직한 고속 순찰 다이캐스트.' },
-      { id: 'formula_mini', name: '포뮬러 미니', tag: '초경량', rp: 45, gold: 520, spd: 44, acc: 38, crn: 34, stb: 24, bat: 12, wgt: 22, drag: 11, dur: 66, desc: '공기저항을 최소화한 오픈휠 초경량 바디.' },
-      { id: 'heavy_dump', name: '헤비 덤프 스페셜', tag: '초안정', rp: 40, gold: 450, spd: 24, acc: 20, crn: 22, stb: 52, bat: 24, wgt: 54, drag: 28, dur: 98, desc: '압도적 착지 안정성과 높은 내구성을 지닌 중장비 바디.' },
-      { id: 'cyber_proto', name: '사이버 프로토 X', tag: '최상급', rp: 85, gold: 950, spd: 52, acc: 46, crn: 46, stb: 42, bat: 20, wgt: 25, drag: 9, dur: 88, desc: '풍동 실험으로 완성한 풀 카본 하이퍼 바디.' }
+      { id: 'gt_coupe', name: 'GT 쿠페 바디', tag: '기본스타터', rp: 0, gold: 0, spd: 26, acc: 20, crn: 24, stb: 22, bat: 10, wgt: 32, drag: 18, dur: 82, desc: '낮은 무게중심의 입문용 표준 다이캐스트 쿠페 바디.' },
+      { id: 'rally_hatch', name: '랠리 해치백', tag: '코너링', rp: 15, gold: 240, spd: 24, acc: 26, crn: 32, stb: 26, bat: 12, wgt: 34, drag: 22, dur: 86, desc: '짧은 휠베이스로 연속 헤어핀에 강한 랠리 바디.' },
+      { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '55주년3D', rp: 25, gold: 380, spd: 34, acc: 36, crn: 36, stb: 40, bat: 28, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 정밀 3D.' },
+      { id: 'police_sedan', name: '인터셉터 경찰차', tag: '고내구', rp: 30, gold: 420, spd: 30, acc: 24, crn: 28, stb: 36, bat: 14, wgt: 40, drag: 20, dur: 94, desc: '경광등이 달린 묵직한 고속 순찰 다이캐스트.' },
+      { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 40, gold: 560, spd: 36, acc: 34, crn: 30, stb: 38, bat: 30, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
+      { id: 'sealion_7', name: 'BYD 씨라이언 7 (SEALION 7)', tag: '신규3D', rp: 55, gold: 740, spd: 40, acc: 42, crn: 36, stb: 38, bat: 36, wgt: 34, drag: 12, dur: 96, desc: '오션-X 전면 페이시아·더블 U LED·파노라마 글라스 루프·트윈 스포일러·수적형 테일램프 정밀 3D!' },
+      { id: 'heavy_dump', name: '헤비 덤프 스페셜', tag: '초안정', rp: 50, gold: 620, spd: 24, acc: 20, crn: 22, stb: 52, bat: 24, wgt: 54, drag: 28, dur: 98, desc: '압도적 착지 안정성과 높은 내구성을 지닌 중장비 바디.' },
+      { id: 'formula_mini', name: '포뮬러 미니', tag: '초경량', rp: 65, gold: 820, spd: 44, acc: 38, crn: 34, stb: 24, bat: 12, wgt: 22, drag: 11, dur: 66, desc: '공기저항을 최소화한 오픈휠 초경량 바디.' },
+      { id: 'cyber_proto', name: '사이버 프로토 X', tag: '최상급', rp: 95, gold: 1200, spd: 52, acc: 46, crn: 46, stb: 42, bat: 20, wgt: 25, drag: 9, dur: 88, desc: '풍동 실험으로 완성한 풀 카본 하이퍼 바디.' }
     ],
     chassis: [
       { id: 'std_abs', name: 'ABS 표준 하체', tag: '기본', rp: 0, gold: 0, spd: 12, acc: 12, crn: 12, stb: 14, bat: 12, wgt: 30, drag: 20, dur: 85, desc: '튼튼하고 무난한 기본 플라스틱 하체 섀시.' },
@@ -1021,11 +1093,11 @@
     }
   ];
 
-  // ==================== STATE ====================
+  // ==================== STATE (REAL STORY CAMPAIGN PROGRESSION) ====================
   const makeStarterCar = () => ({
     uid: 'car_1',
-    name: 'CYBERTRUCK LAB-01',
-    bodyId: 'cybertruck',
+    name: 'TOMICA PROTO-01',
+    bodyId: 'gt_coupe',
     chassisId: 'std_abs',
     motorId: 'stock_m',
     gearId: 'bal_40',
@@ -1034,21 +1106,23 @@
     rearTireId: 'std_t',
     frontRollerId: 'roller_none',
     rearRollerId: 'none',
-    primaryColor: '#cbd5e1',
-    accentColor: '#111827',
-    rimColor: '#1e293b',
-    finish: 'brushed',
+    primaryColor: '#dc2626',
+    accentColor: '#ffffff',
+    rimColor: '#e2e8f0',
+    finish: 'gloss',
+    tuneBonus: { spd: 0, acc: 0, crn: 0, stb: 0 },
     wins: 0,
     bestLap: null
   });
 
   function normalizeCar(c) {
     if (!c) return makeStarterCar();
-    const bodyId = c.bodyId === 'volvo_c40' ? 'cybertruck' : c.bodyId;
+    const bodyId = c.bodyId === 'volvo_c40' ? 'gt_coupe' : c.bodyId;
     return {
       ...makeStarterCar(),
       ...c,
       bodyId,
+      tuneBonus: { spd: 0, acc: 0, crn: 0, stb: 0, ...(c.tuneBonus || {}) },
       frontTireId: c.frontTireId !== undefined ? c.frontTireId : (c.tireId || 'std_t'),
       rearTireId: c.rearTireId !== undefined ? c.rearTireId : (c.tireId || 'std_t'),
       frontRollerId: c.frontRollerId !== undefined ? c.frontRollerId : 'roller_none',
@@ -1057,13 +1131,13 @@
     };
   }
 
-  const INFINITE_PRACTICE_MODE = true;
+  const INFINITE_PRACTICE_MODE = false;
 
   const defaultState = () => ({
-    gold: 99999999,
-    rp: 99999,
+    gold: 1800,
+    rp: 30,
     unlocked: {
-      bodies: ['sealion_7', 'delica_mini_55', 'cybertruck', 'gt_coupe', 'rally_hatch'],
+      bodies: ['gt_coupe'],
       chassis: ['std_abs'],
       motors: ['stock_m'],
       gears: ['bal_40'],
@@ -1072,40 +1146,26 @@
       rollers: ['roller_none'],
       aeros: ['none']
     },
-    partWear: {},      // key: `${cat}:${id}` -> 0..100 (100 = mint HP 9999)
+    partWear: {},      // key: `${cat}:${id}` -> 0..100
     partUpgrades: {},  // key: `${cat}:${id}` -> 0..5
-    garage: [
-      makeStarterCar(),
-      {
-        ...makeStarterCar(),
-        uid: 'car_2',
-        name: 'BYD SEALION 7',
-        bodyId: 'sealion_7',
-        primaryColor: '#f8fafc',
-        accentColor: '#111827',
-        rimColor: '#cbd5e1',
-        finish: 'pearl'
-      },
-      {
-        ...makeStarterCar(),
-        uid: 'car_3',
-        name: 'DELICA MINI 55TH',
-        bodyId: 'delica_mini_55',
-        primaryColor: '#dc2626',
-        accentColor: '#111827',
-        rimColor: '#111827',
-        finish: 'metallic'
-      }
-    ],
+    garage: [makeStarterCar()],
     activeCarUid: 'car_1',
-    facilities: { windTunnel: 1, dyno: 1, printer3d: 0, sponsorBoard: 0 },
+    facilities: { windTunnel: 1, dyno: 0, printer3d: 0, sponsorBoard: 0 },
+    staff: {
+      driver: { name: '권이랑', lv: 1, accel: 16, shift: 14, steer: 16 },
+      mechanic: { name: '김엔진', lv: 1, tech: 20, analysis: 16, auraWeeks: 0 }
+    },
+    activeTask: null,  // { type: 'research' | 'tune', title, cat, partId, progress: 0, target: 100 }
+    nextRace: { courseId: 'seoul', weeksLeft: 4 },
+    seenIntro: false,
+    eventsDone: {},
     trophies: {},
     year: 1,
     month: 4,
     week: 1,
     annualPts: 0,
-    pendingGold: 120,
-    pendingRP: 10,
+    pendingGold: 0,
+    pendingRP: 0,
     muted: false,
     tab: 'hub',
     labCat: 'bodies',
@@ -1117,26 +1177,30 @@
 
   let state = loadState();
   let raceAnimId = null, qualiTimer = null, passiveTimer = null, lastRaceCourse = null, raceSpeedMult = 1;
+  let calendarPaused = false;
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('tomica_lab_gp_pro_v1');
+      const raw = localStorage.getItem(SAVE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
         const def = defaultState();
         const mergedUnlocked = { ...def.unlocked, ...(p.unlocked || {}) };
         if (Array.isArray(mergedUnlocked.bodies)) {
           mergedUnlocked.bodies = mergedUnlocked.bodies.filter(id => id !== 'volvo_c40');
-          if (!mergedUnlocked.bodies.includes('cybertruck')) mergedUnlocked.bodies = ['cybertruck', ...mergedUnlocked.bodies];
-          if (!mergedUnlocked.bodies.includes('delica_mini_55')) mergedUnlocked.bodies = ['delica_mini_55', ...mergedUnlocked.bodies];
-          if (!mergedUnlocked.bodies.includes('sealion_7')) mergedUnlocked.bodies = ['sealion_7', ...mergedUnlocked.bodies];
+          if (!mergedUnlocked.bodies.length) mergedUnlocked.bodies = ['gt_coupe'];
         }
         return {
           ...def, ...p,
           tab: 'hub',
-          gold: INFINITE_PRACTICE_MODE ? 99999999 : (p.gold ?? def.gold),
-          rp: INFINITE_PRACTICE_MODE ? 99999 : (p.rp ?? def.rp),
+          gold: typeof p.gold === 'number' ? p.gold : def.gold,
+          rp: typeof p.rp === 'number' ? p.rp : def.rp,
           unlocked: mergedUnlocked,
+          staff: {
+            driver: { ...def.staff.driver, ...((p.staff && p.staff.driver) || {}) },
+            mechanic: { ...def.staff.mechanic, ...((p.staff && p.staff.mechanic) || {}) }
+          },
+          nextRace: p.nextRace ? { ...def.nextRace, ...p.nextRace } : def.nextRace,
           partWear: { ...(p.partWear || {}) },
           partUpgrades: { ...(p.partUpgrades || {}) },
           facilities: { ...def.facilities, ...(p.facilities || {}) },
@@ -1147,10 +1211,6 @@
     return defaultState();
   }
   function saveState() {
-    if (INFINITE_PRACTICE_MODE) {
-      state.gold = 99999999;
-      state.rp = 99999;
-    }
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
@@ -1279,10 +1339,14 @@
     const missing = validateCarReady(nc);
     const readyMult = missing.length ? 0.35 : 1;
 
-    const spd = Math.max(15, Math.round((sum('spd') + tSpd + upSpd + noBodyDragPenalty) * readyMult));
-    const acc = Math.max(15, Math.round((sum('acc') + tAcc + upAcc + weightAccBonus) * readyMult));
-    const crn = Math.max(15, Math.round((sum('crn') + tCrn + upCrn + facBonus) * readyMult));
-    const stb = Math.max(15, Math.round((sum('stb') + tStb + upStb + weightStbBonus + facBonus) * readyMult));
+    const tb = nc.tuneBonus || { spd: 0, acc: 0, crn: 0, stb: 0 };
+    const drv = includeFacilities && state.staff && state.staff.driver ? state.staff.driver : { accel: 0, shift: 0, steer: 0 };
+    const aura = includeFacilities && state.staff && state.staff.mechanic && state.staff.mechanic.auraWeeks > 0 ? 8 : 0;
+
+    const spd = Math.max(15, Math.round((sum('spd') + tSpd + upSpd + noBodyDragPenalty + (tb.spd || 0) + Math.round((drv.shift || 0) * 0.4) + aura) * readyMult));
+    const acc = Math.max(15, Math.round((sum('acc') + tAcc + upAcc + weightAccBonus + (tb.acc || 0) + Math.round((drv.accel || 0) * 0.45) + aura) * readyMult));
+    const crn = Math.max(15, Math.round((sum('crn') + tCrn + upCrn + facBonus + (tb.crn || 0) + Math.round((drv.steer || 0) * 0.45) + aura) * readyMult));
+    const stb = Math.max(15, Math.round((sum('stb') + tStb + upStb + weightStbBonus + facBonus + (tb.stb || 0) + Math.round((drv.steer || 0) * 0.25)) * readyMult));
     const bat = Math.max(15, Math.round((sum('bat') + tBat + upBat) * readyMult));
     const risk = spd - stb > 44;
 
@@ -3761,44 +3825,58 @@
         drawPixelMechanic(m6x, m6y, s * 0.96, '#ea580c', '#c2410c', t, 4.4, false);
       }
 
-      // 3. Classic Kairosoft White Pixel Stat Speech Bubble next to Bay 1 + Green-Blue Tuning Bar!
+      // 3. Classic Kairosoft White Pixel Stat Speech Bubble next to Bay 1 + REAL Active Task Progress Bar!
       const [bx, by] = imgPt(0.295, 0.355);
       drawStatBubble(bx, by, s, activeCar, activeStats);
-      // Iconic Kairosoft green-blue tuning progress gauge underneath the bubble
-      const prog = 0.55 + 0.42 * (0.5 + 0.5 * Math.sin(t * 1.1));
-      const pbx = bx - 52 * s, pby = by + 66 * s, pbw = 104 * s, pbh = 11 * s;
+      const task = state.activeTask;
+      const pbx = bx - 64 * s, pby = by + 66 * s, pbw = 128 * s, pbh = 12 * s;
       ctx.save();
-      ctx.fillStyle = '#1d4ed8';
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(1.5, 2 * s);
-      ctx.fillRect(pbx, pby, pbw, pbh);
-      ctx.fillStyle = '#22c55e';
-      ctx.fillRect(pbx + 1, pby + 1, (pbw - 2) * prog, pbh - 2);
-      ctx.strokeRect(pbx, pby, pbw, pbh);
-      ctx.font = `bold ${Math.max(8, Math.round(9.5 * s))}px "Galmuri11", sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3 * s;
-      ctx.strokeText('🔧 튜닝·개발중', bx, pby - 2 * s);
-      ctx.fillStyle = '#fef08a';
-      ctx.fillText('🔧 튜닝·개발중', bx, pby - 2 * s);
+      if (task) {
+        const prog = Math.max(0.05, Math.min(1, (task.progress || 0) / (task.target || 100)));
+        ctx.fillStyle = '#1d4ed8';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(1.5, 2 * s);
+        ctx.fillRect(pbx, pby, pbw, pbh);
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(pbx + 1, pby + 1, (pbw - 2) * prog, pbh - 2);
+        ctx.strokeRect(pbx, pby, pbw, pbh);
+        const pct = Math.min(100, Math.round(prog * 100));
+        const tLabel = `🔧 ${(task.title || '개발중').slice(0, 10)} ${pct}%`;
+        ctx.font = `bold ${Math.max(8, Math.round(9.5 * s))}px "Galmuri11", sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3 * s;
+        ctx.strokeText(tLabel, bx, pby - 2 * s);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillText(tLabel, bx, pby - 2 * s);
+      } else {
+        ctx.fillStyle = 'rgba(255,253,244,0.92)';
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = Math.max(1.5, 1.8 * s);
+        ctx.beginPath(); ctx.roundRect(pbx, pby - 4 * s, pbw, 18 * s, 5 * s); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#475569';
+        ctx.font = `bold ${Math.max(8, Math.round(9 * s))}px "Galmuri11", sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(state.staff && state.staff.mechanic && state.staff.mechanic.auraWeeks > 0 ? '🔥 오라 발동중!' : '💤 대기중 · 개발/튜닝', bx, pby + 5 * s);
+      }
       ctx.restore();
 
-      // 4. Kairosoft Assistant NPC with "레이스까지 N주" Speech Bubble (Matches video frame_09 & frame_11!)
+      // 4. Kairosoft Assistant NPC (전미나) with REAL Scheduled Race Countdown!
       const [ax, ay] = imgPt(0.625, 0.455);
       drawPixelMechanic(ax, ay, s * 0.96, '#ef4444', '#facc15', t, 2.7, false);
-      const weeksLeft = Math.max(1, 5 - (state.week || 1));
+      const nr = state.nextRace || { courseId: 'seoul', weeksLeft: 4 };
+      const nrCourse = COURSES.find(c => c.id === nr.courseId) || COURSES[0];
+      const weeksLeft = Math.max(0, nr.weeksLeft ?? 4);
       ctx.save();
-      const abw = 88 * s, abh = 38 * s;
-      const abx = ax, aby = ay - 42 * s;
-      ctx.fillStyle = '#ffffff';
+      const abw = 104 * s, abh = 40 * s;
+      const abx = ax, aby = ay - 44 * s;
+      ctx.fillStyle = weeksLeft <= 1 ? '#fef08a' : '#ffffff';
       ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(1.8, 2.2 * s);
       ctx.beginPath(); ctx.roundRect(abx - abw / 2, aby - abh / 2, abw, abh, 6 * s); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#b91c1c';
-      ctx.font = `bold ${Math.max(8, Math.round(9.5 * s))}px "Galmuri11", sans-serif`;
+      ctx.font = `bold ${Math.max(8, Math.round(8.8 * s))}px "Galmuri11", sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('레이스까지', abx, aby - 8 * s);
+      ctx.fillText(`${nrCourse.flag} ${nrCourse.name.slice(0, 6)}`, abx, aby - 9 * s);
       ctx.fillStyle = '#0f172a';
-      ctx.font = `bold ${Math.max(10, Math.round(12 * s))}px "Galmuri11", sans-serif`;
-      ctx.fillText(`${weeksLeft} 주`, abx, aby + 8 * s);
+      ctx.font = `bold ${Math.max(9.5, Math.round(11.5 * s))}px "Galmuri11", sans-serif`;
+      ctx.fillText(weeksLeft === 0 ? '🏁 개최일!' : `레이스까지 ${weeksLeft}주`, abx, aby + 8 * s);
       ctx.restore();
 
       // 5. Subtle Floating R&D Lab Label above CRT Computers
@@ -3816,6 +3894,297 @@
 
     return { init };
   })();
+
+  // ==================== KAIROSOFT STORY DIALOGUE, PRE-RACE ENTRY & CALENDAR DIRECTOR ====================
+  function showKairoDialog(opts) {
+    calendarPaused = true;
+    const modal = document.getElementById('kairo-dialog-modal');
+    document.getElementById('kd-header').textContent = opts.header || '대화창';
+    document.getElementById('kd-speaker').textContent = opts.speaker || '전미나';
+    document.getElementById('kd-role').textContent = opts.role || '치프 어시스턴트';
+    document.getElementById('kd-avatar').textContent = opts.avatar || '👩';
+    document.getElementById('kd-text').innerHTML = opts.text || '';
+
+    const spotEl = document.getElementById('kd-spotlight');
+    if (opts.spotlight) {
+      spotEl.classList.remove('hidden');
+      document.getElementById('kd-spot-tag').textContent = opts.spotlight.tag || 'LevelUP!!';
+      document.getElementById('kd-spot-icon').textContent = opts.spotlight.icon || '🧑‍🔧';
+      document.getElementById('kd-spot-title').textContent = opts.spotlight.title || '';
+      document.getElementById('kd-spot-sub').textContent = opts.spotlight.sub || '';
+    } else {
+      spotEl.classList.add('hidden');
+    }
+
+    const statsEl = document.getElementById('kd-stats-row');
+    if (opts.statsHtml) {
+      statsEl.innerHTML = opts.statsHtml;
+      statsEl.classList.remove('hidden');
+    } else {
+      statsEl.classList.add('hidden');
+    }
+
+    const okBtn = document.getElementById('btn-kd-ok');
+    const secBtn = document.getElementById('btn-kd-secondary');
+    okBtn.textContent = opts.okText || '확인 ▶';
+    if (opts.secondaryText) {
+      secBtn.textContent = opts.secondaryText;
+      secBtn.classList.remove('hidden');
+      secBtn.onclick = () => {
+        sfx.click();
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+        calendarPaused = false;
+        if (opts.onSecondary) opts.onSecondary();
+      };
+    } else {
+      secBtn.classList.add('hidden');
+    }
+
+    okBtn.onclick = () => {
+      sfx.click();
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      calendarPaused = false;
+      if (opts.onOk) opts.onOk();
+    };
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function scheduleNextRace(preferredCourseId = null, weeks = 4) {
+    const wins = Object.values(state.trophies || {}).filter(r => r === 1).length;
+    const unlocked = COURSES.filter(c => wins >= c.unlockWins);
+    let target = preferredCourseId ? unlocked.find(c => c.id === preferredCourseId) : null;
+    if (!target) {
+      // Auto-pick the highest unlocked un-won course, or cycle to latest unlocked
+      target = unlocked.find(c => state.trophies[c.id] !== 1) || unlocked[unlocked.length - 1] || COURSES[0];
+    }
+    state.nextRace = { courseId: target.id, weeksLeft: weeks };
+    saveState();
+    updateHUD();
+  }
+
+  function showRaceEntryModal(course) {
+    calendarPaused = true;
+    const car = getActiveCar();
+    const st = calcCarStats(car, true);
+    const modal = document.getElementById('race-entry-modal');
+    document.getElementById('re-header').textContent = `${course.flag} ${course.name}에 출발`;
+    document.getElementById('re-spd').textContent = String(st.spd);
+    document.getElementById('re-acc').textContent = String(st.acc);
+    document.getElementById('re-crn').textContent = String(st.crn);
+    document.getElementById('re-stb').textContent = String(st.stb);
+    document.getElementById('re-surf').textContent = st.risk ? '△' : st.crn >= 75 ? '◎' : '○';
+    document.getElementById('re-car').textContent = car.name;
+    document.getElementById('re-driver').textContent = `${state.staff.driver.name} Lv.${state.staff.driver.lv}`;
+
+    document.getElementById('btn-re-go').onclick = () => {
+      const missing = validateCarReady(car);
+      if (missing.length) {
+        sfx.detach();
+        showToast(`⚠️ [${missing.join(', ')}] 미장착! 먼저 3D 조립실에서 장착하세요.`);
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+        calendarPaused = false;
+        navigateTo('studio');
+        return;
+      }
+      sfx.click();
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      scheduleNextRace(null, 4);
+      startRaceFlow(course);
+    };
+    document.getElementById('btn-re-skip').onclick = () => {
+      sfx.click();
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      scheduleNextRace(null, 4);
+      calendarPaused = false;
+      showToast('이번 대회를 기권하고 다음 시즌 대회를 준비합니다.');
+      render();
+    };
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function completeActiveTask() {
+    const task = state.activeTask;
+    if (!task) return;
+    state.activeTask = null;
+    if (task.type === 'research') {
+      if (!state.unlocked[task.cat].includes(task.partId)) {
+        state.unlocked[task.cat].push(task.partId);
+      }
+      const p = findPart(task.cat, task.partId);
+      const car = getActiveCar();
+      if (task.cat === 'tires') { car.frontTireId = task.partId; car.rearTireId = task.partId; }
+      else {
+        const slotMap = { bodies: 'bodyId', chassis: 'chassisId', motors: 'motorId', gears: 'gearId', batteries: 'batteryId', rollers: 'frontRollerId', aeros: 'rearRollerId' };
+        if (slotMap[task.cat]) car[slotMap[task.cat]] = task.partId;
+      }
+      studio3D.rebuildCar();
+      sfx.upgrade();
+      saveState(); render();
+      showKairoDialog({
+        header: '신규 파츠 개발 완료!',
+        speaker: state.staff.mechanic.name,
+        role: `치프 메카닉 Lv.${state.staff.mechanic.lv}`,
+        avatar: '🧑‍🔧',
+        spotlight: { tag: 'NEW PART!!', icon: task.cat === 'bodies' ? '🏎️' : '⚙️', title: p ? p.name : task.title, sub: '개발이 성공적으로 완료되어 머신에 장착되었습니다!' },
+        text: `"해냈습니다 감독님! <strong>${p ? p.name : task.title}</strong> 개발을 끝마쳤습니다. 지금 바로 베이 1에서 확인해 보세요!"`,
+        statsHtml: p ? `<span>속도 +${p.spd}</span><span>가속 +${p.acc}</span><span>커브 +${p.crn}</span><span>안정 +${p.stb}</span>` : ''
+      });
+    } else if (task.type === 'tune') {
+      const car = getActiveCar();
+      const tech = state.staff.mechanic.tech || 20;
+      const auraBonus = state.staff.mechanic.auraWeeks > 0 ? 3 : 0;
+      const dSpd = Math.round(3 + tech * 0.12 + auraBonus);
+      const dAcc = Math.round(3 + tech * 0.12 + auraBonus);
+      const dCrn = Math.round(2 + tech * 0.10 + auraBonus);
+      const dStb = Math.round(2 + tech * 0.08 + auraBonus);
+      car.tuneBonus = car.tuneBonus || { spd: 0, acc: 0, crn: 0, stb: 0 };
+      car.tuneBonus.spd += dSpd;
+      car.tuneBonus.acc += dAcc;
+      car.tuneBonus.crn += dCrn;
+      car.tuneBonus.stb += dStb;
+      sfx.upgrade();
+      saveState(); render();
+      showKairoDialog({
+        header: '머신 집중 튜닝 결과',
+        speaker: state.staff.mechanic.name,
+        role: `치프 메카닉 Lv.${state.staff.mechanic.lv}`,
+        avatar: '🧑‍🔧',
+        spotlight: { tag: 'TUNED UP!!', icon: '🔧', title: `${car.name} 튜닝 완료!`, sub: auraBonus ? '🔥 오라 효과로 대성공했습니다!' : '밸런스 조정이 완벽하게 끝났습니다.' },
+        text: `"<strong>${car.name}</strong>의 구동계와 에어로 세팅이 한 단계 진화했습니다! 다음 그랑프리가 기대되네요!"`,
+        statsHtml: `<span>속도 +${dSpd}</span><span>가속 +${dAcc}</span><span>커브 +${dCrn}</span><span>안정 +${dStb}</span>`
+      });
+    }
+  }
+
+  function triggerRandomEvent() {
+    const roll = Math.random();
+    if (roll < 0.28) {
+      state.staff.mechanic.auraWeeks = 4;
+      sfx.upgrade();
+      saveState(); updateHUD();
+      showKairoDialog({
+        header: '이벤트 발생!',
+        speaker: state.staff.mechanic.name,
+        role: '치프 메카닉',
+        avatar: '🔥',
+        spotlight: { tag: 'AURA ON!!', icon: '⚡', title: '메카닉 오라 발동!', sub: '4주간 개발 속도 UP · 전 스탯 +8 보너스!' },
+        text: `"몸에서 뜨거운 투지가 솟구칩니다!! 지금 튜닝이나 레이스를 나가면 최고의 결과가 나올 것 같습니다!"`
+      });
+    } else if (roll < 0.56) {
+      const bonusG = 280 + (state.facilities.sponsorBoard || 0) * 120;
+      const bonusRP = 14 + (state.facilities.windTunnel || 1) * 4;
+      state.gold += bonusG; state.rp += bonusRP;
+      sfx.research();
+      saveState(); updateHUD();
+      showKairoDialog({
+        header: '팬레터 도착!',
+        speaker: '전미나',
+        role: '치프 어시스턴트',
+        avatar: '💌',
+        text: `"감독님! 우리 토미카 연구소 팬클럽에서 응원 편지와 후원금을 보내왔습니다! (+<strong>${bonusG}G</strong>, +<strong>${bonusRP}RP</strong>)"`
+      });
+    } else if (roll < 0.82) {
+      const bonusRP = 20 + (state.facilities.dyno || 0) * 6;
+      state.rp += bonusRP;
+      sfx.research();
+      saveState(); updateHUD();
+      showKairoDialog({
+        header: '라이벌 팀 정찰 보고',
+        speaker: state.staff.driver.name,
+        role: `전속 레이서 Lv.${state.staff.driver.lv}`,
+        avatar: '🏎️',
+        text: `"서킷 연습 주행에서 라이벌 팀의 코너링 라인을 분석해 왔습니다! 연구 데이터 <strong>+${bonusRP} RP</strong>를 확보했습니다."`
+      });
+    } else {
+      const bonusG = 360 + (state.facilities.sponsorBoard || 0) * 150;
+      state.gold += bonusG;
+      sfx.snap();
+      saveState(); updateHUD();
+      showKairoDialog({
+        header: '스폰서 격려 방문',
+        speaker: '박대표',
+        role: '토미카 스폰서',
+        avatar: '🤝',
+        text: `"열심히 머신을 개발하는 모습이 인상적이군요! 다음 대회 우승을 기대하며 개발 지원금 <strong>+${bonusG}G</strong>를 전달합니다."`
+      });
+    }
+  }
+
+  function advanceWeek() {
+    const raceOpen = !document.getElementById('race-modal').classList.contains('hidden');
+    const dlgOpen = !document.getElementById('kairo-dialog-modal').classList.contains('hidden');
+    const entOpen = !document.getElementById('race-entry-modal').classList.contains('hidden');
+    if (calendarPaused || raceOpen || dlgOpen || entOpen) return;
+
+    // 1) Advance Calendar (1년 4월 1주 -> 2주...)
+    state.week = (state.week || 1) + 1;
+    if (state.week > 4) {
+      state.week = 1;
+      state.month = (state.month || 4) + 1;
+      if (state.month > 12) { state.month = 1; state.year = (state.year || 1) + 1; }
+    }
+    if (state.staff && state.staff.mechanic && state.staff.mechanic.auraWeeks > 0) {
+      state.staff.mechanic.auraWeeks--;
+    }
+
+    // 2) Weekly passive Lab RP & Sponsor Gold
+    const wkGold = 45 + (state.facilities.sponsorBoard || 0) * 45;
+    const wkRP = 4 + (state.facilities.windTunnel || 1) * 2;
+    state.gold += wkGold;
+    state.rp += wkRP;
+    const gCap = 300 + (state.facilities.sponsorBoard || 0) * 200;
+    const rCap = 30 + (state.facilities.windTunnel || 1) * 20;
+    if (state.pendingGold < gCap) state.pendingGold = Math.min(gCap, state.pendingGold + 25 + (state.facilities.sponsorBoard || 0) * 20);
+    if (state.pendingRP < rCap) state.pendingRP = Math.min(rCap, state.pendingRP + 3 + (state.facilities.windTunnel || 1));
+
+    // 3) Advance REAL Active Research / Tuning Task!
+    let taskFinished = false;
+    if (state.activeTask) {
+      const tech = (state.staff && state.staff.mechanic ? state.staff.mechanic.tech : 20);
+      const auraAdd = (state.staff && state.staff.mechanic && state.staff.mechanic.auraWeeks > 0) ? 18 : 0;
+      state.activeTask.progress = Math.min(100, (state.activeTask.progress || 0) + Math.round(28 + tech * 0.7 + auraAdd));
+      if (state.activeTask.progress >= 100) {
+        taskFinished = true;
+      }
+    }
+
+    // 4) Count down Scheduled Grand Prix!
+    if (!state.nextRace) scheduleNextRace(null, 4);
+    state.nextRace.weeksLeft = Math.max(0, (state.nextRace.weeksLeft ?? 4) - 1);
+
+    saveState();
+    updateHUD();
+    if (state.tab === 'mgmt' || state.tab === 'race' || state.tab === 'lab') render();
+
+    if (taskFinished) {
+      completeActiveTask();
+      return;
+    }
+
+    // 5) Automatic Race Day Trigger when weeksLeft reaches 0!
+    if (state.nextRace.weeksLeft <= 0) {
+      const course = COURSES.find(c => c.id === state.nextRace.courseId) || COURSES[0];
+      sfx.beep(true);
+      showKairoDialog({
+        header: '대화창',
+        speaker: '전미나',
+        role: '치프 어시스턴트',
+        avatar: '🏁',
+        text: `"<strong>${course.flag} ${course.name}</strong> 개최일이 되었습니다!<br>자, 피트에서 머신을 출격시킵시다!!"`,
+        okText: '출격 준비 ▶',
+        onOk: () => showRaceEntryModal(course)
+      });
+      return;
+    }
+
+    // 6) Occasional Kairosoft Random Garage Event (when in hub)
+    if (state.tab === 'hub' && Math.random() < 0.22) {
+      triggerRandomEvent();
+    }
+  }
 
   // ==================== UI RENDERING ====================
   function updateHUD() {
@@ -4369,7 +4738,7 @@
     }
   }
 
-  // 2) TOMICA R&D LAB (All 8 Part Categories Researchable!)
+  // 2) TOMICA R&D LAB (Real Timed Research & Garage Tuning Projects!)
   function renderLab(body) {
     const cats = [
       { id: 'bodies', label: '바디' },
@@ -4382,8 +4751,30 @@
       { id: 'aeros', label: '후방에어로' }
     ];
     const unlockedIds = state.unlocked[state.labCat] || [];
+    const busy = !!state.activeTask;
+    const canTune = !busy && state.gold >= 220 && state.rp >= 10;
 
     body.innerHTML = `
+      ${busy ? `
+        <div class="card-panel p-3 border-blue-600 bg-blue-50 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-black text-blue-700">🔧 차고에서 작업 진행 중: ${state.activeTask.title} (${state.activeTask.progress}%)</div>
+            <div class="stat-bg mt-1.5 !h-2.5"><div class="stat-fill bg-emerald-500" style="width:${state.activeTask.progress}%"></div></div>
+          </div>
+          <button id="btn-lab-watch" class="s-btn s-btn-amber px-3 py-1.5 text-xs shrink-0">🏠 차고 보기</button>
+        </div>
+      ` : `
+        <div class="card-panel p-3 border-emerald-600 bg-emerald-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-black text-emerald-800">⚡ 머신 집중 튜닝 (차고 베이 1 작업)</div>
+            <div class="text-[11px] text-slate-700 mt-0.5">메카닉 팀이 현재 머신(${getActiveCar().name})을 정밀 튜닝해 속도·가속·커브·안정을 영구 상승시킵니다.</div>
+          </div>
+          <button id="btn-start-tune" class="s-btn ${canTune ? 's-btn-emerald' : 's-btn-slate'} px-3.5 py-2 text-xs shrink-0" ${canTune ? '' : 'disabled'}>
+            🧬 10RP · 🪙 220G 튜닝 시작
+          </button>
+        </div>
+      `}
+
       <div class="flex flex-wrap gap-1.5">
         ${cats.map(c => `<button data-lab-cat="${c.id}" class="s-btn ${state.labCat === c.id ? 's-btn-cyan' : 's-btn-slate'} px-2.5 py-1 text-xs">${c.label}</button>`).join('')}
       </div>
@@ -4391,30 +4782,32 @@
       <div class="space-y-2">
         ${CATALOG[state.labCat].map(p => {
           const owned = unlockedIds.includes(p.id);
-          const canBuy = !owned && state.rp >= p.rp && state.gold >= p.gold;
+          const researching = state.activeTask && state.activeTask.type === 'research' && state.activeTask.partId === p.id;
+          const canBuy = !owned && !busy && state.rp >= p.rp && state.gold >= p.gold;
           return `
-            <div class="card-panel p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${owned ? 'border-emerald-700/70 bg-emerald-950/20' : ''}">
+            <div class="card-panel p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${owned ? 'border-emerald-600 bg-emerald-50/70' : ''}">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold text-sm text-white">${p.name}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-amber-300">${p.tag}</span>
-                  ${owned ? '<span class="text-[10px] text-emerald-400 font-bold">✓ 개발 완료</span>' : ''}
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm text-slate-900">${p.name}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">${p.tag}</span>
+                  ${owned ? '<span class="text-[10px] text-emerald-700 font-bold">✓ 개발 완료</span>' : ''}
+                  ${researching ? `<span class="text-[10px] text-blue-700 font-bold">🔧 개발중 ${state.activeTask.progress}%</span>` : ''}
                 </div>
-                <p class="text-xs text-slate-400 mt-0.5">${p.desc}</p>
-                <div class="flex flex-wrap gap-2 mt-1.5 text-[11px] font-tech">
-                  <span class="text-red-400">속도 ${p.spd >= 0 ? '+' : ''}${p.spd}</span>
-                  <span class="text-amber-400">가속 ${p.acc >= 0 ? '+' : ''}${p.acc}</span>
-                  <span class="text-cyan-400">코너 ${p.crn >= 0 ? '+' : ''}${p.crn}</span>
-                  <span class="text-emerald-400">안정 ${p.stb >= 0 ? '+' : ''}${p.stb}</span>
-                  <span class="text-violet-400">배터리 ${p.bat >= 0 ? '+' : ''}${p.bat}</span>
-                  <span class="text-slate-300">${p.wgt}g</span>
+                <p class="text-xs text-slate-600 mt-0.5">${p.desc}</p>
+                <div class="flex flex-wrap gap-2 mt-1.5 text-[11px] font-tech font-bold">
+                  <span class="text-red-600">속도 ${p.spd >= 0 ? '+' : ''}${p.spd}</span>
+                  <span class="text-amber-600">가속 ${p.acc >= 0 ? '+' : ''}${p.acc}</span>
+                  <span class="text-sky-700">코너 ${p.crn >= 0 ? '+' : ''}${p.crn}</span>
+                  <span class="text-emerald-700">안정 ${p.stb >= 0 ? '+' : ''}${p.stb}</span>
+                  <span class="text-violet-700">배터리 ${p.bat >= 0 ? '+' : ''}${p.bat}</span>
+                  <span class="text-slate-600">${p.wgt}g</span>
                 </div>
               </div>
               <div class="shrink-0">
                 ${owned
                   ? `<button data-equip-from-lab="${p.id}" class="s-btn s-btn-slate px-3 py-1.5 text-xs w-full sm:w-auto">바로 장착</button>`
                   : `<button data-research-id="${p.id}" class="s-btn ${canBuy ? 's-btn-amber' : 's-btn-slate'} px-3 py-2 text-xs w-full sm:w-auto" ${canBuy ? '' : 'disabled'}>
-                      🧬 ${p.rp}RP · 🪙 ${p.gold}G 개발
+                      ${researching ? `🔧 ${state.activeTask.progress}%` : busy ? '작업 중...' : `🧬 ${p.rp}RP · 🪙 ${p.gold}G 개발`}
                     </button>`}
               </div>
             </div>
@@ -4432,17 +4825,29 @@
       return k;
     };
 
+    const watchBtn = document.getElementById('btn-lab-watch');
+    if (watchBtn) watchBtn.onclick = () => navigateTo('hub');
+
+    const tuneBtn = document.getElementById('btn-start-tune');
+    if (tuneBtn) tuneBtn.onclick = () => {
+      if (state.activeTask || state.gold < 220 || state.rp < 10) return;
+      state.gold -= 220; state.rp -= 10;
+      state.activeTask = { type: 'tune', title: '머신 집중 튜닝', progress: 8, target: 100 };
+      sfx.snap();
+      showToast('🔧 차고에서 메카닉 팀이 머신 집중 튜닝을 시작했습니다!');
+      saveState(); navigateTo('hub');
+    };
+
     body.querySelectorAll('[data-lab-cat]').forEach(b => b.onclick = () => { state.labCat = b.dataset.labCat; sfx.click(); render(); });
     body.querySelectorAll('[data-research-id]').forEach(b => b.onclick = () => {
+      if (state.activeTask) return;
       const p = findPart(state.labCat, b.dataset.researchId);
-      if (state.rp < p.rp || state.gold < p.gold) return;
+      if (!p || state.rp < p.rp || state.gold < p.gold) return;
       state.rp -= p.rp; state.gold -= p.gold;
-      state.unlocked[state.labCat].push(p.id);
-      const sk = equipToCar(state.labCat, p.id);
-      sfx.research();
-      studio3D.rebuildCar(sk);
-      showToast(`🔬 [${p.name}] 개발 및 즉시 장착 완료!`);
-      saveState(); render();
+      state.activeTask = { type: 'research', title: p.name, cat: state.labCat, partId: p.id, progress: 8, target: 100 };
+      sfx.snap();
+      showToast(`🔬 [${p.name}] 개발 착수! 차고에서 진행률을 확인하세요.`);
+      saveState(); navigateTo('hub');
     });
     body.querySelectorAll('[data-equip-from-lab]').forEach(b => b.onclick = () => {
       const sk = equipToCar(state.labCat, b.dataset.equipFromLab);
@@ -4527,49 +4932,138 @@
     saveState(); render();
   }
 
-  // 4) WORLD MINI-CAR TOURNAMENT HUB
+  // 4) WORLD MINI-CAR TOURNAMENT SCHEDULE & ENTRY HUB
   function renderRaceHub(body) {
     const wins = Object.values(state.trophies).filter(r => r === 1).length;
     const activeCar = getActiveCar();
     const missing = validateCarReady(activeCar);
+    const nr = state.nextRace || { courseId: 'seoul', weeksLeft: 4 };
+    const nextCourse = COURSES.find(c => c.id === nr.courseId) || COURSES[0];
+
     body.innerHTML = `
-      ${missing.length ? `<div class="card-panel p-2.5 border-red-500 bg-red-950/40 text-xs text-red-200 font-bold">⚠️ 현재 머신에 [${missing.join(', ')}]이(가) 분리되어 있습니다. 3D 조립 탭에서 장착 후 출전하세요.</div>` : ''}
+      ${missing.length ? `<div class="card-panel p-2.5 border-red-500 bg-red-50 text-xs text-red-700 font-bold">⚠️ 현재 머신에 [${missing.join(', ')}]이(가) 분리되어 있습니다. 3D 조립 탭에서 장착 후 출전하세요.</div>` : ''}
+
+      <!-- Scheduled Automatic Race Countdown Banner -->
+      <div class="card-panel p-3.5 border-blue-700 bg-gradient-to-r from-sky-50 to-amber-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-black text-blue-700">📅 예정된 자동 개최 그랑프리</div>
+          <div class="text-base font-black text-slate-900 mt-0.5">${nextCourse.flag} ${nextCourse.name} <span class="text-red-600">(${nr.weeksLeft <= 0 ? '개최일!' : `${nr.weeksLeft}주 후 자동 개최`})</span></div>
+          <div class="text-xs text-slate-600 mt-0.5">차고에서 시간이 흐르면 개최 주에 자동으로 대회가 열립니다. 준비가 끝났다면 개최일까지 빠르게 진행할 수 있습니다.</div>
+        </div>
+        <button id="btn-fast-forward-race" class="s-btn s-btn-amber px-4 py-2 text-xs sm:text-sm shrink-0">
+          ⏩ 개최일까지 진행
+        </button>
+      </div>
+
       <div class="space-y-2.5">
         ${COURSES.map(c => {
           const best = state.trophies[c.id];
           const locked = wins < c.unlockWins;
+          const isScheduled = nr.courseId === c.id;
           return `
-            <div class="card-panel p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${locked ? 'opacity-55' : ''}">
+            <div class="card-panel p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${locked ? 'opacity-55' : isScheduled ? 'border-amber-500 bg-amber-50/70' : ''}">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-xl">${c.flag}</span>
-                  <span class="font-bold text-sm sm:text-base text-white">${c.name}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-cyan-300 font-tech">${c.tier}</span>
-                  ${best === 1 ? '<span class="text-xs text-amber-400 font-bold">🏆 우승</span>' : best ? `<span class="text-xs text-slate-300">최고 ${best}위</span>` : ''}
+                  <span class="font-bold text-sm sm:text-base text-slate-900">${c.name}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-tech">${c.tier}</span>
+                  ${isScheduled ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-600 text-white font-bold">📅 엔트리 예약됨</span>' : ''}
+                  ${best === 1 ? '<span class="text-xs text-amber-600 font-bold">🏆 우승</span>' : best ? `<span class="text-xs text-slate-600 font-bold">최고 ${best}위</span>` : ''}
                 </div>
-                <div class="text-xs text-slate-400 mt-0.5">${c.reqText} · 상금 🪙${c.rewardGold}G / 🧬${c.rewardRP}RP</div>
+                <div class="text-xs text-slate-600 mt-0.5">${c.reqText} · 상금 🪙${c.rewardGold}G / 🧬${c.rewardRP}RP</div>
               </div>
-              <button data-start-course="${c.id}" class="s-btn ${locked || missing.length ? 's-btn-slate' : 's-btn-red'} px-4 py-2 text-xs sm:text-sm shrink-0" ${locked || missing.length ? 'disabled' : ''}>
-                ${locked ? `🔒 ${c.unlockWins}승 해금` : '🏁 대회 출전'}
+              <button data-reserve-course="${c.id}" class="s-btn ${locked ? 's-btn-slate' : isScheduled ? 's-btn-emerald' : 's-btn-cyan'} px-4 py-2 text-xs sm:text-sm shrink-0" ${locked || isScheduled ? 'disabled' : ''}>
+                ${locked ? `🔒 ${c.unlockWins}승 해금` : isScheduled ? '✓ 예약 완료' : '📅 다음 대회 예약'}
               </button>
             </div>
           `;
         }).join('')}
       </div>
     `;
-    body.querySelectorAll('[data-start-course]').forEach(b => b.onclick = () => {
-      const course = COURSES.find(x => x.id === b.dataset.startCourse);
-      if (course) { sfx.click(); startRaceFlow(course); }
+
+    document.getElementById('btn-fast-forward-race').onclick = () => {
+      sfx.click();
+      // Advance calendar weeks directly to Race Day!
+      const course = COURSES.find(x => x.id === (state.nextRace && state.nextRace.courseId)) || COURSES[0];
+      state.nextRace = { courseId: course.id, weeksLeft: 0 };
+      saveState(); updateHUD();
+      navigateTo('hub');
+      showKairoDialog({
+        header: '대화창',
+        speaker: '전미나',
+        role: '치프 어시스턴트',
+        avatar: '🏁',
+        text: `"<strong>${course.flag} ${course.name}</strong> 개최일이 되었습니다!<br>자, 피트에서 머신을 출격시킵시다!!"`,
+        okText: '출격 준비 ▶',
+        onOk: () => showRaceEntryModal(course)
+      });
+    };
+
+    body.querySelectorAll('[data-reserve-course]').forEach(b => b.onclick = () => {
+      const course = COURSES.find(x => x.id === b.dataset.reserveCourse);
+      if (course) {
+        sfx.snap();
+        state.nextRace = { courseId: course.id, weeksLeft: Math.max(1, (state.nextRace && state.nextRace.weeksLeft) || 3) };
+        showToast(`📅 [${course.name}] 엔트리 예약 완료! ${state.nextRace.weeksLeft}주 후 자동 개최됩니다.`);
+        saveState(); render();
+      }
     });
   }
 
-  // 5) LAB FACILITIES & SPONSORS
+  // 5) TEAM HQ, STAFF TRAINING (DRIVER & MECHANIC) & LAB FACILITIES
   function renderMgmt(body) {
+    const drv = state.staff.driver;
+    const mech = state.staff.mechanic;
+    const drvCost = 240 + (drv.lv - 1) * 180;
+    const mechCost = 260 + (mech.lv - 1) * 190;
+
     body.innerHTML = `
-      <div class="card-panel p-3 flex items-center justify-between gap-2 border-amber-600/60 bg-amber-950/20">
+      <!-- Staff Training Section (Driver & Mechanic — matches video training & LevelUP!) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="card-panel p-3 border-red-400 bg-red-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl bg-white border-2 border-slate-900 rounded-lg w-9 h-9 flex items-center justify-center">🏎️</span>
+              <div>
+                <div class="font-black text-sm text-slate-900">${drv.name} <span class="text-xs text-red-600">Lv.${drv.lv}</span></div>
+                <div class="text-[10px] text-slate-600 font-bold">전속 레이서 · 레이스 능력 보너스</div>
+              </div>
+            </div>
+            <button id="btn-train-driver" class="s-btn ${state.gold >= drvCost ? 's-btn-red' : 's-btn-slate'} px-3 py-1.5 text-xs" ${state.gold >= drvCost ? '' : 'disabled'}>
+              훈련 🪙${drvCost}G
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold bg-white border border-slate-300 rounded p-1.5">
+            <div>액셀 <span class="text-red-600">${drv.accel}</span></div>
+            <div>변속 <span class="text-amber-600">${drv.shift}</span></div>
+            <div>스티어 <span class="text-sky-600">${drv.steer}</span></div>
+          </div>
+        </div>
+
+        <div class="card-panel p-3 border-blue-400 bg-blue-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl bg-white border-2 border-slate-900 rounded-lg w-9 h-9 flex items-center justify-center">🧑‍🔧</span>
+              <div>
+                <div class="font-black text-sm text-slate-900">${mech.name} <span class="text-xs text-blue-600">Lv.${mech.lv}</span></div>
+                <div class="text-[10px] text-slate-600 font-bold">치프 메카닉 · 개발속도·튜닝 효율</div>
+              </div>
+            </div>
+            <button id="btn-train-mech" class="s-btn ${state.gold >= mechCost ? 's-btn-cyan' : 's-btn-slate'} px-3 py-1.5 text-xs" ${state.gold >= mechCost ? '' : 'disabled'}>
+              교육 🪙${mechCost}G
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-center text-[11px] font-bold bg-white border border-slate-300 rounded p-1.5">
+            <div>기술력 <span class="text-blue-700">${mech.tech}</span></div>
+            <div>분석력 <span class="text-emerald-700">${mech.analysis}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel p-3 flex items-center justify-between gap-2 border-amber-500 bg-amber-50">
         <div>
-          <div class="text-xs font-bold text-amber-300">💼 연구소 스폰서 지원금 & 자동 연구 데이터</div>
-          <div class="text-xs text-slate-300 mt-0.5">대기 중: <strong class="text-amber-300">🪙 ${state.pendingGold} G</strong> · <strong class="text-cyan-300">🧬 ${state.pendingRP} RP</strong></div>
+          <div class="text-xs font-bold text-amber-800">💼 연구소 스폰서 지원금 & 누적 연구 데이터</div>
+          <div class="text-xs text-slate-700 mt-0.5">대기 중: <strong class="text-amber-700">🪙 ${state.pendingGold} G</strong> · <strong class="text-sky-700">🧬 ${state.pendingRP} RP</strong></div>
         </div>
         <button id="btn-claim-passive" class="s-btn s-btn-amber px-3 py-1.5 text-xs shrink-0" ${(state.pendingGold + state.pendingRP) <= 0 ? 'disabled' : ''}>수령하기</button>
       </div>
@@ -4584,10 +5078,10 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="text-lg">${f.icon}</span>
-                  <span class="font-bold text-sm text-white">${f.name}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-tech">Lv.${lv}/${f.maxLv}</span>
+                  <span class="font-bold text-sm text-slate-900">${f.name}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-tech">Lv.${lv}/${f.maxLv}</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-0.5">${f.desc}</p>
+                <p class="text-xs text-slate-600 mt-0.5">${f.desc}</p>
               </div>
               <button data-up-fac="${f.id}" class="s-btn ${!maxed && state.gold >= cost ? 's-btn-cyan' : 's-btn-slate'} px-3 py-1.5 text-xs shrink-0" ${maxed || state.gold < cost ? 'disabled' : ''}>
                 ${maxed ? 'MAX' : `🪙 ${cost}G`}
@@ -4597,6 +5091,43 @@
         }).join('')}
       </div>
     `;
+
+    document.getElementById('btn-train-driver').onclick = () => {
+      if (state.gold < drvCost) return;
+      state.gold -= drvCost;
+      drv.lv += 1;
+      drv.accel += 6; drv.shift += 5; drv.steer += 6;
+      sfx.upgrade();
+      saveState(); render();
+      showKairoDialog({
+        header: '훈련 완료 · 레벨업',
+        speaker: drv.name,
+        role: `전속 레이서 Lv.${drv.lv}`,
+        avatar: '🏎️',
+        spotlight: { tag: 'LevelUP!!', icon: '🏆', title: `레벨이 올라 Lv.${drv.lv}!!`, sub: '체력단련과 코너링 특훈을 완벽히 소화했습니다!' },
+        text: `"핸들링 감각이 한결 날카로워졌습니다! 다음 서킷에서는 꼭 1위를 노려보겠습니다!"`,
+        statsHtml: `<span>액셀 +6 (${drv.accel})</span><span>변속 +5 (${drv.shift})</span><span>스티어 +6 (${drv.steer})</span>`
+      });
+    };
+
+    document.getElementById('btn-train-mech').onclick = () => {
+      if (state.gold < mechCost) return;
+      state.gold -= mechCost;
+      mech.lv += 1;
+      mech.tech += 7; mech.analysis += 6;
+      sfx.upgrade();
+      saveState(); render();
+      showKairoDialog({
+        header: '기술 교육 · 레벨업',
+        speaker: mech.name,
+        role: `치프 메카닉 Lv.${mech.lv}`,
+        avatar: '🧑‍🔧',
+        spotlight: { tag: 'LevelUP!!', icon: '🔧', title: `레벨이 올라 Lv.${mech.lv}!!`, sub: '개발 속도와 머신 튜닝 효율이 크게 향상되었습니다!' },
+        text: `"새로운 공학 설계 기법을 익혔습니다! 이제 파츠 개발과 튜닝을 훨씬 빠르고 정교하게 해낼 수 있습니다."`,
+        statsHtml: `<span>기술력 +7 (${mech.tech})</span><span>분석력 +6 (${mech.analysis})</span>`
+      });
+    };
+
     document.getElementById('btn-claim-passive').onclick = () => {
       state.gold += state.pendingGold; state.rp += state.pendingRP;
       showToast(`💼 지원금 +${state.pendingGold}G / +${state.pendingRP}RP 수령!`);
@@ -5342,7 +5873,21 @@
     sfx.click();
     document.getElementById('race-modal').classList.add('hidden');
     document.getElementById('race-modal').classList.remove('flex');
+    calendarPaused = false;
+    scheduleNextRace(null, 4);
     render();
+    if (lastRaceCourse && state.trophies[lastRaceCourse.id] === 1 && !state.eventsDone['win_' + lastRaceCourse.id]) {
+      state.eventsDone['win_' + lastRaceCourse.id] = true;
+      state.gold += 350;
+      saveState(); updateHUD();
+      showKairoDialog({
+        header: '스폰서 축하 방문!',
+        speaker: '박대표',
+        role: '토미카 공식 스폰서',
+        avatar: '🏆',
+        text: `"<strong>${lastRaceCourse.name}</strong> 첫 우승을 진심으로 축하합니다! 차기 시즌 개발을 위해 우승 축하금 <strong>+350G</strong>를 드립니다!"`
+      });
+    }
   };
   document.getElementById('btn-res-again').onclick = () => { sfx.click(); if (lastRaceCourse) startRaceFlow(lastRaceCourse); };
   document.getElementById('btn-rename-cancel').onclick = () => {
@@ -5369,25 +5914,7 @@
 
   function startPassiveLoop() {
     if (passiveTimer) clearInterval(passiveTimer);
-    passiveTimer = setInterval(() => {
-      // Advance Kairosoft Grand Prix Story Calendar (1년 4월 1주 -> 2주...)
-      state.week = (state.week || 1) + 1;
-      if (state.week > 4) {
-        state.week = 1;
-        state.month = (state.month || 4) + 1;
-        if (state.month > 12) {
-          state.month = 1;
-          state.year = (state.year || 1) + 1;
-        }
-      }
-      const gCap = 300 + (state.facilities.sponsorBoard || 0) * 200;
-      const rCap = 30 + (state.facilities.windTunnel || 1) * 20;
-      if (state.pendingGold < gCap) state.pendingGold = Math.min(gCap, state.pendingGold + 18 + (state.facilities.sponsorBoard || 0) * 14);
-      if (state.pendingRP < rCap) state.pendingRP = Math.min(rCap, state.pendingRP + 2 + (state.facilities.windTunnel || 1));
-      saveState();
-      updateHUD();
-      if (state.tab === 'mgmt') render();
-    }, 6000);
+    passiveTimer = setInterval(advanceWeek, 4000);
   }
 
   window.addEventListener('load', () => {
@@ -5395,6 +5922,22 @@
     studio3D.init();
     render();
     startPassiveLoop();
+
+    // Opening Kairosoft Story Introduction on first launch!
+    if (!state.seenIntro) {
+      state.seenIntro = true;
+      saveState();
+      setTimeout(() => {
+        showKairoDialog({
+          header: 'TOMICA LAB GP 개업!',
+          speaker: '전미나',
+          role: '치프 어시스턴트',
+          avatar: '👩',
+          text: `"안녕하세요 감독님! 드디어 우리만의 토미카 레이싱 팀이 문을 열었습니다.<br>자금 <strong>1,800G</strong>와 입문 머신 <strong>TOMICA PROTO-01</strong>으로 시작합니다!<br><span class='text-blue-700'>4주 뒤 '서울 미니 서킷'</span>이 자동 개최되니, 그 전에 연구소에서 파츠를 개발하고 머신을 튜닝해 보세요!"`,
+          okText: '좋아, 시작하자! ▶'
+        });
+      }, 450);
+    }
   });
 })();
 </script>
