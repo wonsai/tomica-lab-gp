@@ -701,6 +701,7 @@
   // ==================== ENGINEERING PARTS CATALOG (4WD CONSTRUCT 9-SLOT SYSTEM) ====================
   const CATALOG = {
     bodies: [
+      { id: 'sealion_7', name: 'BYD 씨라이언 7 (SEALION 7)', tag: '신규3D', rp: 0, gold: 0, spd: 40, acc: 42, crn: 36, stb: 38, bat: 36, wgt: 34, drag: 12, dur: 96, desc: '오션-X 전면 페이시아·더블 U LED 헤드라이트·파노라마 글라스 루프·트윈 리어 스포일러·수적형 풀와이드 테일램프·10스포크 투톤 휠 정밀 3D 재현!' },
       { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '55주년3D', rp: 0, gold: 0, spd: 34, acc: 36, crn: 36, stb: 40, bat: 28, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 헤드라이트·실버 리어게이트 정밀 3D 재현.' },
       { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 0, gold: 0, spd: 36, acc: 34, crn: 30, stb: 38, bat: 30, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·전면 라이트바·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
       { id: 'gt_coupe', name: 'GT 쿠페 바디', tag: '밸런스', rp: 0, gold: 0, spd: 26, acc: 20, crn: 24, stb: 22, bat: 10, wgt: 32, drag: 18, dur: 82, desc: '낮은 무게중심의 표준 다이캐스트 쿠페 바디.' },
@@ -928,7 +929,7 @@
     gold: 99999999,
     rp: 99999,
     unlocked: {
-      bodies: ['delica_mini_55', 'cybertruck', 'gt_coupe', 'rally_hatch'],
+      bodies: ['sealion_7', 'delica_mini_55', 'cybertruck', 'gt_coupe', 'rally_hatch'],
       chassis: ['std_abs'],
       motors: ['stock_m'],
       gears: ['bal_40'],
@@ -944,6 +945,16 @@
       {
         ...makeStarterCar(),
         uid: 'car_2',
+        name: 'BYD SEALION 7',
+        bodyId: 'sealion_7',
+        primaryColor: '#f8fafc',
+        accentColor: '#111827',
+        rimColor: '#cbd5e1',
+        finish: 'pearl'
+      },
+      {
+        ...makeStarterCar(),
+        uid: 'car_3',
         name: 'DELICA MINI 55TH',
         bodyId: 'delica_mini_55',
         primaryColor: '#dc2626',
@@ -980,6 +991,7 @@
           mergedUnlocked.bodies = mergedUnlocked.bodies.filter(id => id !== 'volvo_c40');
           if (!mergedUnlocked.bodies.includes('cybertruck')) mergedUnlocked.bodies = ['cybertruck', ...mergedUnlocked.bodies];
           if (!mergedUnlocked.bodies.includes('delica_mini_55')) mergedUnlocked.bodies = ['delica_mini_55', ...mergedUnlocked.bodies];
+          if (!mergedUnlocked.bodies.includes('sealion_7')) mergedUnlocked.bodies = ['sealion_7', ...mergedUnlocked.bodies];
         }
         return {
           ...def, ...p,
@@ -2043,6 +2055,339 @@
     });
   }
 
+  // ==================== PRECISION 3D BYD SEALION 7 (OCEAN-X COUPE-SUV) ====================
+  const SEALION7_TEX_CACHE = {};
+  function getSealion7Tex(key, bodyHex) {
+    const ck = `${key}_${bodyHex}`;
+    if (SEALION7_TEX_CACHE[ck]) return SEALION7_TEX_CACHE[ck];
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 256;
+    const ctx = c.getContext('2d');
+
+    if (key === 'front') {
+      // Body-colored sculpted Ocean-X nose
+      ctx.fillStyle = bodyHex;
+      ctx.fillRect(0, 0, 512, 256);
+
+      // Subtle hood shutline
+      ctx.strokeStyle = 'rgba(15,23,42,0.18)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(48, 36); ctx.quadraticCurveTo(256, 46, 464, 36); ctx.stroke();
+
+      // Center BYD chrome emblem
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 26px "Orbitron", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('BYD', 256, 66);
+
+      // Sharp Swept-Back Floating Double-U LED Headlights (Left & Right)
+      [1, -1].forEach(dir => {
+        ctx.save();
+        if (dir === -1) { ctx.translate(512, 0); ctx.scale(-1, 1); }
+        // Dark smoked headlight housing
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(22, 54);
+        ctx.lineTo(156, 72);
+        ctx.lineTo(166, 86);
+        ctx.lineTo(42, 92);
+        ctx.closePath();
+        ctx.fill();
+        // Upper white LED blade + projector dots
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(32, 68); ctx.lineTo(148, 79); ctx.stroke();
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(58, 66, 22, 11);
+        ctx.fillRect(92, 69, 24, 11);
+        // Signature lower floating U-shaped DRL hook
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(24, 78);
+        ctx.lineTo(144, 88);
+        ctx.quadraticCurveTo(154, 96, 134, 102);
+        ctx.lineTo(68, 102);
+        ctx.stroke();
+
+        // Ocean-X Triangular Black Side Air Curtain Intake
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.moveTo(16, 112);
+        ctx.lineTo(94, 166);
+        ctx.lineTo(36, 206);
+        ctx.lineTo(12, 184);
+        ctx.closePath();
+        ctx.fill();
+        // Diagonal body-colored fang blade cutting across intake
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(28, 152); ctx.lineTo(78, 170); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Lower Trapezoidal Black Grille Air Dam
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(116, 174);
+      ctx.lineTo(396, 174);
+      ctx.lineTo(446, 232);
+      ctx.lineTo(66, 232);
+      ctx.closePath();
+      ctx.fill();
+      // Horizontal grille slats + center ADAS radar square
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      [190, 204, 218].forEach(y => {
+        ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(416, y); ctx.stroke();
+      });
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(236, 188, 40, 34);
+      // Silver front splitter accent lip
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(88, 230, 336, 14);
+
+      // Front Black License Plate: BYD SEALION 7
+      ctx.fillStyle = '#090d16';
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.fillRect(194, 126, 124, 34); ctx.strokeRect(194, 126, 124, 34);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 12px "Orbitron", sans-serif';
+      ctx.fillText('BYD SEALION 7', 256, 144);
+    } else if (key === 'rear') {
+      // Body-colored rear tailgate
+      ctx.fillStyle = bodyHex;
+      ctx.fillRect(0, 0, 512, 256);
+
+      // Signature Full-Width Smoked Ocean Water-Drop LED Taillight Bar
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(10, 22);
+      ctx.lineTo(502, 22);
+      ctx.lineTo(506, 56);
+      ctx.lineTo(416, 70);
+      ctx.lineTo(340, 52);
+      ctx.lineTo(172, 52);
+      ctx.lineTo(96, 70);
+      ctx.lineTo(6, 56);
+      ctx.closePath();
+      ctx.fill();
+
+      // Continuous glowing ruby-red LED strip
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(18, 35, 476, 6);
+      // Water-drop LED matrix dots on outer left & right clusters
+      ctx.fillStyle = '#f87171';
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath(); ctx.ellipse(36 + i * 16, 51, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(476 - i * 16, 51, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Center BYD emblem & SEALION 7 / EV badges
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 24px "Orbitron", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('BYD', 256, 86);
+      ctx.font = 'bold 13px "Orbitron", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('SEALION 7', 436, 128);
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 11px "Orbitron", sans-serif';
+      ctx.fillText('EV', 76, 128);
+
+      // Tailgate contour line
+      ctx.strokeStyle = 'rgba(15,23,42,0.22)'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(64, 152); ctx.quadraticCurveTo(256, 166, 448, 152);
+      ctx.stroke();
+
+      // Matte-black lower rear bumper & trapezoidal diffuser
+      ctx.fillStyle = '#1e2430';
+      ctx.beginPath();
+      ctx.moveTo(0, 214);
+      ctx.lineTo(92, 174);
+      ctx.lineTo(420, 174);
+      ctx.lineTo(512, 214);
+      ctx.lineTo(512, 256);
+      ctx.lineTo(0, 256);
+      ctx.closePath();
+      ctx.fill();
+
+      // Side red reflectors & black corner vents
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(14, 170, 56, 8);
+      ctx.fillRect(442, 170, 56, 8);
+
+      // Korean EV Sky-Blue License Plate (48두 8721 style -> EV 0707)
+      ctx.fillStyle = '#38bdf8';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.fillRect(192, 184, 128, 38); ctx.strokeRect(192, 184, 128, 38);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 18px "Galmuri11", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('48두 8721', 256, 205);
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.needsUpdate = true;
+    SEALION7_TEX_CACHE[ck] = tex;
+    return tex;
+  }
+
+  function buildSealion7Body(bodyGroup, fin, nc) {
+    // Respect user paint; default Sealion 7 signature Pearl White (#f8fafc) if left on Cybertruck silver
+    const rawHex = (nc.primaryColor || '#f8fafc').toLowerCase();
+    const paintHex = rawHex === '#cbd5e1' ? '#f8fafc' : (nc.primaryColor || '#f8fafc');
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: paintHex,
+      metalness: Math.min(0.68, fin.metal + 0.08),
+      roughness: Math.max(0.12, fin.rough)
+    });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x090f1d, metalness: 0.94, roughness: 0.06 });
+    const glossBlackMat = new THREE.MeshStandardMaterial({ color: 0x0c1018, metalness: 0.55, roughness: 0.18 });
+    const matteBlackMat = new THREE.MeshStandardMaterial({ color: 0x1c212b, metalness: 0.16, roughness: 0.72 });
+    const silverTrimMat = new THREE.MeshStandardMaterial({ color: 0xdbe4ef, metalness: 0.85, roughness: 0.22 });
+    const redLedMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.5 });
+
+    // 1) Sleek Fastback Coupe-SUV Main Sculpted Body Shell (ExtrudeGeometry matching side profile!)
+    const sideShape = new THREE.Shape();
+    sideShape.moveTo(-1.66, 0.44);
+    sideShape.lineTo(1.56, 0.44);
+    // Low aggressive Ocean-X nose & curved hood
+    sideShape.quadraticCurveTo(1.74, 0.52, 1.72, 0.74);
+    sideShape.quadraticCurveTo(1.68, 0.92, 1.44, 0.97);
+    sideShape.lineTo(0.82, 1.03);
+    // Clean straight-sloped coupe windshield -> sleek roof -> fastback rear hatch (matches glass slabs 100% flush!)
+    sideShape.lineTo(0.14, 1.41);
+    sideShape.lineTo(-0.84, 1.39);
+    sideShape.lineTo(-1.50, 1.07);
+    // High sporty rear haunch & vertical tailgate down to diffuser
+    sideShape.quadraticCurveTo(-1.70, 1.02, -1.72, 0.76);
+    sideShape.quadraticCurveTo(-1.72, 0.50, -1.66, 0.44);
+
+    const bodyGeo = new THREE.ExtrudeGeometry(sideShape, {
+      depth: 1.34,
+      bevelEnabled: true,
+      bevelThickness: 0.11,
+      bevelSize: 0.075,
+      bevelSegments: 5,
+      curveSegments: 24
+    });
+    bodyGeo.translate(0, 0, -0.67);
+    bodyGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+    // 2) Panoramic Black Glass Roof (flush on top of beveled roofline at y = 1.40 + 0.075)
+    const roofGlass = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.026, 1.08), glassMat);
+    roofGlass.position.set(-0.35, 1.482, 0);
+    roofGlass.rotation.z = 0.02;
+    bodyGroup.add(roofGlass);
+
+    // 3) Sweeping Front Windshield & Fastback Rear Window (exact normal offset +0.088 for bevelSize=0.075!)
+    const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.026, 1.18), glassMat);
+    frontGlass.position.set(0.525, 1.305, 0);
+    frontGlass.rotation.z = -0.51;
+    bodyGroup.add(frontGlass);
+
+    const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.026, 1.14), glassMat);
+    rearGlass.position.set(-1.21, 1.315, 0);
+    rearGlass.rotation.z = 0.452;
+    bodyGroup.add(rearGlass);
+
+    // 4) Coupe Side Greenhouse Windows + Black B-Pillar & Floating Black D-Pillar Trim
+    const winShape = new THREE.Shape();
+    winShape.moveTo(-1.18, 1.05);
+    winShape.lineTo(0.56, 1.03);
+    winShape.quadraticCurveTo(0.28, 1.32, 0.02, 1.36);
+    winShape.quadraticCurveTo(-0.46, 1.36, -0.92, 1.21);
+    winShape.closePath();
+    const winGeo = new THREE.ShapeGeometry(winShape);
+    [0.785, -0.785].forEach(z => {
+      const sw = new THREE.Mesh(winGeo, glassMat);
+      sw.position.z = z;
+      if (z < 0) { sw.rotation.y = Math.PI; sw.scale.x = -1; }
+      bodyGroup.add(sw);
+      // Black vertical B-pillar divider
+      const bPillar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.31, 0.03), glossBlackMat);
+      bPillar.position.set(-0.08, 1.19, z > 0 ? 0.79 : -0.79);
+      bodyGroup.add(bPillar);
+      // Flush pop-out door handles (front & rear)
+      [0.14, -0.52].forEach(hx => {
+        const hdl = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.028, 0.025), glossBlackMat);
+        hdl.position.set(hx, 0.96, z > 0 ? 0.79 : -0.79);
+        bodyGroup.add(hdl);
+      });
+      // Front fender black aero garnish badge
+      const garnish = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.04, 0.03), glossBlackMat);
+      garnish.position.set(0.68, 0.93, z > 0 ? 0.785 : -0.785);
+      bodyGroup.add(garnish);
+      // Sculpted body-colored side mirror with black base
+      const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.10, 0.16), bodyMat);
+      mirror.position.set(0.48, 1.04, z > 0 ? 0.87 : -0.87);
+      bodyGroup.add(mirror);
+      const mirrorBase = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.14), glossBlackMat);
+      mirrorBase.position.set(0.48, 0.985, z > 0 ? 0.85 : -0.85);
+      bodyGroup.add(mirrorBase);
+    });
+
+    // 5) Twin-Stage Rear Spoilers (Upper Split Roof Wing + Lower Gloss-Black Ducktail Lip!)
+    [-0.44, 0.44].forEach(z => {
+      const wingSide = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.055, 0.36), bodyMat);
+      wingSide.position.set(-0.96, 1.475, z);
+      wingSide.rotation.z = 0.18;
+      bodyGroup.add(wingSide);
+    });
+    const wingCenter = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 0.56), glossBlackMat);
+    wingCenter.position.set(-0.94, 1.465, 0);
+    wingCenter.rotation.z = 0.16;
+    bodyGroup.add(wingCenter);
+    const chmsl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.024, 0.46), redLedMat);
+    chmsl.position.set(-1.06, 1.455, 0);
+    bodyGroup.add(chmsl);
+
+    // Lower Gloss-Black Ducktail Lip Spoiler right above the taillight bar
+    const ducktail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.048, 1.28), glossBlackMat);
+    ducktail.position.set(-1.58, 1.135, 0);
+    ducktail.rotation.z = -0.14;
+    bodyGroup.add(ducktail);
+
+    // 6) Ocean-X Front Fascia Plate & Full-Width Rear Water-Drop Taillight Plate
+    const frontTex = getSealion7Tex('front', paintHex);
+    const frontFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.42, 0.52),
+      new THREE.MeshStandardMaterial({ map: frontTex, metalness: 0.35, roughness: 0.26 })
+    );
+    frontFace.rotation.y = Math.PI / 2;
+    frontFace.position.set(1.795, 0.72, 0);
+    bodyGroup.add(frontFace);
+
+    const rearTex = getSealion7Tex('rear', paintHex);
+    const rearFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.42, 0.62),
+      new THREE.MeshStandardMaterial({ map: rearTex, metalness: 0.38, roughness: 0.24 })
+    );
+    rearFace.rotation.y = -Math.PI / 2;
+    rearFace.position.set(-1.795, 0.76, 0);
+    bodyGroup.add(rearFace);
+
+    // 7) 3D Finned Rear Diffuser (4 matte-black vertical aero fins)
+    [-0.42, -0.15, 0.15, 0.42].forEach(z => {
+      const finMesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.04), matteBlackMat);
+      finMesh.position.set(-1.77, 0.49, z);
+      bodyGroup.add(finMesh);
+    });
+
+    // 8) Matte-Black SUV Wheel Arch Cladding + Lower Rocker Skirts with Silver Trim
+    [1.06, -1.06].forEach(ax => {
+      [-0.76, 0.76].forEach(z => {
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.055, 8, 16, Math.PI), matteBlackMat);
+        arch.position.set(ax, 0.44, z);
+        bodyGroup.add(arch);
+      });
+    });
+    [-0.77, 0.77].forEach(z => {
+      const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.095, 0.06), matteBlackMat);
+      skirt.position.set(0, 0.43, z); bodyGroup.add(skirt);
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.022, 0.07), silverTrimMat);
+      trim.position.set(0, 0.47, z); bodyGroup.add(trim);
+    });
+  }
+
   function buildCustomCarMesh(carConfig, exploded = false, opts = {}) {
     const nc = normalizeCar(carConfig);
     const root = new THREE.Group();
@@ -2206,6 +2551,8 @@
       if (customGlbBodyScene && nc.useCustomGlb) {
         const cloned = customGlbBodyScene.clone(true);
         bodyGroup.add(cloned);
+      } else if (bid === 'sealion_7') {
+        buildSealion7Body(bodyGroup, fin, nc);
       } else if (bid === 'delica_mini_55') {
         buildDelicaMini55Body(bodyGroup, fin, nc);
       } else if (bid === 'cybertruck') {
@@ -2246,6 +2593,7 @@
 
     const isCyber = bid === 'cybertruck';
     const isDelica = bid === 'delica_mini_55';
+    const isSealion7 = bid === 'sealion_7';
     const aeroCoverMat = new THREE.MeshStandardMaterial({ color: 0x1e222a, metalness: 0.28, roughness: 0.58 });
     const caliperMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.6, roughness: 0.3 });
 
@@ -2311,6 +2659,27 @@
             const rivet = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.14, tp.r * 0.14, tp.w + 0.06, 12), steelMat);
             rivet.rotation.x = Math.PI / 2;
             wg.add(rivet);
+          } else if (isSealion7) {
+            // BYD Sealion 7 5-Twin-Spoke (10-Spoke) Diamond-Cut Silver & Gloss-Black Alloy Wheel
+            const barrel = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.72, tp.r * 0.72, tp.w + 0.015, 22), new THREE.MeshStandardMaterial({ color: 0x0f141e, metalness: 0.55, roughness: 0.25 }));
+            barrel.rotation.x = Math.PI / 2;
+            wg.add(barrel);
+            const rimRing = new THREE.Mesh(new THREE.TorusGeometry(tp.r * 0.70, 0.028, 8, 24), steelMat);
+            rimRing.position.z = sign * (tp.w * 0.48);
+            wg.add(rimRing);
+            for (let s = 0; s < 5; s++) {
+              const baseA = (s / 5) * Math.PI * 2;
+              [-0.17, 0.17].forEach(off => {
+                const a = baseA + off;
+                const blade = new THREE.Mesh(new THREE.BoxGeometry(tp.r * 0.64, 0.038, 0.035), steelMat);
+                blade.position.set(Math.cos(a) * tp.r * 0.36, Math.sin(a) * tp.r * 0.36, sign * (tp.w * 0.49));
+                blade.rotation.z = a;
+                wg.add(blade);
+              });
+            }
+            const hubCap = new THREE.Mesh(new THREE.CylinderGeometry(tp.r * 0.17, tp.r * 0.17, tp.w + 0.055, 14), new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.65, roughness: 0.25 }));
+            hubCap.rotation.x = Math.PI / 2;
+            wg.add(hubCap);
           } else {
             // Precision 5-Spoke Alloy Wheel + Brake Rotor & Caliper
             const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(tp.r * 0.64, 0.036, 8, 22), rimMat);
