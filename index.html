@@ -907,15 +907,9 @@
   // ==================== ENGINEERING PARTS CATALOG (4WD CONSTRUCT 9-SLOT SYSTEM) ====================
   const CATALOG = {
     bodies: [
-      { id: 'gt_coupe', name: 'GT 쿠페 바디', tag: '기본스타터', rp: 0, gold: 0, spd: 26, acc: 20, crn: 24, stb: 22, bat: 10, wgt: 32, drag: 18, dur: 82, desc: '낮은 무게중심의 입문용 표준 다이캐스트 쿠페 바디.' },
-      { id: 'rally_hatch', name: '랠리 해치백', tag: '코너링', rp: 15, gold: 240, spd: 24, acc: 26, crn: 32, stb: 26, bat: 12, wgt: 34, drag: 22, dur: 86, desc: '짧은 휠베이스로 연속 헤어핀에 강한 랠리 바디.' },
-      { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '55주년3D', rp: 25, gold: 380, spd: 34, acc: 36, crn: 36, stb: 40, bat: 28, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 정밀 3D.' },
-      { id: 'police_sedan', name: '인터셉터 경찰차', tag: '고내구', rp: 30, gold: 420, spd: 30, acc: 24, crn: 28, stb: 36, bat: 14, wgt: 40, drag: 20, dur: 94, desc: '경광등이 달린 묵직한 고속 순찰 다이캐스트.' },
-      { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 40, gold: 560, spd: 36, acc: 34, crn: 30, stb: 38, bat: 30, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
-      { id: 'sealion_7', name: 'BYD 씨라이언 7 (SEALION 7)', tag: '신규3D', rp: 55, gold: 740, spd: 40, acc: 42, crn: 36, stb: 38, bat: 36, wgt: 34, drag: 12, dur: 96, desc: '오션-X 전면 페이시아·더블 U LED·파노라마 글라스 루프·트윈 스포일러·수적형 테일램프 정밀 3D!' },
-      { id: 'heavy_dump', name: '헤비 덤프 스페셜', tag: '초안정', rp: 50, gold: 620, spd: 24, acc: 20, crn: 22, stb: 52, bat: 24, wgt: 54, drag: 28, dur: 98, desc: '압도적 착지 안정성과 높은 내구성을 지닌 중장비 바디.' },
-      { id: 'formula_mini', name: '포뮬러 미니', tag: '초경량', rp: 65, gold: 820, spd: 44, acc: 38, crn: 34, stb: 24, bat: 12, wgt: 22, drag: 11, dur: 66, desc: '공기저항을 최소화한 오픈휠 초경량 바디.' },
-      { id: 'cyber_proto', name: '사이버 프로토 X', tag: '최상급', rp: 95, gold: 1200, spd: 52, acc: 46, crn: 46, stb: 42, bat: 20, wgt: 25, drag: 9, dur: 88, desc: '풍동 실험으로 완성한 풀 카본 하이퍼 바디.' }
+      { id: 'delica_mini_55', name: '델리카 미니 55주년 (RALLIART)', tag: '스타터3D', rp: 0, gold: 0, spd: 32, acc: 34, crn: 34, stb: 38, bat: 26, wgt: 34, drag: 16, dur: 96, desc: '토미카 55주년 기념 미쓰비시 델리카 미니 랠리아트 에디션! 메탈릭 레드·55TH 원형 데칼·반원 LED 정밀 3D.' },
+      { id: 'cybertruck', name: '테슬라 사이버트럭 (TOMICA)', tag: '정밀3D', rp: 35, gold: 480, spd: 38, acc: 36, crn: 32, stb: 42, bat: 32, wgt: 35, drag: 14, dur: 96, desc: '스테인리스 외골격·파노라마 글라스 루프·오픈 적재함·에어로 휠까지 정밀 3D로 재현한 토미카 사이버트럭.' },
+      { id: 'sealion_7', name: 'BYD 씨라이언 7 (SEALION 7)', tag: '신규3D', rp: 55, gold: 740, spd: 44, acc: 44, crn: 38, stb: 40, bat: 38, wgt: 34, drag: 12, dur: 96, desc: '오션-X 전면 페이시아·더블 U LED·파노라마 글라스 루프·트윈 스포일러·수적형 테일램프 정밀 3D!' }
     ],
     chassis: [
       { id: 'std_abs', name: 'ABS 표준 하체', tag: '기본', rp: 0, gold: 0, spd: 12, acc: 12, crn: 12, stb: 14, bat: 12, wgt: 30, drag: 20, dur: 85, desc: '튼튼하고 무난한 기본 플라스틱 하체 섀시.' },
@@ -1026,9 +1020,9 @@
       grass: '#3b7d48', grass2: '#336e3f', curb1: '#ef4444', curb2: '#ffffff', tire1: '#38bdf8', tire2: '#ffffff',
       waypoints: [{ x: 0, y: 0 }, { x: 460, y: 0 }, { x: 700, y: 120 }, { x: 700, y: 360 }, { x: 460, y: 480 }, { x: -120, y: 480 }, { x: -340, y: 360 }, { x: -340, y: 120 }, { x: -120, y: 0 }],
       rivals: [
-        { name: 'K-WORKS', car: { bodyId: 'gt_coupe', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_none', rearRollerId: 'none', gearId: 'bal_40', primaryColor: '#2563eb', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.94 },
-        { name: 'HAN-LAB', car: { bodyId: 'rally_hatch', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'bal_40', primaryColor: '#10b981', accentColor: '#facc15', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
-        { name: 'SEOUL-RC', car: { bodyId: 'gt_coupe', chassisId: 'std_abs', motorId: 'rev_tune', batteryId: 'rocket_lite', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_none', rearRollerId: 'none', gearId: 'bal_40', primaryColor: '#f97316', accentColor: '#111827', rimColor: '#facc15', finish: 'metallic' }, scale: 1.0 }
+        { name: 'K-WORKS', car: { bodyId: 'delica_mini_55', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_none', rearRollerId: 'none', gearId: 'bal_40', primaryColor: '#2563eb', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.94 },
+        { name: 'HAN-LAB', car: { bodyId: 'delica_mini_55', chassisId: 'std_abs', motorId: 'stock_m', batteryId: 'alkaline_std', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'bal_40', primaryColor: '#10b981', accentColor: '#facc15', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
+        { name: 'SEOUL-RC', car: { bodyId: 'cybertruck', chassisId: 'std_abs', motorId: 'rev_tune', batteryId: 'rocket_lite', frontTireId: 'std_t', rearTireId: 'std_t', frontRollerId: 'roller_none', rearRollerId: 'none', gearId: 'bal_40', primaryColor: '#cbd5e1', accentColor: '#111827', rimColor: '#334155', finish: 'brushed' }, scale: 1.0 }
       ]
     },
     {
@@ -1038,9 +1032,9 @@
       grass: '#2e6f40', grass2: '#276137', curb1: '#dc2626', curb2: '#f8fafc', tire1: '#f43f5e', tire2: '#ffffff',
       waypoints: [{ x: 0, y: 0 }, { x: 420, y: 0 }, { x: 640, y: 100 }, { x: 520, y: 270 }, { x: 720, y: 410 }, { x: 480, y: 560 }, { x: -40, y: 540 }, { x: -240, y: 400 }, { x: -110, y: 230 }, { x: -300, y: 100 }, { x: -120, y: 0 }],
       rivals: [
-        { name: 'AKIBA-PRO', car: { bodyId: 'rally_hatch', chassisId: 'mid_bal', motorId: 'torque_tune', batteryId: 'rocket_lite', frontTireId: 'low_grip', rearTireId: 'low_grip', frontRollerId: 'roller_alu', rearRollerId: 'lip_wing', gearId: 'trq_50', primaryColor: '#f8fafc', accentColor: '#dc2626', rimColor: '#eab308', finish: 'pearl' }, scale: 1.0 },
-        { name: 'SHIBUYA-GT', car: { bodyId: 'police_sedan', chassisId: 'mid_bal', motorId: 'rev_tune', batteryId: 'alkaline_std', frontTireId: 'low_grip', rearTireId: 'std_t', frontRollerId: 'roller_pla', rearRollerId: 'gt_wing', gearId: 'bal_40', primaryColor: '#111827', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
-        { name: 'OSAKA-TUNE', car: { bodyId: 'gt_coupe', chassisId: 'mid_bal', motorId: 'torque_tune', batteryId: 'nimh_pro', frontTireId: 'std_t', rearTireId: 'low_grip', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'trq_50', primaryColor: '#ec4899', accentColor: '#ffffff', rimColor: '#ffffff', finish: 'metallic' }, scale: 0.96 }
+        { name: 'AKIBA-PRO', car: { bodyId: 'delica_mini_55', chassisId: 'mid_bal', motorId: 'torque_tune', batteryId: 'rocket_lite', frontTireId: 'low_grip', rearTireId: 'low_grip', frontRollerId: 'roller_alu', rearRollerId: 'lip_wing', gearId: 'trq_50', primaryColor: '#f8fafc', accentColor: '#dc2626', rimColor: '#eab308', finish: 'pearl' }, scale: 1.0 },
+        { name: 'SHIBUYA-GT', car: { bodyId: 'sealion_7', chassisId: 'mid_bal', motorId: 'rev_tune', batteryId: 'alkaline_std', frontTireId: 'low_grip', rearTireId: 'std_t', frontRollerId: 'roller_pla', rearRollerId: 'gt_wing', gearId: 'bal_40', primaryColor: '#1e293b', accentColor: '#38bdf8', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
+        { name: 'OSAKA-TUNE', car: { bodyId: 'cybertruck', chassisId: 'mid_bal', motorId: 'torque_tune', batteryId: 'nimh_pro', frontTireId: 'std_t', rearTireId: 'low_grip', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'trq_50', primaryColor: '#94a3b8', accentColor: '#111827', rimColor: '#1e293b', finish: 'brushed' }, scale: 0.96 }
       ]
     },
     {
@@ -1050,9 +1044,9 @@
       grass: '#356b46', grass2: '#2d5c3c', curb1: '#eab308', curb2: '#1e293b', tire1: '#facc15', tire2: '#334155',
       waypoints: [{ x: 0, y: 0 }, { x: 740, y: 0 }, { x: 920, y: 120 }, { x: 920, y: 280 }, { x: 740, y: 400 }, { x: -240, y: 400 }, { x: -420, y: 280 }, { x: -420, y: 120 }, { x: -240, y: 0 }],
       rivals: [
-        { name: 'STUTTGART', car: { bodyId: 'formula_mini', chassisId: 'low_aero', motorId: 'rev_tune', batteryId: 'hivolt_turbo', frontTireId: 'large_spd', rearTireId: 'large_spd', frontRollerId: 'roller_alu', rearRollerId: 'gt_wing', gearId: 'hi_35', primaryColor: '#334155', accentColor: '#eab308', rimColor: '#facc15', finish: 'metallic' }, scale: 1.0 },
-        { name: 'MUNICH-V8', car: { bodyId: 'gt_coupe', chassisId: 'low_aero', motorId: 'plasma_dash', batteryId: 'rocket_lite', frontTireId: 'large_spd', rearTireId: 'large_spd', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'hi_35', primaryColor: '#1d4ed8', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
-        { name: 'BERLIN-JET', car: { bodyId: 'formula_mini', chassisId: 'mid_bal', motorId: 'rev_tune', batteryId: 'nimh_pro', frontTireId: 'large_spd', rearTireId: 'wide_soft', frontRollerId: 'roller_alu', rearRollerId: 'gt_wing', gearId: 'hi_35', primaryColor: '#dc2626', accentColor: '#111827', rimColor: '#111827', finish: 'matte' }, scale: 0.95 }
+        { name: 'STUTTGART', car: { bodyId: 'sealion_7', chassisId: 'low_aero', motorId: 'rev_tune', batteryId: 'hivolt_turbo', frontTireId: 'large_spd', rearTireId: 'large_spd', frontRollerId: 'roller_alu', rearRollerId: 'gt_wing', gearId: 'hi_35', primaryColor: '#334155', accentColor: '#eab308', rimColor: '#facc15', finish: 'metallic' }, scale: 1.0 },
+        { name: 'MUNICH-V8', car: { bodyId: 'cybertruck', chassisId: 'low_aero', motorId: 'plasma_dash', batteryId: 'rocket_lite', frontTireId: 'large_spd', rearTireId: 'large_spd', frontRollerId: 'roller_pla', rearRollerId: 'lip_wing', gearId: 'hi_35', primaryColor: '#1d4ed8', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.98 },
+        { name: 'BERLIN-JET', car: { bodyId: 'sealion_7', chassisId: 'mid_bal', motorId: 'rev_tune', batteryId: 'nimh_pro', frontTireId: 'large_spd', rearTireId: 'wide_soft', frontRollerId: 'roller_alu', rearRollerId: 'gt_wing', gearId: 'hi_35', primaryColor: '#dc2626', accentColor: '#111827', rimColor: '#111827', finish: 'matte' }, scale: 0.95 }
       ]
     },
     {
@@ -1062,9 +1056,9 @@
       grass: '#9c6e44', grass2: '#8a5f38', curb1: '#ef4444', curb2: '#2563eb', tire1: '#f97316', tire2: '#ffffff',
       waypoints: [{ x: 0, y: 0 }, { x: 520, y: 0 }, { x: 760, y: 140 }, { x: 620, y: 340 }, { x: 760, y: 520 }, { x: 420, y: 620 }, { x: -160, y: 580 }, { x: -340, y: 380 }, { x: -240, y: 140 }, { x: -100, y: 0 }],
       rivals: [
-        { name: 'LA-CUSTOM', car: { bodyId: 'heavy_dump', chassisId: 'low_aero', motorId: 'plasma_dash', batteryId: 'nimh_pro', frontTireId: 'wide_soft', rearTireId: 'wide_soft', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'trq_50', primaryColor: '#eab308', accentColor: '#111827', rimColor: '#334155', finish: 'gloss' }, scale: 1.01 },
-        { name: 'PACIFIC-X', car: { bodyId: 'police_sedan', chassisId: 'low_aero', motorId: 'torque_tune', batteryId: 'hivolt_turbo', frontTireId: 'wide_soft', rearTireId: 'wide_soft', frontRollerId: 'roller_alu', rearRollerId: 'gt_wing', gearId: 'bal_40', primaryColor: '#059669', accentColor: '#f8fafc', rimColor: '#e2e8f0', finish: 'metallic' }, scale: 0.98 },
-        { name: 'VEGAS-GT', car: { bodyId: 'formula_mini', chassisId: 'mid_bal', motorId: 'plasma_dash', batteryId: 'hivolt_turbo', frontTireId: 'wide_soft', rearTireId: 'large_spd', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'bal_40', primaryColor: '#ea580c', accentColor: '#ffffff', rimColor: '#facc15', finish: 'pearl' }, scale: 0.99 }
+        { name: 'LA-CUSTOM', car: { bodyId: 'cybertruck', chassisId: 'low_aero', motorId: 'plasma_dash', batteryId: 'nimh_pro', frontTireId: 'wide_soft', rearTireId: 'wide_soft', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'trq_50', primaryColor: '#eab308', accentColor: '#111827', rimColor: '#334155', finish: 'gloss' }, scale: 1.01 },
+        { name: 'PACIFIC-X', car: { bodyId: 'delica_mini_55', chassisId: 'low_aero', motorId: 'torque_tune', batteryId: 'hivolt_turbo', frontTireId: 'wide_soft', rearTireId: 'wide_soft', frontRollerId: 'roller_alu', rearRollerId: 'gt_wing', gearId: 'bal_40', primaryColor: '#059669', accentColor: '#f8fafc', rimColor: '#e2e8f0', finish: 'metallic' }, scale: 0.98 },
+        { name: 'VEGAS-GT', car: { bodyId: 'sealion_7', chassisId: 'mid_bal', motorId: 'plasma_dash', batteryId: 'hivolt_turbo', frontTireId: 'wide_soft', rearTireId: 'large_spd', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'bal_40', primaryColor: '#ea580c', accentColor: '#ffffff', rimColor: '#facc15', finish: 'pearl' }, scale: 0.99 }
       ]
     },
     {
@@ -1074,9 +1068,9 @@
       grass: '#2d6342', grass2: '#255437', curb1: '#2563eb', curb2: '#facc15', tire1: '#3b82f6', tire2: '#ffffff',
       waypoints: [{ x: 0, y: 0 }, { x: 640, y: 0 }, { x: 840, y: 140 }, { x: 740, y: 340 }, { x: 520, y: 460 }, { x: 120, y: 520 }, { x: -240, y: 460 }, { x: -380, y: 260 }, { x: -220, y: 80 }],
       rivals: [
-        { name: 'SARTHE-EV', car: { bodyId: 'cyber_proto', chassisId: 'low_aero', motorId: 'hyper_jet', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'titanium_s', frontRollerId: 'roller_carbon', rearRollerId: 'gt_wing', gearId: 'carbon_37', primaryColor: '#1d4ed8', accentColor: '#facc15', rimColor: '#f8fafc', finish: 'metallic' }, scale: 0.96 },
-        { name: 'PARIS-LAB', car: { bodyId: 'heavy_dump', chassisId: 'carbon_mono', motorId: 'torque_tune', batteryId: 'nimh_pro', frontTireId: 'wide_soft', rearTireId: 'wide_soft', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'trq_50', primaryColor: '#f8fafc', accentColor: '#2563eb', rimColor: '#cbd5e1', finish: 'pearl' }, scale: 0.98 },
-        { name: 'LYON-AERO', car: { bodyId: 'formula_mini', chassisId: 'low_aero', motorId: 'rev_tune', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'large_spd', frontRollerId: 'roller_titan', rearRollerId: 'full_aero', gearId: 'carbon_37', primaryColor: '#7c3aed', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.97 }
+        { name: 'SARTHE-EV', car: { bodyId: 'sealion_7', chassisId: 'low_aero', motorId: 'hyper_jet', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'titanium_s', frontRollerId: 'roller_carbon', rearRollerId: 'gt_wing', gearId: 'carbon_37', primaryColor: '#1d4ed8', accentColor: '#facc15', rimColor: '#f8fafc', finish: 'metallic' }, scale: 0.96 },
+        { name: 'PARIS-LAB', car: { bodyId: 'cybertruck', chassisId: 'carbon_mono', motorId: 'torque_tune', batteryId: 'nimh_pro', frontTireId: 'wide_soft', rearTireId: 'wide_soft', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'trq_50', primaryColor: '#f8fafc', accentColor: '#2563eb', rimColor: '#cbd5e1', finish: 'pearl' }, scale: 0.98 },
+        { name: 'LYON-AERO', car: { bodyId: 'delica_mini_55', chassisId: 'low_aero', motorId: 'rev_tune', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'large_spd', frontRollerId: 'roller_titan', rearRollerId: 'full_aero', gearId: 'carbon_37', primaryColor: '#7c3aed', accentColor: '#ffffff', rimColor: '#e2e8f0', finish: 'gloss' }, scale: 0.97 }
       ]
     },
     {
@@ -1086,18 +1080,21 @@
       grass: '#1e5b4f', grass2: '#184b41', curb1: '#f43f5e', curb2: '#fef08a', tire1: '#a855f7', tire2: '#ffffff',
       waypoints: [{ x: 0, y: 0 }, { x: 580, y: 0 }, { x: 820, y: 110 }, { x: 720, y: 300 }, { x: 460, y: 260 }, { x: 380, y: 420 }, { x: 680, y: 560 }, { x: 440, y: 680 }, { x: -180, y: 640 }, { x: -360, y: 440 }, { x: -200, y: 220 }, { x: -340, y: 90 }, { x: -120, y: 0 }],
       rivals: [
-        { name: 'APEX-ZERO', car: { bodyId: 'cyber_proto', chassisId: 'carbon_mono', motorId: 'hyper_jet', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'titanium_s', frontRollerId: 'roller_titan', rearRollerId: 'full_aero', gearId: 'carbon_37', primaryColor: '#eab308', accentColor: '#111827', rimColor: '#facc15', finish: 'metallic' }, scale: 0.99 },
-        { name: 'OMEGA-LAB', car: { bodyId: 'formula_mini', chassisId: 'carbon_mono', motorId: 'hyper_jet', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'titanium_s', frontRollerId: 'roller_titan', rearRollerId: 'full_aero', gearId: 'carbon_37', primaryColor: '#dc2626', accentColor: '#ffffff', rimColor: '#f8fafc', finish: 'pearl' }, scale: 0.97 },
-        { name: 'TITAN-WORKS', car: { bodyId: 'cyber_proto', chassisId: 'carbon_mono', motorId: 'plasma_dash', batteryId: 'hivolt_turbo', frontTireId: 'wide_soft', rearTireId: 'titanium_s', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'carbon_37', primaryColor: '#111827', accentColor: '#22d3ee', rimColor: '#22d3ee', finish: 'matte' }, scale: 0.96 }
+        { name: 'APEX-ZERO', car: { bodyId: 'sealion_7', chassisId: 'carbon_mono', motorId: 'hyper_jet', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'titanium_s', frontRollerId: 'roller_titan', rearRollerId: 'full_aero', gearId: 'carbon_37', primaryColor: '#eab308', accentColor: '#111827', rimColor: '#facc15', finish: 'metallic' }, scale: 0.99 },
+        { name: 'OMEGA-LAB', car: { bodyId: 'cybertruck', chassisId: 'carbon_mono', motorId: 'hyper_jet', batteryId: 'graphene_cell', frontTireId: 'titanium_s', rearTireId: 'titanium_s', frontRollerId: 'roller_titan', rearRollerId: 'full_aero', gearId: 'carbon_37', primaryColor: '#dc2626', accentColor: '#ffffff', rimColor: '#f8fafc', finish: 'pearl' }, scale: 0.97 },
+        { name: 'TITAN-WORKS', car: { bodyId: 'sealion_7', chassisId: 'carbon_mono', motorId: 'plasma_dash', batteryId: 'hivolt_turbo', frontTireId: 'wide_soft', rearTireId: 'titanium_s', frontRollerId: 'roller_carbon', rearRollerId: 'dual_roller', gearId: 'carbon_37', primaryColor: '#111827', accentColor: '#22d3ee', rimColor: '#22d3ee', finish: 'matte' }, scale: 0.96 }
       ]
     }
   ];
 
   // ==================== STATE (REAL STORY CAMPAIGN PROGRESSION) ====================
+  const VALID_BODY_IDS = new Set(CATALOG.bodies.map(b => b.id));
+  const DEFAULT_BODY_ID = 'delica_mini_55';
+
   const makeStarterCar = () => ({
     uid: 'car_1',
-    name: 'TOMICA PROTO-01',
-    bodyId: 'gt_coupe',
+    name: 'DELICA MINI 55TH',
+    bodyId: DEFAULT_BODY_ID,
     chassisId: 'std_abs',
     motorId: 'stock_m',
     gearId: 'bal_40',
@@ -1106,10 +1103,10 @@
     rearTireId: 'std_t',
     frontRollerId: 'roller_none',
     rearRollerId: 'none',
-    primaryColor: '#dc2626',
-    accentColor: '#ffffff',
+    primaryColor: '#c81e24',
+    accentColor: '#111827',
     rimColor: '#e2e8f0',
-    finish: 'gloss',
+    finish: 'metallic',
     tuneBonus: { spd: 0, acc: 0, crn: 0, stb: 0 },
     wins: 0,
     bestLap: null
@@ -1117,7 +1114,7 @@
 
   function normalizeCar(c) {
     if (!c) return makeStarterCar();
-    const bodyId = c.bodyId === 'volvo_c40' ? 'gt_coupe' : c.bodyId;
+    const bodyId = VALID_BODY_IDS.has(c.bodyId) ? c.bodyId : DEFAULT_BODY_ID;
     return {
       ...makeStarterCar(),
       ...c,
@@ -1137,7 +1134,7 @@
     gold: 1800,
     rp: 30,
     unlocked: {
-      bodies: ['gt_coupe'],
+      bodies: [DEFAULT_BODY_ID],
       chassis: ['std_abs'],
       motors: ['stock_m'],
       gears: ['bal_40'],
@@ -1187,8 +1184,8 @@
         const def = defaultState();
         const mergedUnlocked = { ...def.unlocked, ...(p.unlocked || {}) };
         if (Array.isArray(mergedUnlocked.bodies)) {
-          mergedUnlocked.bodies = mergedUnlocked.bodies.filter(id => id !== 'volvo_c40');
-          if (!mergedUnlocked.bodies.length) mergedUnlocked.bodies = ['gt_coupe'];
+          mergedUnlocked.bodies = mergedUnlocked.bodies.filter(id => VALID_BODY_IDS.has(id));
+          if (!mergedUnlocked.bodies.length) mergedUnlocked.bodies = [DEFAULT_BODY_ID];
         }
         return {
           ...def, ...p,
@@ -1660,228 +1657,7 @@
     });
   }
 
-  function buildSculptedBody(bid, bodyGroup, bodyMat, accentMat, glassMat, carbonMat, nc) {
-    const darkTrim = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.25, roughness: 0.72 });
-    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.14 });
-    const hlMat = new THREE.MeshStandardMaterial({ color: 0xfff8dc, emissive: 0xfef08a, emissiveIntensity: 0.85 });
-    const tlMat = new THREE.MeshStandardMaterial({ color: 0xff2222, emissive: 0xef4444, emissiveIntensity: 0.85 });
-    const glassTrans = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.08, transparent: true, opacity: 0.72 });
-
-    const extrudeCentered = (shape, depth, bevel = 0.07) => {
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.75, bevelSegments: 4, curveSegments: 18
-      });
-      geo.translate(0, 0, -depth / 2);
-      return geo;
-    };
-
-    if (bid === 'gt_coupe') {
-      const s = new THREE.Shape();
-      s.moveTo(-1.62, 0.42);
-      s.lineTo(1.58, 0.42);
-      s.quadraticCurveTo(1.74, 0.50, 1.68, 0.72);
-      s.quadraticCurveTo(1.48, 0.88, 0.82, 0.92);
-      s.quadraticCurveTo(0.46, 1.24, 0.16, 1.32);
-      s.lineTo(-0.56, 1.31);
-      s.quadraticCurveTo(-1.05, 1.22, -1.46, 0.94);
-      s.quadraticCurveTo(-1.70, 0.88, -1.68, 0.58);
-      s.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.44, 0.09), bodyMat));
-
-      // Tinted curved cabin wrap
-      const cabS = new THREE.Shape();
-      cabS.moveTo(0.76, 0.93);
-      cabS.quadraticCurveTo(0.42, 1.23, 0.14, 1.31);
-      cabS.lineTo(-0.56, 1.30);
-      cabS.quadraticCurveTo(-1.00, 1.20, -1.26, 0.95);
-      cabS.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.28, 0.04), glassTrans));
-
-      // Racing center stripe & hood vent
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.26, 0.04, 0.34), accentMat);
-      stripe.position.set(0.02, 0.92, 0); bodyGroup.add(stripe);
-      const splitter = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.06, 1.62), darkTrim);
-      splitter.position.set(1.62, 0.40, 0); bodyGroup.add(splitter);
-      const diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 1.46), darkTrim);
-      diffuser.position.set(-1.66, 0.46, 0); bodyGroup.add(diffuser);
-      // Side mirrors + twin exhausts
-      [-0.84, 0.84].forEach(z => {
-        const mir = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 0.14), bodyMat);
-        mir.position.set(0.52, 0.98, z); bodyGroup.add(mir);
-      });
-      [-0.34, 0.34].forEach(z => {
-        const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.18, 10), chromeMat);
-        ex.rotation.z = Math.PI / 2; ex.position.set(-1.74, 0.46, z); bodyGroup.add(ex);
-      });
-      // Sculpted LED headlights & taillights
-      [-0.52, 0.52].forEach(z => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.10, 0.30), hlMat);
-        hl.position.set(1.64, 0.68, z); hl.rotation.y = z > 0 ? -0.18 : 0.18; bodyGroup.add(hl);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.10, 0.34), tlMat);
-        tl.position.set(-1.68, 0.72, z); bodyGroup.add(tl);
-      });
-    } else if (bid === 'rally_hatch') {
-      const s = new THREE.Shape();
-      s.moveTo(-1.46, 0.42);
-      s.lineTo(1.48, 0.42);
-      s.quadraticCurveTo(1.60, 0.52, 1.56, 0.82);
-      s.lineTo(0.84, 0.94);
-      s.lineTo(0.46, 1.44);
-      s.lineTo(-0.96, 1.44);
-      s.quadraticCurveTo(-1.32, 1.36, -1.48, 0.92);
-      s.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.46, 0.08), bodyMat));
-
-      const cabS = new THREE.Shape();
-      cabS.moveTo(0.76, 0.95);
-      cabS.lineTo(0.42, 1.39);
-      cabS.lineTo(-0.92, 1.39);
-      cabS.lineTo(-1.26, 0.96);
-      cabS.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.34, 0.03), glassTrans));
-
-      // Roof scoop, rear hatch wing, rally fog pod & side stripe
-      const scoop = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.13, 0.40), accentMat);
-      scoop.position.set(0.06, 1.54, 0); bodyGroup.add(scoop);
-      const rWing = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 1.48), accentMat);
-      rWing.position.set(-1.28, 1.46, 0); bodyGroup.add(rWing);
-      const sideStripe = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.14, 1.63), accentMat);
-      sideStripe.position.set(0, 0.62, 0); bodyGroup.add(sideStripe);
-      // 4 rally fog lights on front bumper
-      [-0.42, -0.15, 0.15, 0.42].forEach(z => {
-        const fog = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.08, 12), hlMat);
-        fog.rotation.z = Math.PI / 2; fog.position.set(1.60, 0.66, z); bodyGroup.add(fog);
-      });
-      [-0.50, 0.50].forEach(z => {
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.22), tlMat);
-        tl.position.set(-1.50, 0.84, z); bodyGroup.add(tl);
-      });
-    } else if (bid === 'police_sedan') {
-      const s = new THREE.Shape();
-      s.moveTo(-1.64, 0.42);
-      s.lineTo(1.64, 0.42);
-      s.quadraticCurveTo(1.72, 0.54, 1.66, 0.84);
-      s.lineTo(0.84, 0.92);
-      s.lineTo(0.48, 1.42);
-      s.lineTo(-0.72, 1.42);
-      s.lineTo(-1.12, 0.96);
-      s.lineTo(-1.66, 0.90);
-      s.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.44, 0.07), bodyMat));
-      // Black lower police two-tone doors/fenders
-      const lowBand = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.34, 1.60), darkTrim);
-      lowBand.position.set(0, 0.57, 0); bodyGroup.add(lowBand);
-      const cabS = new THREE.Shape();
-      cabS.moveTo(0.78, 0.94);
-      cabS.lineTo(0.44, 1.38);
-      cabS.lineTo(-0.68, 1.38);
-      cabS.lineTo(-1.04, 0.96);
-      cabS.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.32, 0.03), glassTrans));
-      // Front interceptor bullbar
-      const bullbar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.96), darkTrim);
-      bullbar.position.set(1.74, 0.62, 0); bodyGroup.add(bullbar);
-      // Aerodynamic Red/Blue LED Lightbar
-      const barBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.07, 1.06), darkTrim);
-      barBase.position.set(-0.08, 1.50, 0); bodyGroup.add(barBase);
-      const rb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.44), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.95 }));
-      rb.position.set(-0.08, 1.60, 0.28); bodyGroup.add(rb);
-      const bb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.44), new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x2563eb, emissiveIntensity: 0.95 }));
-      bb.position.set(-0.08, 1.60, -0.28); bodyGroup.add(bb);
-      [-0.52, 0.52].forEach(z => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.28), hlMat);
-        hl.position.set(1.69, 0.74, z); bodyGroup.add(hl);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.32), tlMat);
-        tl.position.set(-1.68, 0.76, z); bodyGroup.add(tl);
-      });
-    } else if (bid === 'formula_mini') {
-      // Sculpted F1 monocoque nose + sidepods + halo + multi-plane wings
-      const monoS = new THREE.Shape();
-      monoS.moveTo(-1.55, 0.38);
-      monoS.lineTo(1.76, 0.38);
-      monoS.lineTo(1.76, 0.50);
-      monoS.quadraticCurveTo(0.85, 0.74, 0.18, 0.84);
-      monoS.lineTo(-0.35, 1.12);
-      monoS.lineTo(-1.42, 0.82);
-      monoS.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(monoS, 0.64, 0.05), bodyMat));
-      // Sculpted sidepods with cooling intakes
-      [-0.56, 0.56].forEach(z => {
-        const pod = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.36, 0.44), bodyMat);
-        pod.position.set(-0.36, 0.56, z); bodyGroup.add(pod);
-        const intake = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.32), darkTrim);
-        intake.position.set(0.43, 0.58, z); bodyGroup.add(intake);
-      });
-      // Driver helmet + carbon halo
-      const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), accentMat);
-      helmet.position.set(-0.08, 0.94, 0); bodyGroup.add(helmet);
-      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.032, 8, 16, Math.PI), darkTrim);
-      halo.rotation.x = Math.PI / 2; halo.rotation.z = -Math.PI / 2; halo.position.set(-0.04, 1.02, 0); bodyGroup.add(halo);
-      // Multi-element front wing
-      const fWing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 1.82), accentMat);
-      fWing.position.set(1.76, 0.36, 0); bodyGroup.add(fWing);
-      [-0.91, 0.91].forEach(z => {
-        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.20, 0.05), darkTrim);
-        ep.position.set(1.76, 0.42, z); bodyGroup.add(ep);
-      });
-    } else if (bid === 'heavy_dump') {
-      // Sculpted heavy dump truck cab + angled ribbed dump bed + hydraulic piston
-      const cabS = new THREE.Shape();
-      cabS.moveTo(0.46, 0.44);
-      cabS.lineTo(1.62, 0.44);
-      cabS.lineTo(1.62, 1.05);
-      cabS.lineTo(1.38, 1.56);
-      cabS.lineTo(0.48, 1.56);
-      cabS.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(cabS, 1.40, 0.06), bodyMat));
-      const cabWin = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 1.28), glassTrans);
-      cabWin.position.set(1.42, 1.26, 0); bodyGroup.add(cabWin);
-      // Chrome front grille
-      const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, 1.04), chromeMat);
-      grille.position.set(1.68, 0.72, 0); bodyGroup.add(grille);
-      // Ribbed dump bed
-      const bed = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.84, 1.62), bodyMat);
-      bed.position.set(-0.62, 0.96, 0); bodyGroup.add(bed);
-      const bedInner = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.24, 1.44), darkTrim);
-      bedInner.position.set(-0.62, 1.28, 0); bodyGroup.add(bedInner);
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.10, 1.64), accentMat);
-      canopy.position.set(0.62, 1.42, 0); bodyGroup.add(canopy);
-      [-1.32, -0.86, -0.40, 0.06].forEach(rx => {
-        [-0.82, 0.82].forEach(z => {
-          const rib = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.78, 0.05), accentMat);
-          rib.position.set(rx, 0.96, z); bodyGroup.add(rib);
-        });
-      });
-      [-0.50, 0.50].forEach(z => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.24), hlMat);
-        hl.position.set(1.68, 0.56, z); bodyGroup.add(hl);
-      });
-    } else {
-      // Cyber Proto X — Hypercar Le Mans Wedge with sculpted canopy & dorsal fin
-      const s = new THREE.Shape();
-      s.moveTo(-1.74, 0.38);
-      s.lineTo(1.76, 0.38);
-      s.quadraticCurveTo(1.84, 0.48, 1.66, 0.64);
-      s.quadraticCurveTo(0.92, 0.80, 0.38, 1.18);
-      s.quadraticCurveTo(-0.18, 1.24, -0.82, 0.96);
-      s.lineTo(-1.74, 0.78);
-      s.closePath();
-      bodyGroup.add(new THREE.Mesh(extrudeCentered(s, 1.56, 0.07), bodyMat));
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.64, 18, 12), glassTrans);
-      dome.scale.set(1.55, 0.58, 0.92); dome.position.set(0.06, 0.92, 0); bodyGroup.add(dome);
-      const finTop = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.34, 0.07), accentMat);
-      finTop.position.set(-1.10, 1.06, 0); bodyGroup.add(finTop);
-      const neonMat = new THREE.MeshStandardMaterial({ color: nc.accentColor || '#22d3ee', emissive: nc.accentColor || '#22d3ee', emissiveIntensity: 0.75 });
-      const neon = new THREE.Mesh(new THREE.BoxGeometry(3.56, 0.06, 1.72), neonMat);
-      neon.position.set(0, 0.40, 0); bodyGroup.add(neon);
-      [-0.56, 0.56].forEach(z => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.28), hlMat);
-        hl.position.set(1.58, 0.62, z); bodyGroup.add(hl);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 0.42), tlMat);
-        tl.position.set(-1.76, 0.68, z); bodyGroup.add(tl);
-      });
-    }
-  }
+  // Real-car precision 3D body builders follow below (Delica Mini 55th, Cybertruck, Sealion 7).
 
   const DELICA55_TEX_CACHE = {};
   function getDelicaMini55Textures() {
@@ -2755,12 +2531,10 @@
         bodyGroup.add(cloned);
       } else if (bid === 'sealion_7') {
         buildSealion7Body(bodyGroup, fin, nc);
-      } else if (bid === 'delica_mini_55') {
-        buildDelicaMini55Body(bodyGroup, fin, nc);
       } else if (bid === 'cybertruck') {
         buildCybertruckBody(bodyGroup, bodyMat, fin, nc);
       } else {
-        buildSculptedBody(bid, bodyGroup, bodyMat, accentMat, glassMat, carbonMat, nc);
+        buildDelicaMini55Body(bodyGroup, fin, nc);
       }
       tagSlotMeshes(bodyGroup, 'bodyId');
     }
