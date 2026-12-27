@@ -58,12 +58,105 @@
     border: 1.5px solid var(--retro-border);
   }
 
-  /* Bright Retro Kairosoft HUD & Chips */
+  /* Bright Retro Kairosoft Grand Prix Story HUD & Chips */
   .hud-bar {
-    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+    background: linear-gradient(90deg, #00d2ff 0%, #0088ff 52%, #0055dd 100%);
     border-bottom: 3px solid var(--retro-border);
-    box-shadow: 0 3px 0 rgba(36, 50, 74, 0.35);
+    box-shadow: 0 3px 0 rgba(36, 50, 74, 0.35), inset 0 2px 0 rgba(255,255,255,0.45);
     color: #fff;
+  }
+
+  .kairo-date {
+    font-family: 'Galmuri11', sans-serif;
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: -1.5px -1.5px 0 #0f172a, 1.5px -1.5px 0 #0f172a, -1.5px 1.5px 0 #0f172a, 1.5px 1.5px 0 #0f172a, 0 2px 0 #0f172a;
+    letter-spacing: 0.02em;
+  }
+  .kairo-date-unit {
+    color: #ffffff;
+    font-size: 10px;
+    text-shadow: -1px -1px 0 #0f172a, 1px -1px 0 #0f172a, -1px 1px 0 #0f172a, 1px 1px 0 #0f172a;
+  }
+  .kairo-gold-pill {
+    background: #ffffff;
+    border: 2.5px solid #1e293b;
+    border-radius: 999px;
+    box-shadow: inset 0 2px 0 #e2e8f0, 0 2px 0 rgba(15,23,42,0.35);
+    color: #0f172a;
+  }
+  .kairo-rp-badge {
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    border: 2.5px solid #0f172a;
+    border-radius: 7px;
+    box-shadow: 0 3px 0 #0f172a, inset 0 1.5px 0 #ffffff;
+    color: #facc15;
+    text-shadow: -1.5px -1.5px 0 #0f172a, 1.5px -1.5px 0 #0f172a, -1.5px 1.5px 0 #0f172a, 1.5px 1.5px 0 #0f172a;
+  }
+  .kairo-red-head {
+    background: linear-gradient(180deg, #ff3b1f 0%, #dc2626 55%, #ff7a00 100%);
+    border-bottom: 3px solid #1e293b;
+    color: #ffffff;
+    text-shadow: 0 1.5px 0 rgba(0,0,0,0.45);
+  }
+  .kairo-silver-dock {
+    background: linear-gradient(180deg, #94a3b8 0%, #64748b 48%, #475569 100%);
+    border-top: 3px solid #0f172a;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.4);
+  }
+  .kairo-silver-btn {
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #cbd5e1 100%);
+    border: 2.5px solid #0f172a;
+    border-radius: 7px;
+    color: #0f172a;
+    font-weight: 800;
+    box-shadow: inset 0 2px 0 #ffffff, 0 2px 0 #0f172a;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.12s ease;
+  }
+  .kairo-silver-btn:hover { filter: brightness(1.06); }
+  .kairo-silver-btn:active { transform: translateY(1.5px); }
+
+  /* Kairosoft Left Vertical Menu with Checkered Trim */
+  .kairo-side-menu {
+    background: #f8fafc;
+    border: 3px solid #0f172a;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 rgba(15,23,42,0.45);
+    overflow: hidden;
+  }
+  .kairo-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border-bottom: 2px solid #cbd5e1;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.1s ease, color 0.1s ease;
+  }
+  .kairo-menu-item:last-child { border-bottom: none; }
+  .kairo-menu-item:hover, .kairo-menu-item.active {
+    background: linear-gradient(180deg, #ff6b6b 0%, #ef4444 55%, #dc2626 100%);
+    color: #ffffff;
+  }
+  .kairo-checker-flag {
+    background-image: conic-gradient(#2563eb 90deg, #ffffff 90deg 180deg, #2563eb 180deg 270deg, #ffffff 270deg);
+    background-size: 12px 12px;
+    border: 2.5px solid #0f172a;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 #0f172a;
+  }
+  .kairo-tv-frame {
+    background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 50%, #64748b 100%);
+    border: 3px solid #0f172a;
+    border-radius: 14px;
+    padding: 8px 10px 6px;
+    box-shadow: inset 0 2px 0 #ffffff, 0 4px 0 #0f172a;
   }
 
   .hud-chip {
@@ -391,45 +484,49 @@
 <body>
 
 <div id="app-shell" class="app-shell mode-hub">
-  <!-- TOP RETRO HUD BAR -->
-  <header class="hud-bar hud-bar-top shrink-0 z-30 px-2.5 py-1.5 flex items-center justify-between gap-2">
-    <!-- Left: Back to Garage Hub + Brand + Active Car Pill + Status -->
-    <div class="flex items-center gap-1.5 min-w-0">
-      <button id="btn-back-hub" class="hidden s-btn s-btn-amber px-2.5 py-1 text-xs shrink-0">◀ 🏠 차고</button>
-      <div class="glass-panel rounded-lg px-2.5 py-1 flex items-center gap-2 min-w-0">
-        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-[#ef4444] to-[#b91c1c] border-2 border-[#1e293b] text-white flex items-center justify-center font-tech font-bold text-xs shrink-0">
+  <!-- TOP RETRO KAIROSOFT GRAND PRIX STORY HUD BAR -->
+  <header class="hud-bar hud-bar-top shrink-0 z-30 px-2.5 py-1 flex items-center justify-between gap-2">
+    <!-- Left: Back to Garage Hub + Live Kairosoft Calendar (1년 4월 1주) + Active Car Pill -->
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="btn-back-hub" class="hidden kairo-silver-btn px-2.5 py-0.5 text-xs shrink-0">◀ 🏠 차고</button>
+
+      <!-- Authentic Kairosoft Yellow-Outlined Calendar -->
+      <div class="flex items-baseline gap-0.5 px-1.5 py-0.5 shrink-0 select-none" title="시즌 진행 캘린더">
+        <span id="hud-year" class="kairo-date text-sm sm:text-base">1</span><span class="kairo-date-unit font-bold mr-1">년</span>
+        <span id="hud-month" class="kairo-date text-sm sm:text-base">4</span><span class="kairo-date-unit font-bold mr-1">월</span>
+        <span id="hud-week" class="kairo-date text-sm sm:text-base">1</span><span class="kairo-date-unit font-bold">주</span>
+        <span class="text-red-500 text-[10px] ml-0.5">▾</span>
+      </div>
+
+      <div class="hidden sm:flex glass-panel rounded-lg px-2 py-0.5 items-center gap-1.5 min-w-0">
+        <div class="w-5 h-5 rounded bg-gradient-to-br from-[#ef4444] to-[#b91c1c] border-2 border-[#1e293b] text-white flex items-center justify-center font-tech font-bold text-[10px] shrink-0">
           TL
         </div>
-        <span id="vp-car-name" class="font-tech font-bold text-xs sm:text-sm text-slate-900 truncate">CYBERTRUCK LAB-01</span>
+        <span id="vp-car-name" class="font-tech font-bold text-xs text-slate-900 truncate">CYBERTRUCK LAB-01</span>
         <span id="vp-car-class" class="text-[10px] px-1.5 py-0.5 rounded bg-red-600 text-white font-bold shrink-0">테슬라 사이버트럭</span>
       </div>
-      <div id="vp-risk-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-amber-300 border-2 border-slate-900 text-slate-950 font-bold shrink-0">
+      <div id="vp-risk-badge" class="hidden text-[10px] px-2 py-0.5 rounded-md bg-amber-300 border-2 border-slate-900 text-slate-950 font-bold shrink-0">
         ⚠️ 고속 이탈 주의
       </div>
-      <div id="vp-missing-badge" class="hidden text-[10px] px-2 py-1 rounded-md bg-red-600 border-2 border-slate-900 text-white font-bold shrink-0">
+      <div id="vp-missing-badge" class="hidden text-[10px] px-2 py-0.5 rounded-md bg-red-600 border-2 border-slate-900 text-white font-bold shrink-0">
         🚫 미장착
       </div>
-      <div id="vp-bench-banner" class="hidden text-[10px] px-2 py-1 rounded-md bg-emerald-500 border-2 border-slate-900 text-white font-tech font-bold shrink-0">
+      <div id="vp-bench-banner" class="hidden text-[10px] px-2 py-0.5 rounded-md bg-emerald-500 border-2 border-slate-900 text-white font-tech font-bold shrink-0">
         ⚡ TEST 가동
       </div>
     </div>
 
-    <!-- Right: Resources (Infinite Money Practice Mode) + Focus View + Mute -->
+    <!-- Right: Iconic White Gold Pill + Rank + Focus View + Mute -->
     <div class="flex items-center gap-1.5 shrink-0">
-      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구소 랭크">
+      <div class="hidden md:flex hud-chip px-2 py-0.5 items-center gap-1 text-[11px]" title="연구소 랭크">
         <span class="text-amber-600 font-tech font-bold">RANK</span>
         <span id="hud-rank" class="font-tech font-bold tabular-nums">1</span>
       </div>
-      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="연구 데이터 (연습모드 무한)">
-        <span>🧬</span>
-        <span id="hud-rp" class="font-tech font-bold text-sky-700 tabular-nums">∞ RP</span>
+      <div class="kairo-gold-pill px-4 py-0.5 flex items-center gap-1.5 text-xs sm:text-sm min-w-[104px] justify-center" title="보유 자금 (연습모드 무한)">
+        <span id="hud-gold" class="font-tech font-black text-slate-900 tabular-nums">∞ G</span>
       </div>
-      <div class="hud-chip px-2 py-1 flex items-center gap-1 text-xs" title="자금 (연습모드 무한)">
-        <span>🪙</span>
-        <span id="hud-gold" class="font-tech font-bold text-amber-600 tabular-nums">∞ G</span>
-      </div>
-      <button id="btn-hud-toggle" class="hidden s-btn s-btn-slate px-2 py-1 text-[11px]" title="조립 패널 숨기기/열기">👁️ 집중뷰</button>
-      <button id="btn-mute" class="s-btn s-btn-slate px-2 py-1 text-xs" aria-label="음소거 토글">🔊</button>
+      <button id="btn-hud-toggle" class="hidden kairo-silver-btn px-2 py-0.5 text-[11px]" title="조립 패널 숨기기/열기">👁️ 집중뷰</button>
+      <button id="btn-mute" class="kairo-silver-btn px-2 py-0.5 text-xs" aria-label="음소거 토글">🔊</button>
     </div>
   </header>
 
@@ -439,21 +536,37 @@
     <section id="garage-hub-view" class="hub-view">
       <canvas id="hub-diorama-canvas" class="block w-full h-full cursor-pointer"></canvas>
 
-      <!-- Top-Left Kairosoft Garage Title Badge -->
-      <div class="pointer-events-none absolute top-3 left-3 z-20 glass-panel rounded-lg px-3 py-1.5 text-xs font-bold text-slate-900 bg-[#fffdf4]/95">
-        🏁 <span class="text-blue-700">TOMICA LAB GP</span> 피트 차고
-        <span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 text-[10px] border border-slate-800">연습모드 ∞</span>
-        <span class="hidden md:inline ml-2 text-[10px] text-slate-600">차량(베이 1·2) 클릭 → 3D 조립</span>
+      <!-- Floating Top-Right Kairosoft RP Monitor Counter (matches video top-right!) -->
+      <div class="pointer-events-none absolute top-2.5 right-3 z-20 kairo-rp-badge px-2.5 py-1 flex items-center gap-2 text-sm font-black">
+        <span class="text-base drop-shadow-none" style="text-shadow:none;">🖥️</span>
+        <span id="hud-rp" class="font-tech tabular-nums">∞</span>
       </div>
 
-      <!-- Compact Kairosoft Action Menu Dock (Bottom-Left, never covers the cars!) -->
-      <div class="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1.5">
-        <button data-goto-screen="studio" class="s-btn s-btn-red px-3 py-1.5 text-xs">🛠️ 3D 조립</button>
-        <button data-goto-screen="lab" class="s-btn s-btn-blue px-3 py-1.5 text-xs">🔬 연구소</button>
-        <button data-goto-screen="race" class="s-btn s-btn-amber px-3.5 py-1.5 text-xs">🏁 대회 출전!</button>
-        <button data-goto-screen="garage" class="s-btn s-btn-green px-3 py-1.5 text-xs">🚗 차고 라인업</button>
-        <button data-goto-screen="mgmt" class="s-btn s-btn-slate px-3 py-1.5 text-xs">🏢 기지·스폰서</button>
-      </div>
+      <!-- Authentic Kairosoft Left Vertical Menu (Toggleable via bottom-right '메뉴' button!) -->
+      <aside id="kairo-side-menu" class="absolute top-3 left-3 z-20 w-[148px] kairo-side-menu">
+        <button data-goto-screen="race" class="kairo-menu-item">
+          <span class="text-base">🏁</span>
+          <span class="flex-1 text-left">레이스</span>
+          <span class="text-[9px] px-1 rounded bg-emerald-500 text-white font-tech">NEW</span>
+        </button>
+        <button data-goto-screen="studio" class="kairo-menu-item active">
+          <span class="text-base">🏎️</span>
+          <span class="flex-1 text-left">차고·3D조립</span>
+        </button>
+        <button data-goto-screen="lab" class="kairo-menu-item">
+          <span class="text-base">🔬</span>
+          <span class="flex-1 text-left">연구소</span>
+          <span class="text-[9px] px-1 rounded bg-sky-500 text-white font-tech">R&amp;D</span>
+        </button>
+        <button data-goto-screen="garage" class="kairo-menu-item">
+          <span class="text-base">🚗</span>
+          <span class="flex-1 text-left">라인업</span>
+        </button>
+        <button data-goto-screen="mgmt" class="kairo-menu-item">
+          <span class="text-base">📋</span>
+          <span class="flex-1 text-left">본부·기지</span>
+        </button>
+      </aside>
     </section>
 
     <!-- 1) INTERACTIVE 3D MODELING STUDIO VIEWPORT (Full-Screen in studio mode!) -->
@@ -490,64 +603,76 @@
     </section>
   </div>
 
-  <!-- BOTTOM RETRO DOCK: 3D CONTROLS (Studio) + TELEMETRY + SCREEN NAV -->
-  <footer class="hud-bar bottom-dock border-t-3 border-b-0 shrink-0 z-30 px-2 py-1 flex items-center justify-between gap-2">
-    <!-- Left: 3D Workbench Controls (visible in studio mode) -->
-    <div class="studio-only-ctrl flex items-center gap-1 shrink-0">
-      <button id="btn-3d-test" class="s-btn s-btn-emerald px-2 py-1 text-[11px] font-tech">▶ TEST</button>
-      <button id="btn-3d-explode" class="s-btn s-btn-slate px-2 py-1 text-[11px]">🔧 분해조립</button>
-      <button id="btn-3d-spin" class="s-btn s-btn-cyan px-2 py-1 text-[11px]">🔄 회전</button>
-      <button id="btn-3d-reset" class="s-btn s-btn-slate px-2 py-1 text-[11px]" title="시점 초기화">🎯</button>
-    </div>
-
-    <!-- Center: Compact 6-Stat Live Telemetry Strip -->
-    <div class="hidden md:grid grid-cols-6 gap-2 flex-1 max-w-[480px] px-2.5 py-0.5 rounded-lg bg-[#fffdf4] border-2 border-[#1e293b] text-[10px] text-slate-900">
-      <div>
-        <div class="flex justify-between"><span class="text-slate-600 font-bold">최고속</span><span id="st-spd" class="font-tech font-bold text-red-600">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-spd" class="stat-fill bg-red-500" style="width:30%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between"><span class="text-slate-600 font-bold">가속</span><span id="st-acc" class="font-tech font-bold text-amber-600">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-acc" class="stat-fill bg-amber-400" style="width:30%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between"><span class="text-slate-600 font-bold">코너</span><span id="st-crn" class="font-tech font-bold text-sky-600">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-crn" class="stat-fill bg-sky-500" style="width:30%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between"><span class="text-slate-600 font-bold">안정</span><span id="st-stb" class="font-tech font-bold text-emerald-600">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-stb" class="stat-fill bg-emerald-500" style="width:30%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between"><span class="text-slate-600 font-bold">전지</span><span id="st-bat" class="font-tech font-bold text-violet-600">0</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-bat" class="stat-fill bg-violet-500" style="width:30%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between"><span class="text-slate-600 font-bold">중량</span><span id="st-wgt" class="font-tech font-bold text-slate-800">110g</span></div>
-        <div class="stat-bg !h-1.5"><div id="bar-wgt" class="stat-fill bg-slate-500" style="width:50%"></div></div>
+  <!-- BOTTOM KAIROSOFT SILVER-BEVEL DOCK: SAVE / 3D CONTROLS + TELEMETRY / ANNUAL PTS + NAV & MENU -->
+  <footer class="kairo-silver-dock bottom-dock shrink-0 z-30 px-2 py-1 flex items-center justify-between gap-2">
+    <!-- Left: Save Button (Hub/Non-Studio) + 3D Workbench Controls (Studio) -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btn-kairo-save" class="kairo-silver-btn px-2.5 py-1 text-xs">세이브</button>
+      <div class="studio-only-ctrl flex items-center gap-1 shrink-0">
+        <button id="btn-3d-test" class="s-btn s-btn-emerald px-2 py-1 text-[11px] font-tech">▶ TEST</button>
+        <button id="btn-3d-explode" class="s-btn s-btn-slate px-2 py-1 text-[11px]">🔧 분해조립</button>
+        <button id="btn-3d-spin" class="s-btn s-btn-cyan px-2 py-1 text-[11px]">🔄 회전</button>
+        <button id="btn-3d-reset" class="s-btn s-btn-slate px-2 py-1 text-[11px]" title="시점 초기화">🎯</button>
       </div>
     </div>
 
-    <!-- Right: Multi-Screen Navigation -->
+    <!-- Center: Compact 6-Stat Live Telemetry Strip + Checkered Annual Points Flag -->
+    <div class="hidden md:flex items-center gap-2 flex-1 justify-center max-w-[560px]">
+      <div class="grid grid-cols-6 gap-2 flex-1 px-2.5 py-0.5 rounded-lg bg-[#fffdf4] border-2 border-[#1e293b] text-[10px] text-slate-900">
+        <div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">최고속</span><span id="st-spd" class="font-tech font-bold text-red-600">0</span></div>
+          <div class="stat-bg !h-1.5"><div id="bar-spd" class="stat-fill bg-red-500" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">가속</span><span id="st-acc" class="font-tech font-bold text-amber-600">0</span></div>
+          <div class="stat-bg !h-1.5"><div id="bar-acc" class="stat-fill bg-amber-400" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">코너</span><span id="st-crn" class="font-tech font-bold text-sky-600">0</span></div>
+          <div class="stat-bg !h-1.5"><div id="bar-crn" class="stat-fill bg-sky-500" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">안정</span><span id="st-stb" class="font-tech font-bold text-emerald-600">0</span></div>
+          <div class="stat-bg !h-1.5"><div id="bar-stb" class="stat-fill bg-emerald-500" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">전지</span><span id="st-bat" class="font-tech font-bold text-violet-600">0</span></div>
+          <div class="stat-bg !h-1.5"><div id="bar-bat" class="stat-fill bg-violet-500" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between"><span class="text-slate-600 font-bold">중량</span><span id="st-wgt" class="font-tech font-bold text-slate-800">110g</span></div>
+          <div class="stat-bg !h-1.5"><div id="bar-wgt" class="stat-fill bg-slate-500" style="width:50%"></div></div>
+        </div>
+      </div>
+
+      <!-- Kairosoft Checkered Annual Points Flag -->
+      <div class="kairo-checker-flag px-2 py-0.5 flex items-center gap-1.5 shrink-0" title="연간 그랑프리 포인트">
+        <span class="text-[10px] font-black text-amber-300" style="text-shadow:-1px -1px 0 #0f172a,1px -1px 0 #0f172a,-1px 1px 0 #0f172a,1px 1px 0 #0f172a;">연간Pt</span>
+        <span id="hud-annual-pts" class="font-tech font-black text-sm text-pink-500 bg-white/90 px-1.5 rounded border border-slate-900">0</span>
+      </div>
+    </div>
+
+    <!-- Right: Multi-Screen Navigation + Kairosoft Menu Toggle -->
     <nav class="flex items-center gap-1 shrink-0">
       <button data-tab="hub" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🏠</span><span>차고허브</span>
+        <span>🏠</span><span class="hidden sm:inline">차고</span>
       </button>
       <button data-tab="studio" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🛠️</span><span>3D조립</span>
+        <span>🛠️</span><span class="hidden sm:inline">3D조립</span>
       </button>
       <button data-tab="lab" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🔬</span><span>연구소</span>
+        <span>🔬</span><span class="hidden sm:inline">연구소</span>
       </button>
       <button data-tab="garage" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🚗</span><span>라인업</span>
+        <span>🚗</span><span class="hidden sm:inline">라인업</span>
       </button>
       <button data-tab="race" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🏁</span><span>대회</span>
+        <span>🏁</span><span class="hidden sm:inline">대회</span>
       </button>
       <button data-tab="mgmt" class="nav-tab s-btn s-btn-slate py-1 px-2 text-[11px] flex items-center gap-1">
-        <span>🏢</span><span>기지</span>
+        <span>📋</span><span class="hidden sm:inline">본부</span>
       </button>
+      <button id="btn-kairo-menu" class="kairo-silver-btn px-2.5 py-1 text-xs ml-0.5">메뉴</button>
     </nav>
   </footer>
 </div>
@@ -555,16 +680,16 @@
 <!-- ==================== CIRCUIT RACE MODAL (3D 3-LANE CUSTOM CAR RACING!) ==================== -->
 <div id="race-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-3 bg-slate-900/70 backdrop-blur-sm">
   <div class="w-full max-w-[1060px] rounded-xl overflow-hidden border-[3px] border-[#1e293b] shadow-2xl flex flex-col max-h-[96dvh] bg-[#fffdf4]">
-    <!-- Race Top Strip -->
-    <div class="bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-3 py-2 flex items-center justify-between gap-2 border-b-[3px] border-[#1e293b] text-xs sm:text-sm text-white">
+    <!-- Race Top Strip (Kairosoft Cyan-Blue Gradient) -->
+    <div class="hud-bar px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-white">
       <div class="flex items-center gap-2 min-w-0">
         <span id="race-flag" class="text-lg">🇰🇷</span>
         <span id="race-title" class="font-bold text-white truncate">서울 미니 서킷</span>
         <span id="race-lap-badge" class="font-tech font-bold px-2 py-0.5 rounded bg-amber-300 border-2 border-[#1e293b] text-slate-950 shrink-0">LAP 1/2</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-race-speed" class="s-btn s-btn-slate px-2 py-0.5 text-xs font-tech">1x 배속</button>
-        <span id="race-clock" class="font-tech bg-[#fffdf4] border-2 border-[#1e293b] px-2 py-0.5 rounded text-slate-900 font-bold">00:00.0</span>
+        <button id="btn-race-speed" class="kairo-silver-btn px-2 py-0.5 text-xs font-tech">1x 배속</button>
+        <span id="race-clock" class="font-tech bg-[#0f172a] border-2 border-[#cbd5e1] px-2.5 py-0.5 rounded text-amber-300 font-bold">00:00.0</span>
         <span id="race-status" class="bg-amber-300 text-slate-900 border-2 border-[#1e293b] px-2 py-0.5 rounded font-bold text-xs">예선</span>
       </div>
     </div>
@@ -573,88 +698,97 @@
     <div class="relative w-full flex-1 bg-[#4ade80] overflow-hidden min-h-[280px]">
       <canvas id="race-canvas" class="block w-full"></canvas>
 
-      <!-- Starting Traffic Gantry -->
-      <div id="traffic-lights" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-slate-900 border-[3px] border-amber-300 rounded-lg px-3 py-2 flex items-center gap-2.5 shadow-2xl">
+      <!-- Starting Traffic Gantry (Matches video 3-bulb gantry box!) -->
+      <div id="traffic-lights" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-slate-800 border-[3px] border-slate-950 rounded-lg px-3.5 py-2 flex items-center gap-3 shadow-2xl">
         <div id="tl-1" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-700 border-2 border-black"></div>
         <div id="tl-2" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-700 border-2 border-black"></div>
         <div id="tl-3" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-700 border-2 border-black"></div>
       </div>
 
-      <!-- Qualifying Board -->
+      <!-- Qualifying Board (Kairosoft Red-Orange Header) -->
       <div id="quali-overlay" class="retro-surface hidden absolute inset-0 z-20 flex items-center justify-center p-3 bg-slate-900/45">
         <div class="race-board w-full max-w-[460px] pop-in">
-          <div id="quali-header" class="bg-gradient-to-r from-[#2563eb] to-[#0284c7] px-4 py-2 font-bold keep-white text-white text-center border-b-2 border-[#1e293b]">
+          <div id="quali-header" class="kairo-red-head px-4 py-2 font-bold keep-white text-white text-center">
             🏁 공식 예선 타임 어택
           </div>
           <div class="p-3 space-y-2 bg-[#fffdf4]">
             <div id="quali-list" class="space-y-1"></div>
             <div class="text-xs text-slate-600 text-center font-bold" id="quali-sub">그리드 배정 중...</div>
             <div class="flex justify-end">
-              <button id="btn-skip-quali" class="s-btn s-btn-amber px-4 py-1.5 text-xs sm:text-sm">바로 출발 ▶</button>
+              <button id="btn-skip-quali" class="s-btn s-btn-emerald px-5 py-1.5 text-xs sm:text-sm">출발 ☞</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Race Results Board -->
-      <div id="result-overlay" class="retro-surface hidden absolute inset-0 z-30 flex items-center justify-center p-3 bg-slate-900/50">
-        <div class="race-board w-full max-w-[500px] max-h-[92%] flex flex-col pop-in">
-          <div id="res-header" class="bg-gradient-to-r from-[#f59e0b] to-[#ef4444] px-4 py-2 font-bold keep-white text-white text-center border-b-2 border-[#1e293b]">
-            🏆 결승 레이스 결과
+      <!-- Race Results Board with Iconic Silver CRT "TOMICA TV" Podium Ceremony! -->
+      <div id="result-overlay" class="retro-surface hidden absolute inset-0 z-30 flex items-center justify-center p-3 bg-slate-900/55">
+        <div class="race-board w-full max-w-[520px] max-h-[94%] flex flex-col pop-in">
+          <div id="res-header" class="kairo-red-head px-4 py-1.5 font-bold keep-white text-white text-center">
+            🏆 결승 레이스 표창식
           </div>
-          <div class="studio-scroll p-3.5 space-y-3 bg-[#fffdf4]">
-            <div class="flex items-center justify-between gap-3 bg-amber-100 border-2 border-[#1e293b] rounded-lg p-3">
-              <div class="flex items-center gap-3">
-                <div id="res-trophy" class="text-4xl">🏆</div>
+          <div class="studio-scroll flex-1 min-h-0 p-2.5 space-y-2 bg-[#fffdf4]">
+            <!-- Kairo TV Silver CRT Podium Screen -->
+            <div class="kairo-tv-frame">
+              <canvas id="res-podium-canvas" width="460" height="122" class="block w-full rounded-lg border-2 border-slate-900 bg-sky-300"></canvas>
+              <div class="text-center text-[10px] font-tech font-bold text-amber-100 mt-0.5 tracking-widest">TOMICA TV · GRAND PRIX BROADCAST</div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 bg-amber-100 border-2 border-[#1e293b] rounded-lg p-2">
+              <div class="flex items-center gap-2.5">
+                <div id="res-trophy" class="text-3xl">🏆</div>
                 <div>
-                  <div id="res-title" class="text-xl sm:text-2xl font-bold text-slate-900">1위 우승!</div>
-                  <div id="res-sub" class="text-xs text-slate-700"></div>
+                  <div id="res-title" class="text-lg font-bold text-slate-900">1위 우승!</div>
+                  <div id="res-sub" class="text-[11px] text-slate-700"></div>
                 </div>
               </div>
               <div class="text-right font-tech">
-                <div id="res-gold" class="text-amber-600 font-bold text-base">+400 G</div>
-                <div id="res-rp" class="text-sky-700 font-bold text-sm">+35 RP</div>
+                <div id="res-gold" class="text-amber-600 font-bold text-sm">+400 G</div>
+                <div id="res-rp" class="text-sky-700 font-bold text-xs">+35 RP</div>
               </div>
             </div>
 
             <div id="res-standings" class="space-y-1"></div>
 
-            <div id="res-analysis" class="bg-sky-50 border-2 border-slate-400 rounded-lg p-2.5 text-xs text-slate-700"></div>
-
-            <div class="flex gap-2">
-              <button id="btn-res-repair" class="hidden s-btn s-btn-emerald py-2 text-xs sm:text-sm px-3">🔧 파츠 수리</button>
-              <button id="btn-res-again" class="s-btn s-btn-cyan py-2 text-xs sm:text-sm flex-1">🔄 재도전</button>
-              <button id="btn-res-close" class="s-btn s-btn-amber py-2 text-xs sm:text-sm flex-1">🏠 돌아가기</button>
-            </div>
+            <div id="res-analysis" class="bg-sky-50 border-2 border-slate-400 rounded-lg p-2 text-[11px] text-slate-700"></div>
+          </div>
+          <div class="shrink-0 p-2.5 pt-2 bg-[#fef7e0] border-t-2 border-[#1e293b] flex gap-2">
+            <button id="btn-res-repair" class="hidden s-btn s-btn-emerald py-1.5 text-xs sm:text-sm px-3">🔧 파츠 수리</button>
+            <button id="btn-res-again" class="s-btn s-btn-cyan py-1.5 text-xs sm:text-sm flex-1">🔄 재도전</button>
+            <button id="btn-res-close" class="s-btn s-btn-amber py-1.5 text-xs sm:text-sm flex-1">🏠 돌아가기</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Retro Live Telemetry & Boost Dashboard -->
-    <div class="bg-[#fef7e0] border-t-[3px] border-[#1e293b] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-slate-900">
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-1.5">
-          <span id="dash-rank" class="font-tech font-bold text-xl text-red-600">1위</span>
-          <span id="dash-gear" class="font-tech text-xs px-1.5 py-0.5 rounded bg-blue-600 border border-slate-900 text-white font-bold">G1</span>
+    <!-- Bottom Kairosoft Metallic-Silver Live Telemetry & Boost Dashboard (Matches video!) -->
+    <div class="bg-[#0f172a] border-t-[3px] border-[#0f172a] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-white">
+      <!-- Left: Slanted Rank Badge + Gear + Segmented RPM Bar -->
+      <div class="flex items-center gap-2.5">
+        <div class="bg-white border-2 border-slate-950 rounded px-2.5 py-0.5 -skew-x-12 shadow">
+          <span id="dash-rank" class="font-tech font-black text-lg text-slate-950 inline-block skew-x-12">1위</span>
         </div>
+        <span id="dash-gear" class="font-tech text-xs px-2 py-0.5 rounded-full bg-sky-500 border-2 border-white text-white font-black">G1</span>
         <div>
-          <div class="text-[10px] text-slate-600 font-bold leading-none mb-1">RPM</div>
+          <div class="text-[9px] text-slate-300 font-bold leading-none mb-1">RPM METER</div>
           <div id="dash-rpm-leds" class="flex gap-0.5"></div>
         </div>
       </div>
 
+      <!-- Right: Boost Button + Pink/Blue Kairosoft Battery Bar + Brushed Silver Speedometer -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button id="btn-race-boost" class="s-btn s-btn-red px-2.5 py-1 text-xs font-bold">🔥 부스트 (1회)</button>
         <button id="btn-race-pit-bat" class="hidden s-btn s-btn-emerald px-2 py-1 text-[11px] font-bold animate-pulse">🔋 예비전지 교체</button>
         <div class="w-24 sm:w-32">
-          <div class="flex justify-between text-[10px] text-slate-700 font-bold mb-0.5"><span>BATTERY</span><span id="dash-bat-txt">100%</span></div>
-          <div class="stat-bg"><div id="dash-bat-bar" class="stat-fill bg-emerald-500" style="width:100%"></div></div>
+          <div class="flex justify-between text-[9px] text-slate-300 font-bold mb-0.5"><span>ENERGY</span><span id="dash-bat-txt">100%</span></div>
+          <div class="h-2.5 bg-blue-700 border-2 border-white rounded-sm overflow-hidden">
+            <div id="dash-bat-bar" class="stat-fill bg-pink-500" style="width:100%"></div>
+          </div>
         </div>
-        <div class="text-right font-tech">
-          <div class="text-[10px] text-slate-600 font-bold leading-none">SCALE SPEED</div>
-          <div class="text-lg sm:text-xl font-bold text-red-600 leading-tight">
-            <span id="dash-speed">0</span><span class="text-xs text-slate-600 ml-0.5">km/h</span>
+        <!-- Iconic Brushed Silver Metallic LCD Speedometer -->
+        <div class="px-3 py-0.5 rounded border-2 border-slate-300 font-tech text-right" style="background:linear-gradient(180deg,#cbd5e1 0%,#64748b 52%,#94a3b8 100%);">
+          <div class="text-lg sm:text-xl font-black leading-tight text-lime-200" style="text-shadow:-1px -1px 0 #0f172a,1px -1px 0 #0f172a,-1px 1px 0 #0f172a,1px 1px 0 #0f172a;">
+            <span id="dash-speed">0</span><span class="text-[11px] text-white ml-0.5">km/h</span>
           </div>
         </div>
       </div>
@@ -966,6 +1100,10 @@
     activeCarUid: 'car_1',
     facilities: { windTunnel: 1, dyno: 1, printer3d: 0, sponsorBoard: 0 },
     trophies: {},
+    year: 1,
+    month: 4,
+    week: 1,
+    annualPts: 0,
     pendingGold: 120,
     pendingRP: 10,
     muted: false,
@@ -3372,6 +3510,10 @@
         if (fx >= 0.58 && fx <= 0.85 && fy >= 0.52 && fy <= 0.82) {
           return 'bay2';
         }
+        // Assistant NPC ("레이스까지 N주" -> Race Screen)
+        if (fx >= 0.58 && fx <= 0.68 && fy >= 0.34 && fy <= 0.50) {
+          return 'race';
+        }
         // Upper-Right R&D Lab (CRT Computers + Engine Stands + "공학 연구실" Pill)
         if (fx >= 0.57 && fx <= 0.98 && fy >= 0.12 && fy <= 0.50) {
           return 'lab';
@@ -3385,7 +3527,7 @@
         canvas.style.cursor = hoverZone ? 'pointer' : 'default';
       };
 
-      // Clickable Bay 1 (Active Car -> 3D Studio), Bay 2 (2nd Car -> Switch & 3D Studio), R&D Computers (-> Lab)
+      // Clickable Bay 1 (Active Car -> 3D Studio), Bay 2 (2nd Car -> Switch & 3D Studio), Assistant (-> Race), R&D Computers (-> Lab)
       canvas.onclick = (e) => {
         if (state.tab !== 'hub') return;
         const zone = hitTestZone(e.clientX, e.clientY);
@@ -3405,6 +3547,11 @@
           }
           sfx.click();
           navigateTo('studio');
+          return;
+        }
+        if (zone === 'race') {
+          sfx.click();
+          navigateTo('race');
           return;
         }
         if (zone === 'lab') {
@@ -3614,12 +3761,48 @@
         drawPixelMechanic(m6x, m6y, s * 0.96, '#ea580c', '#c2410c', t, 4.4, false);
       }
 
-      // 3. Classic Kairosoft White Pixel Stat Speech Bubble next to Bay 1!
-      const [bx, by] = imgPt(0.285, 0.355);
+      // 3. Classic Kairosoft White Pixel Stat Speech Bubble next to Bay 1 + Green-Blue Tuning Bar!
+      const [bx, by] = imgPt(0.295, 0.355);
       drawStatBubble(bx, by, s, activeCar, activeStats);
+      // Iconic Kairosoft green-blue tuning progress gauge underneath the bubble
+      const prog = 0.55 + 0.42 * (0.5 + 0.5 * Math.sin(t * 1.1));
+      const pbx = bx - 52 * s, pby = by + 66 * s, pbw = 104 * s, pbh = 11 * s;
+      ctx.save();
+      ctx.fillStyle = '#1d4ed8';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(1.5, 2 * s);
+      ctx.fillRect(pbx, pby, pbw, pbh);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(pbx + 1, pby + 1, (pbw - 2) * prog, pbh - 2);
+      ctx.strokeRect(pbx, pby, pbw, pbh);
+      ctx.font = `bold ${Math.max(8, Math.round(9.5 * s))}px "Galmuri11", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3 * s;
+      ctx.strokeText('🔧 튜닝·개발중', bx, pby - 2 * s);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText('🔧 튜닝·개발중', bx, pby - 2 * s);
+      ctx.restore();
 
-      // 4. Subtle Floating R&D Lab Label above CRT Computers
-      const [rx, ry] = imgPt(0.725, 0.285);
+      // 4. Kairosoft Assistant NPC with "레이스까지 N주" Speech Bubble (Matches video frame_09 & frame_11!)
+      const [ax, ay] = imgPt(0.625, 0.455);
+      drawPixelMechanic(ax, ay, s * 0.96, '#ef4444', '#facc15', t, 2.7, false);
+      const weeksLeft = Math.max(1, 5 - (state.week || 1));
+      ctx.save();
+      const abw = 88 * s, abh = 38 * s;
+      const abx = ax, aby = ay - 42 * s;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(1.8, 2.2 * s);
+      ctx.beginPath(); ctx.roundRect(abx - abw / 2, aby - abh / 2, abw, abh, 6 * s); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = `bold ${Math.max(8, Math.round(9.5 * s))}px "Galmuri11", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('레이스까지', abx, aby - 8 * s);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `bold ${Math.max(10, Math.round(12 * s))}px "Galmuri11", sans-serif`;
+      ctx.fillText(`${weeksLeft} 주`, abx, aby + 8 * s);
+      ctx.restore();
+
+      // 5. Subtle Floating R&D Lab Label above CRT Computers
+      const [rx, ry] = imgPt(0.765, 0.285);
       ctx.save();
       ctx.fillStyle = 'rgba(239,246,255,0.94)';
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = Math.max(1.8, 2 * s);
@@ -3640,8 +3823,17 @@
     const st = calcCarStats(car, true);
     const wins = Object.values(state.trophies).filter(r => r === 1).length;
 
+    const yrEl = document.getElementById('hud-year');
+    const moEl = document.getElementById('hud-month');
+    const wkEl = document.getElementById('hud-week');
+    const ptEl = document.getElementById('hud-annual-pts');
+    if (yrEl) yrEl.textContent = String(state.year || 1);
+    if (moEl) moEl.textContent = String(state.month || 4);
+    if (wkEl) wkEl.textContent = String(state.week || 1);
+    if (ptEl) ptEl.textContent = String(state.annualPts || 0);
+
     document.getElementById('hud-rank').textContent = String(1 + wins);
-    document.getElementById('hud-rp').textContent = INFINITE_PRACTICE_MODE ? '∞ RP' : `${state.rp.toLocaleString()} RP`;
+    document.getElementById('hud-rp').textContent = INFINITE_PRACTICE_MODE ? '∞' : state.rp.toLocaleString();
     document.getElementById('hud-gold').textContent = INFINITE_PRACTICE_MODE ? '∞ G' : `${state.gold.toLocaleString()} G`;
     document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
 
@@ -4828,10 +5020,48 @@
       ctx.setLineDash([]);
     });
 
-    // Wide 3-Lane Start Checkered Line
+    // Wide 3-Lane Start Checkered Line + Kairosoft Giant Tire Arch & Cheering Grandstands!
     const st = track.sample(0);
     ctx.save(); ctx.translate(st.x, st.y); ctx.rotate(Math.atan2(st.ty, st.tx));
     for (let r = -7; r < 7; r++) for (let c = 0; c < 2; c++) { ctx.fillStyle = (r + c) % 2 === 0 ? '#fff' : '#0f172a'; ctx.fillRect(c * 10 - 10, r * 9.6, 10, 9.6); }
+
+    // Colorful Sponsor Ad Boards along main straight (top & bottom of track)
+    const adCols = [['#ef4444', 'TOMICA'], ['#2563eb', 'LAB GP'], ['#f59e0b', 'RALLIART'], ['#10b981', 'TURBO']];
+    for (let i = -3; i <= 3; i++) {
+      const [bg, txt] = adCols[Math.abs(i) % adCols.length];
+      ctx.fillStyle = bg; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.fillRect(i * 66 - 28, -104, 60, 14); ctx.strokeRect(i * 66 - 28, -104, 60, 14);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8px "Galmuri11", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(txt, i * 66 + 2, -97);
+    }
+
+    // Cheering Pixel Spectator Grandstand behind the top ad boards!
+    ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+    ctx.fillRect(-140, -162, 280, 52); ctx.strokeRect(-140, -162, 280, 52);
+    const fanCols = ['#ef4444', '#3b82f6', '#f59e0b', '#10b981', '#ec4899', '#a855f7'];
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 15; col++) {
+        const fx = -126 + col * 18;
+        const fy = -150 + row * 15 - Math.abs(Math.sin(t * 7 + col * 0.9 + row)) * 2.5;
+        ctx.fillStyle = fanCols[(col + row * 3) % fanCols.length];
+        ctx.fillRect(fx - 4, fy, 8, 7);
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(fx, fy - 3, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Giant Kairosoft Tire-Shaped Start Arch ("TOMICA GP") spanning across the track!
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(-18, -96, 36, 192, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(-10, -86, 20, 172);
+    ctx.save();
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#fef08a';
+    ctx.font = 'bold 11px "Galmuri11", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('★ TOMICA GP ★', 0, 0);
+    ctx.restore();
     ctx.restore();
 
     // Trees
@@ -4866,14 +5096,19 @@
           ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill();
         }
 
+        // Slanted Kairosoft Rank Badge (matches frame_16!)
         const rk = rankMap[r.id];
+        ctx.save();
+        ctx.translate(x, y - 36);
+        ctx.transform(1, 0, -0.22, 1, 0, 0);
         ctx.fillStyle = r.isPlayer ? '#fde047' : '#ffffff';
-        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(x - 11, y - 42, 22, 18, 4); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = r.isPlayer ? '#b91c1c' : '#1e293b';
-        ctx.font = 'bold 11px "Galmuri11", sans-serif';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.2;
+        ctx.fillRect(-11, -9, 22, 18); ctx.strokeRect(-11, -9, 22, 18);
+        ctx.fillStyle = r.isPlayer ? '#b91c1c' : '#0f172a';
+        ctx.font = 'bold 12px "Galmuri11", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(String(rk), x, y - 33);
+        ctx.fillText(String(rk), 0, 1);
+        ctx.restore();
       });
 
     popups.forEach(p => { ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.font = 'bold 14px "Galmuri11", "Noto Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4; ctx.strokeText(p.text, p.x, p.y); ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y); ctx.restore(); });
@@ -4904,6 +5139,8 @@
 
     state.gold += earnedGold;
     state.rp += earnedRP;
+    const ptsMap = [0, 25, 15, 10, 5];
+    state.annualPts = (state.annualPts || 0) + (ptsMap[rank] || 5);
     if (!state.trophies[course.id] || rank < state.trophies[course.id]) state.trophies[course.id] = rank;
 
     const activeCar = getActiveCar();
@@ -4974,7 +5211,70 @@
       }
     }
 
+  function drawPodiumCeremony(course, sorted) {
+    const cvs = document.getElementById('res-podium-canvas');
+    if (!cvs) return;
+    const ctx = cvs.getContext('2d'), w = cvs.width, h = cvs.height;
+    // Sunny Blue Sky with Fluffy Clouds (matches Kairo TV frame_12!)
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+    sky.addColorStop(0, '#0284c7'); sky.addColorStop(1, '#7dd3fc');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    [[70, 32, 18], [160, 22, 14], [340, 28, 17], [405, 42, 13]].forEach(([cx, cy, r]) => {
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.arc(cx + r, cy + 2, r * 0.8, 0, Math.PI * 2); ctx.fill();
+    });
+    // Distant Stadium Fence & Green Grass
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(0, h * 0.68, w, h * 0.32);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, h * 0.62, w, 12);
+    // Blue-White Checkered Podium Backdrop Wall
+    const bw = 204, bh = 84, bx = (w - bw) / 2, by = h - bh - 12;
+    const cell = 17;
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 12; c++) {
+        ctx.fillStyle = (r + c) % 2 === 0 ? '#2563eb' : '#ffffff';
+        ctx.fillRect(bx + c * cell, by + r * cell, cell, cell);
+      }
+    }
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5; ctx.strokeRect(bx, by, bw, bh);
+
+    // 3 Podium Steps (2nd Left, 1st Center, 3rd Right)
+    const steps = [
+      { idx: 1, num: '2', x: w / 2 - 58, pw: 48, ph: 30, suit: '#38bdf8' },
+      { idx: 0, num: '1', x: w / 2 - 26, pw: 52, ph: 44, suit: '#ef4444' },
+      { idx: 2, num: '3', x: w / 2 + 28, pw: 48, ph: 22, suit: '#22c55e' }
+    ];
+    steps.forEach(st => {
+      const sy = h - st.ph - 10;
+      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.fillRect(st.x, sy, st.pw, st.ph); ctx.strokeRect(st.x, sy, st.pw, st.ph);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px "Galmuri11", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(st.num, st.x + st.pw / 2, sy + 16);
+      // Pixel Winner standing on podium
+      const px = st.x + st.pw / 2, py = sy - 10;
+      const racer = sorted[st.idx];
+      ctx.fillStyle = racer && racer.isPlayer ? '#f59e0b' : st.suit;
+      ctx.fillRect(px - 6, py - 6, 12, 14); ctx.strokeRect(px - 6, py - 6, 12, 14);
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.arc(px, py - 11, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = st.idx === 0 ? '#facc15' : '#ffffff';
+      ctx.fillRect(px - 7, py - 17, 14, 4);
+      if (racer && racer.isPlayer) {
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px "Galmuri11", sans-serif';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+        ctx.strokeText('★ YOU', px, py - 22); ctx.fillText('★ YOU', px, py - 22);
+      }
+    });
+
+    // Title Banner inside CRT screen
+    ctx.font = 'bold 13px "Galmuri11", sans-serif'; ctx.textAlign = 'center';
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.5;
+    const banner = `${course.name} 표창식`;
+    ctx.strokeText(banner, w / 2, 19);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(banner, w / 2, 19);
+  }
+
     saveState(); updateHUD();
+    drawPodiumCeremony(course, sorted);
     document.getElementById('result-overlay').classList.remove('hidden');
   }
 
@@ -4990,6 +5290,24 @@
   document.querySelectorAll('[data-goto-screen]').forEach(btn => btn.onclick = () => navigateTo(btn.dataset.gotoScreen));
   const backHubBtn = document.getElementById('btn-back-hub');
   if (backHubBtn) backHubBtn.onclick = () => navigateTo('hub');
+
+  const kairoSaveBtn = document.getElementById('btn-kairo-save');
+  if (kairoSaveBtn) kairoSaveBtn.onclick = () => {
+    saveState();
+    sfx.snap();
+    showToast('💾 게임 데이터를 저장했습니다!');
+  };
+  const kairoMenuBtn = document.getElementById('btn-kairo-menu');
+  if (kairoMenuBtn) kairoMenuBtn.onclick = () => {
+    sfx.click();
+    const menu = document.getElementById('kairo-side-menu');
+    if (state.tab !== 'hub') {
+      navigateTo('hub');
+      if (menu) menu.classList.remove('hidden');
+    } else if (menu) {
+      menu.classList.toggle('hidden');
+    }
+  };
 
   document.getElementById('btn-hud-toggle').onclick = () => {
     state.studioHudHidden = !state.studioHudHidden;
@@ -5052,13 +5370,24 @@
   function startPassiveLoop() {
     if (passiveTimer) clearInterval(passiveTimer);
     passiveTimer = setInterval(() => {
+      // Advance Kairosoft Grand Prix Story Calendar (1년 4월 1주 -> 2주...)
+      state.week = (state.week || 1) + 1;
+      if (state.week > 4) {
+        state.week = 1;
+        state.month = (state.month || 4) + 1;
+        if (state.month > 12) {
+          state.month = 1;
+          state.year = (state.year || 1) + 1;
+        }
+      }
       const gCap = 300 + (state.facilities.sponsorBoard || 0) * 200;
       const rCap = 30 + (state.facilities.windTunnel || 1) * 20;
       if (state.pendingGold < gCap) state.pendingGold = Math.min(gCap, state.pendingGold + 18 + (state.facilities.sponsorBoard || 0) * 14);
       if (state.pendingRP < rCap) state.pendingRP = Math.min(rCap, state.pendingRP + 2 + (state.facilities.windTunnel || 1));
       saveState();
+      updateHUD();
       if (state.tab === 'mgmt') render();
-    }, 7000);
+    }, 6000);
   }
 
   window.addEventListener('load', () => {
