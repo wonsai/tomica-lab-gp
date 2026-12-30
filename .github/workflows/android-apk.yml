@@ -25,6 +25,10 @@ jobs:
         run: npm run build:bundle
       - run: npm run android:init
       - run: npx cap sync android
+      - name: Configure compileSdk 35 for Capacitor Updater
+        run: |
+          sed -i 's/compileSdkVersion = [0-9]\+/compileSdkVersion = 35/g' android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=35" >> android/gradle.properties
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
