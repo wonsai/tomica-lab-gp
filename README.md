@@ -33,7 +33,16 @@ Three.js 기반 3D 미니카 커스터마이징 연구소 및 월드 그랑프�
 
 [Capacitor](https://capacitorjs.com/)로 웹 게임을 그대로 앱으로 감쌉니다. 오프라인에서도 돌도록 Three.js 사본을 `vendor/`에 넣어 두었습니다.
 
-**GitHub에서 빌드(권장)**: 저장소의 Actions 탭에서 "Build Android APK" 워크플로를 수동 실행하면 `app-debug.apk`가 아티팩트로 올라옵니다.
+**GitHub에서 빌드(권장)**: 저장소의 Actions 탭에서 "Build Android APK" 워크플로를 수동 실행하면 `tomica-lab-gp.apk`와 `www-bundle.zip`이 아티팩트로 올라옵니다.
+
+**앱 내 자동 업데이트 배포 방법**:
+1. `index.html`의 `APP_VERSION`, `package.json`의 `version`, `version.json`의 `version`을 새 버전(예: `1.0.1`)으로 올리고 커밋합니다.
+2. 태그를 푸시하면 GitHub Actions가 자동으로 APK와 OTA 번들(`www-bundle.zip`)을 빌드해 GitHub Release로 배포합니다.
+   ```bash
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+3. 설치된 안드로이드 앱은 실행 시 자동으로 새 버전을 확인하고(`@capgo/capacitor-updater`), 세이브 데이터를 유지한 채 앱 내에서 바로 업데이트를 적용합니다. 설정 메뉴에서 자동 업데이트 켜기/끄기 및 수동 확인도 가능합니다.
 
 **PC에서 빌드**: Node 20, JDK 17, Android SDK가 필요합니다.
 
