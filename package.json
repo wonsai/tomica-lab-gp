@@ -1,0 +1,19 @@
+{
+  "name": "tomica-lab-gp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TOMICA LAB GP - mini car racing team tycoon",
+  "scripts": {
+    "build:www": "rm -rf www && mkdir -p www && cp -r index.html assets vendor www/",
+    "android:init": "npm run build:www && npx cap add android",
+    "android:sync": "npm run build:www && npx cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

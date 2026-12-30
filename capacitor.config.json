@@ -1,0 +1,8 @@
+{
+  "appId": "kr.tomicalab.gp",
+  "appName": "TOMICA LAB GP",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f172a"
+  }
+}
