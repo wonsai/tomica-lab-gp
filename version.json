@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "bundleUrl": "https://github.com/wonsai/tomica-lab-gp/releases/latest/download/www-bundle.zip",
   "apkUrl": "https://github.com/wonsai/tomica-lab-gp/releases/latest/download/tomica-lab-gp.apk",
   "releaseUrl": "https://github.com/wonsai/tomica-lab-gp/releases/latest",
-  "notes": "앱 내 자동 업데이트 기능 추가"
+  "notes": "- 폰 핀치 줌 및 ＋/－ 확대·축소 버튼\n- 폰 세로 화면 3D 조립 레이아웃 개선\n- 타이틀/차고/레이스 풀 사운드트랙 3곡 및 새 효과음\n- 설계도 연구 의뢰 및 중반 라이벌 밸런스 조정"
 }

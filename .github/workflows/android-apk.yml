@@ -5,6 +5,9 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -18,12 +21,33 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
+      - name: Build OTA web bundle
+        run: npm run build:bundle
       - run: npm run android:init
       - run: npx cap sync android
+      - name: Configure Android SDK versions for Capacitor Updater
+        run: |
+          sed -i 's/minSdkVersion = [0-9]\+/minSdkVersion = 23/g' android/variables.gradle
+          sed -i 's/compileSdkVersion = [0-9]\+/compileSdkVersion = 35/g' android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=35" >> android/gradle.properties
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Copy APK for release
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk tomica-lab-gp.apk
       - uses: actions/upload-artifact@v4
         with:
           name: tomica-lab-gp-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: tomica-lab-gp.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tomica-lab-gp-www-bundle
+          path: www-bundle.zip
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            tomica-lab-gp.apk
+            www-bundle.zip

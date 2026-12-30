@@ -487,9 +487,9 @@
 
   .biz-dot { position:absolute; top:-6px; right:-5px; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:#ef4444; color:#fff; font-size:11px; font-weight:900; line-height:15px; text-align:center; border:1.5px solid #0f172a; }
   /* 가로 모드처럼 세로가 짧은 화면에서도 모달이 잘리지 않고 스크롤되도록 */
-  #settings-modal > div, #kairo-dialog-modal > div, #race-entry-modal > div, #roster-modal > div, #ui-confirm-modal > div { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); overflow-y: auto; overscroll-behavior: contain; }
+  #settings-modal > div, #kairo-dialog-modal > div, #race-entry-modal > div, #roster-modal > div, #ui-confirm-modal > div, #update-modal > div { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); overflow-y: auto; overscroll-behavior: contain; }
   @media (orientation: landscape) and (max-height: 520px) {
-    #settings-modal, #kairo-dialog-modal, #race-entry-modal, #roster-modal, #biz-modal, #ui-confirm-modal { padding: 6px; }
+    #settings-modal, #kairo-dialog-modal, #race-entry-modal, #roster-modal, #biz-modal, #ui-confirm-modal, #update-modal { padding: 6px; }
     #settings-modal > div { max-width: 760px; }
     #settings-modal > div > div:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 10px; }
     #settings-modal > div > div:last-child > * { margin-top: 0 !important; }
@@ -1109,6 +1109,18 @@
         <input id="set-import-file" type="file" accept=".json,application/json" class="hidden">
       </div>
 
+      <!-- In-app Auto Update -->
+      <div class="space-y-1.5 pt-1 border-t-2 border-slate-200">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-black text-slate-800">🚀 앱 자동 업데이트</span>
+          <span id="set-update-status" class="text-[13px] font-bold text-blue-700">v1.0.1</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btn-set-autoupdate" class="s-btn s-btn-emerald py-1 text-[13px]">자동: 켜짐</button>
+          <button id="btn-set-check-update" class="kairo-silver-btn py-1 text-[13px]">🔄 업데이트 확인</button>
+        </div>
+      </div>
+
       <button id="btn-settings-close" class="s-btn s-btn-slate w-full py-2 text-base">닫기</button>
     </div>
   </div>
@@ -1137,6 +1149,37 @@
       <div class="flex gap-2">
         <button id="btn-ui-confirm-no" class="kairo-silver-btn py-2 text-base flex-1">취소</button>
         <button id="btn-ui-confirm-yes" class="s-btn s-btn-amber py-2 text-base flex-1">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IN-APP AUTO UPDATE MODAL -->
+<div id="update-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/70">
+  <div class="w-full max-w-[380px] rounded-xl overflow-hidden border-[3px] border-[#0f172a] shadow-2xl bg-[#fffdf4] pop-in">
+    <div class="kairo-red-head px-4 py-1.5 font-bold text-center text-base flex items-center justify-between">
+      <span>🚀 새 버전 업데이트</span>
+      <button id="btn-update-x" class="text-white/90 hover:text-white text-base font-black px-1">✕</button>
+    </div>
+    <div class="p-4 space-y-3">
+      <div class="flex items-center justify-between bg-white border-2 border-slate-300 rounded-lg px-3 py-2">
+        <span class="text-sm font-black text-slate-800">버전 정보</span>
+        <span id="update-version-badge" class="text-sm font-black text-blue-700">v1.0.1 → v1.0.2</span>
+      </div>
+      <div id="update-notes-box" class="bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-[13px] text-slate-700 studio-scroll" style="max-height: 140px; white-space: pre-wrap; line-height: 1.45;"></div>
+      <div id="update-progress-wrap" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between text-[13px] font-bold text-slate-700">
+          <span id="update-progress-label">업데이트 다운로드 중...</span>
+          <span id="update-progress-pct">0%</span>
+        </div>
+        <div style="width: 100%; height: 10px; background: #e2e8f0; border: 2px solid #0f172a; border-radius: 999px; overflow: hidden;">
+          <div id="update-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #06b6d4 0%, #16a34a 100%); transition: width 0.2s ease;"></div>
+        </div>
+      </div>
+      <div id="update-modal-status" class="text-[13px] font-bold text-center text-slate-600">세이브 데이터는 그대로 유지됩니다.</div>
+      <div class="flex gap-2">
+        <button id="btn-update-later" class="kairo-silver-btn py-2 text-base flex-1">나중에</button>
+        <button id="btn-update-now" class="s-btn s-btn-emerald py-2 text-base flex-1">지금 업데이트</button>
       </div>
     </div>
   </div>
@@ -8936,6 +8979,7 @@ const sc = rv.scale * seasonRivalScale();
     const inGameBox = document.getElementById('settings-ingame-actions');
     inGameBox.classList.toggle('hidden', !fromInGame);
     inGameBox.classList.toggle('grid', !!fromInGame);
+    if (typeof appUpdater !== 'undefined') appUpdater.refreshSettingsUI();
   }
 
   function openSettingsModal(fromInGame = false) {
@@ -9127,12 +9171,319 @@ const sc = rv.scale * seasonRivalScale();
     openTitleScreen();
   };
 
+  // ==================== IN-APP AUTO UPDATER (OTA + APK + WEB) ====================
+  const APP_VERSION = '1.0.1';
+  const UPDATE_GITHUB_API = 'https://api.github.com/repos/wonsai/tomica-lab-gp/releases/latest';
+  const UPDATE_FALLBACK_URL = 'https://wonsai.github.io/tomica-lab-gp/version.json';
+  const AUTO_UPDATE_PREF_KEY = 'tomica_lab_gp_auto_update';
+
+  const appUpdater = {
+    currentVersion: APP_VERSION,
+    checking: false,
+    downloading: false,
+    latestInfo: null,
+    readyBundle: null,
+    listenerAttached: false,
+
+    getPlugin() {
+      return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorUpdater) || null;
+    },
+    isNative() {
+      return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+    },
+    isAutoEnabled() {
+      try {
+        const val = localStorage.getItem(AUTO_UPDATE_PREF_KEY);
+        return val === null ? true : val === '1';
+      } catch (e) {
+        return true;
+      }
+    },
+    setAutoEnabled(enabled) {
+      try { localStorage.setItem(AUTO_UPDATE_PREF_KEY, enabled ? '1' : '0'); } catch (e) {}
+      this.refreshSettingsUI();
+    },
+    parseSemver(ver) {
+      const clean = String(ver || '0.0.0').trim().replace(/^v/i, '').split('-')[0];
+      const parts = clean.split('.').map(n => parseInt(n, 10) || 0);
+      return [parts[0] || 0, parts[1] || 0, parts[2] || 0];
+    },
+    compareSemver(a, b) {
+      const pa = this.parseSemver(a);
+      const pb = this.parseSemver(b);
+      for (let i = 0; i < 3; i++) {
+        if (pa[i] > pb[i]) return 1;
+        if (pa[i] < pb[i]) return -1;
+      }
+      return 0;
+    },
+    refreshSettingsUI() {
+      const statusEl = document.getElementById('set-update-status');
+      const autoBtn = document.getElementById('btn-set-autoupdate');
+      const checkBtn = document.getElementById('btn-set-check-update');
+      if (autoBtn) {
+        const on = this.isAutoEnabled();
+        autoBtn.textContent = on ? '자동: 켜짐' : '자동: 꺼짐';
+        autoBtn.className = `s-btn ${on ? 's-btn-emerald' : 's-btn-slate'} py-1 text-[13px]`;
+      }
+      if (checkBtn) {
+        checkBtn.disabled = this.checking || this.downloading;
+        checkBtn.textContent = this.checking ? '확인 중...' : (this.downloading ? '다운로드 중...' : '🔄 업데이트 확인');
+      }
+      if (statusEl) {
+        if (this.checking) {
+          statusEl.textContent = `v${this.currentVersion} · 확인 중...`;
+        } else if (this.latestInfo && this.compareSemver(this.latestInfo.version, this.currentVersion) > 0) {
+          statusEl.textContent = this.readyBundle
+            ? `v${this.latestInfo.version} 적용 대기`
+            : `v${this.latestInfo.version} 업데이트 가능`;
+        } else {
+          statusEl.textContent = `v${this.currentVersion} (최신)`;
+        }
+      }
+    },
+    setProgress(percent, label) {
+      const wrap = document.getElementById('update-progress-wrap');
+      const bar = document.getElementById('update-progress-bar');
+      const pct = document.getElementById('update-progress-pct');
+      const lbl = document.getElementById('update-progress-label');
+      if (!wrap) return;
+      wrap.classList.remove('hidden');
+      const clamped = Math.max(0, Math.min(100, Math.round(percent || 0)));
+      if (bar) bar.style.width = `${clamped}%`;
+      if (pct) pct.textContent = `${clamped}%`;
+      if (lbl && label) lbl.textContent = label;
+    },
+    hideProgress() {
+      const wrap = document.getElementById('update-progress-wrap');
+      if (wrap) wrap.classList.add('hidden');
+    },
+    async init() {
+      const plugin = this.getPlugin();
+      if (plugin) {
+        try { await plugin.notifyAppReady(); } catch (e) {}
+        try {
+          if (typeof plugin.current === 'function') {
+            const cur = await plugin.current();
+            const bVer = cur && cur.bundle && cur.bundle.version;
+            if (bVer && bVer !== 'builtin' && this.compareSemver(bVer, this.currentVersion) > 0) {
+              this.currentVersion = String(bVer).replace(/^v/i, '');
+            }
+          }
+        } catch (e) {}
+        if (!this.listenerAttached && typeof plugin.addListener === 'function') {
+          this.listenerAttached = true;
+          try {
+            plugin.addListener('download', info => {
+              if (info && typeof info.percent === 'number') {
+                this.setProgress(info.percent, '새 버전 다운로드 중...');
+              }
+            });
+          } catch (e) {}
+        }
+      }
+      this.refreshSettingsUI();
+      if (this.isAutoEnabled()) {
+        setTimeout(() => { this.checkForUpdate({ manual: false }); }, 2500);
+      }
+    },
+    async fetchJsonWithTimeout(url, headers = {}, timeoutMs = 8000) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, {
+          headers,
+          cache: 'no-store',
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    },
+    async fetchLatestInfo() {
+      // 1) GitHub Releases 최신 릴리스 우선 확인
+      try {
+        const rel = await this.fetchJsonWithTimeout(UPDATE_GITHUB_API, { Accept: 'application/vnd.github+json' });
+        if (rel && rel.tag_name) {
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const bundleAsset = assets.find(a => /www-bundle\.zip$/i.test(a.name)) || assets.find(a => /\.zip$/i.test(a.name));
+          const apkAsset = assets.find(a => /\.apk$/i.test(a.name));
+          return {
+            version: String(rel.tag_name).replace(/^v/i, ''),
+            bundleUrl: bundleAsset ? bundleAsset.browser_download_url : '',
+            apkUrl: apkAsset ? apkAsset.browser_download_url : '',
+            releaseUrl: rel.html_url || 'https://github.com/wonsai/tomica-lab-gp/releases/latest',
+            notes: (rel.body || '').trim() || '새로운 개선 사항과 버그 수정이 포함되었습니다.'
+          };
+        }
+      } catch (e) {}
+
+      // 2) 폴백: GitHub Pages의 version.json 확인
+      const meta = await this.fetchJsonWithTimeout(`${UPDATE_FALLBACK_URL}?t=${Date.now()}`);
+      if (!meta || !meta.version) throw new Error('Invalid version manifest');
+      return {
+        version: String(meta.version).replace(/^v/i, ''),
+        bundleUrl: meta.bundleUrl || '',
+        apkUrl: meta.apkUrl || '',
+        releaseUrl: meta.releaseUrl || 'https://github.com/wonsai/tomica-lab-gp/releases/latest',
+        notes: (meta.notes || '').trim() || '새로운 개선 사항과 버그 수정이 포함되었습니다.'
+      };
+    },
+    async checkForUpdate({ manual = false } = {}) {
+      if (this.checking || this.downloading) return;
+      this.checking = true;
+      this.refreshSettingsUI();
+      try {
+        const info = await this.fetchLatestInfo();
+        this.latestInfo = info;
+        if (this.compareSemver(info.version, this.currentVersion) > 0) {
+          const plugin = this.getPlugin();
+          // 네이티브 앱 + 자동 업데이트 켜짐 + OTA 번들 URL 존재 시 백그라운드 자동 다운로드 후 즉시 적용 안내
+          if (!manual && this.isAutoEnabled() && plugin && info.bundleUrl) {
+            this.downloading = true;
+            this.refreshSettingsUI();
+            try {
+              const bundle = await plugin.download({ url: info.bundleUrl, version: info.version });
+              this.readyBundle = bundle;
+            } catch (dlErr) {
+              this.readyBundle = null;
+            } finally {
+              this.downloading = false;
+              this.refreshSettingsUI();
+            }
+          }
+          this.openUpdateModal(info);
+        } else if (manual) {
+          showToast(`✅ 현재 최신 버전(v${this.currentVersion})입니다!`);
+        }
+      } catch (err) {
+        if (manual) {
+          showToast('⚠️ 업데이트 정보를 불러오지 못했습니다. 네트워크를 확인해 주세요.');
+        }
+      } finally {
+        this.checking = false;
+        this.refreshSettingsUI();
+      }
+    },
+    openUpdateModal(info) {
+      const m = document.getElementById('update-modal');
+      if (!m) return;
+      const badge = document.getElementById('update-version-badge');
+      const notesBox = document.getElementById('update-notes-box');
+      const statusEl = document.getElementById('update-modal-status');
+      const nowBtn = document.getElementById('btn-update-now');
+      const laterBtn = document.getElementById('btn-update-later');
+
+      if (badge) badge.textContent = `v${this.currentVersion} → v${info.version}`;
+      if (notesBox) notesBox.textContent = info.notes || '새로운 업데이트가 준비되었습니다.';
+      this.hideProgress();
+
+      const plugin = this.getPlugin();
+      if (this.readyBundle && plugin) {
+        if (statusEl) statusEl.textContent = '다운로드 완료! 지금 적용하면 앱이 재시작되며 세이브는 유지됩니다.';
+        if (nowBtn) nowBtn.textContent = '지금 적용';
+      } else if (plugin && info.bundleUrl) {
+        if (statusEl) statusEl.textContent = '앱 안에서 바로 업데이트되며 세이브 데이터는 그대로 유지됩니다.';
+        if (nowBtn) nowBtn.textContent = '지금 업데이트';
+      } else if (this.isNative() && (info.apkUrl || info.releaseUrl)) {
+        if (statusEl) statusEl.textContent = '새 APK를 다운로드해 설치하면 업데이트됩니다.';
+        if (nowBtn) nowBtn.textContent = 'APK 다운로드';
+      } else {
+        if (statusEl) statusEl.textContent = '페이지를 새로고침해 최신 버전을 불러옵니다. 세이브는 유지됩니다.';
+        if (nowBtn) nowBtn.textContent = '새로고침 적용';
+      }
+
+      if (nowBtn) {
+        nowBtn.disabled = false;
+        nowBtn.onclick = () => { sfx.click(); this.applyUpdate(info); };
+      }
+      if (laterBtn) laterBtn.disabled = false;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    },
+    closeUpdateModal() {
+      if (this.downloading) return;
+      const m = document.getElementById('update-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    },
+    async applyUpdate(info) {
+      if (this.downloading) return;
+      try { saveState(); } catch (e) {}
+      const plugin = this.getPlugin();
+      const nowBtn = document.getElementById('btn-update-now');
+      const laterBtn = document.getElementById('btn-update-later');
+      const statusEl = document.getElementById('update-modal-status');
+
+      if (plugin && (this.readyBundle || info.bundleUrl)) {
+        this.downloading = true;
+        this.refreshSettingsUI();
+        if (nowBtn) nowBtn.disabled = true;
+        if (laterBtn) laterBtn.disabled = true;
+        try {
+          let bundle = this.readyBundle;
+          if (!bundle) {
+            this.setProgress(10, '새 버전 다운로드 중...');
+            bundle = await plugin.download({ url: info.bundleUrl, version: info.version });
+            this.readyBundle = bundle;
+          }
+          this.setProgress(100, '업데이트 적용 중...');
+          if (statusEl) statusEl.textContent = '잠시 후 최신 버전으로 재시작됩니다...';
+          await plugin.set({ id: bundle.id });
+        } catch (err) {
+          this.downloading = false;
+          this.refreshSettingsUI();
+          this.hideProgress();
+          if (nowBtn) nowBtn.disabled = false;
+          if (laterBtn) laterBtn.disabled = false;
+          if (statusEl) statusEl.textContent = '⚠️ 자동 적용에 실패했습니다. APK 다운로드를 이용해 주세요.';
+          showToast('⚠️ 업데이트 다운로드에 실패했습니다.');
+          if (info.apkUrl || info.releaseUrl) {
+            if (nowBtn) {
+              nowBtn.textContent = 'APK 다운로드';
+              nowBtn.onclick = () => { window.open(info.apkUrl || info.releaseUrl, '_blank', 'noopener'); };
+            }
+          }
+        }
+        return;
+      }
+
+      if (this.isNative() && (info.apkUrl || info.releaseUrl)) {
+        window.open(info.apkUrl || info.releaseUrl, '_blank', 'noopener');
+        this.closeUpdateModal();
+        return;
+      }
+
+      // 웹(GitHub Pages) 환경: 캐시 무효화 새로고침
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('v', info.version);
+      window.location.replace(nextUrl.toString());
+    }
+  };
+
+  document.getElementById('btn-set-autoupdate').onclick = () => {
+    sfx.click();
+    const next = !appUpdater.isAutoEnabled();
+    appUpdater.setAutoEnabled(next);
+    showToast(next ? '🚀 앱 자동 업데이트를 켰습니다.' : '앱 자동 업데이트를 껐습니다.');
+  };
+  document.getElementById('btn-set-check-update').onclick = () => {
+    sfx.click();
+    appUpdater.checkForUpdate({ manual: true });
+  };
+  document.getElementById('btn-update-x').onclick = () => { sfx.click(); appUpdater.closeUpdateModal(); };
+  document.getElementById('btn-update-later').onclick = () => { sfx.click(); appUpdater.closeUpdateModal(); };
+
   window.addEventListener('load', () => {
     hubDiorama.init();
     studio3D.init();
     render();
     startPassiveLoop();
     openTitleScreen();
+    appUpdater.init();
   });
 })();
 </script>
